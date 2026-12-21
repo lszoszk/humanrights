@@ -233,3 +233,16 @@ a.chip:hover { border-color: var(--accent); background: #fff; color: var(--ink);
   .card-body { padding: 18px 16px 16px; }
   .film { padding: 16px; }
 }
+
+/* Open data (21.12.2026) */
+.data { padding: 56px 0; }
+.data .teaser { margin-bottom: 28px; }
+.datasets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+@media (min-width: 700px) { .datasets { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .datasets { grid-template-columns: repeat(3, 1fr); } }
+.datasets li { background: var(--card); padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 4px; }
+.ds-name { font-weight: 600; color: var(--ink); text-decoration-color: var(--line); }
+.ds-name:hover { color: var(--accent); }
+.ds-tag { align-self: flex-start; font-size: 0.78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-dark); background: var(--accent-soft); border-radius: 3px; padding: 1px 6px; }
+.ds-meta { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.ds-id { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }

@@ -50,6 +50,7 @@
     <nav aria-label="Sections">
       <ul>
         <li><a href="#tools">Tools</a></li>
+        <li><a href="#data">Data</a></li>
         <li><a href="ai.html">Use with AI</a></li>
         <li><a href="about.html#cite">Cite</a></li>
         <li><a href="about.html">About</a></li>
@@ -340,6 +341,30 @@
   </div>
 </section>
 
+<!-- ============ OPEN DATA (21.12.2026: the datasets on Hugging Face; copy linted with lsz-voice, ../data_section_copy.md) ============ -->
+<section class="data" id="data" aria-labelledby="data-h">
+  <div class="wrap">
+    <div class="teaser">
+      <div>
+        <h2 id="data-h">Open data</h2>
+        <p>The data behind the tools are on Hugging Face, together with two corpora that have no tool yet: the documents of the European Committee of Social Rights and of the Inter-American Court and Commission. The documents are split into paragraphs (or pages), with metadata and, where possible, the citation links between them, and they can be downloaded as Parquet files or loaded in Python with one line, under non-commercial licences.</p>
+      </div>
+      <a class="btn primary" href="https://huggingface.co/lszoszk">All datasets on Hugging Face</a>
+    </div>
+    <ul class="datasets">
+      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/treaty-bodies-general-comments">UN treaty bodies: General Comments</a><span class="ds-meta">192 documents, 7,606 paragraphs</span><code class="ds-id">lszoszk/treaty-bodies-general-comments</code></li>
+      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence">UN treaty bodies: jurisprudence</a><span class="ds-meta">4,463 decisions, 50,971 citation links</span><code class="ds-id">lszoszk/treaty-bodies-jurisprudence</code></li>
+      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/un-special-procedures-reports">UN Special Procedures</a><span class="ds-meta">1,631 reports, 166,413 paragraphs</span><code class="ds-id">lszoszk/un-special-procedures-reports</code></li>
+      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/uhri-recommendations">UHRI+</a><span class="ds-meta">313,245 recommendations and observations, incl. 40,743 of the treaty bodies before 2007</span><code class="ds-id">lszoszk/uhri-recommendations</code></li>
+      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/hrc-voting">HRC Voting</a><span class="ds-meta">80,958 votes of States since 1946, as well as the General Assembly’s Third Committee</span><code class="ds-id">lszoszk/hrc-voting</code></li>
+      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/ecthr-judgments">European Court of Human Rights</a><span class="ds-meta">20,213 judgments, 337,890 citation links</span><code class="ds-id">lszoszk/ecthr-judgments</code></li>
+      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/ecsr-documents">European Committee of Social Rights</a> <span class="ds-tag">No tool yet</span><span class="ds-meta">57,670 documents in English and French</span><code class="ds-id">lszoszk/ecsr-documents</code></li>
+      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/inter-american-documents">Inter-American Court and Commission</a> <span class="ds-tag">No tool yet</span><span class="ds-meta">3,465 documents, texts mostly in Spanish, with English metadata</span><code class="ds-id">lszoszk/inter-american-documents</code></li>
+      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/african-charter-researcher">African Commission, African Court and ACERWC</a><span class="ds-meta">1,818 documents, 94,854 paragraphs</span><code class="ds-id">lszoszk/african-charter-researcher</code></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ============ AI (teaser; full page: ai.html) ============ -->
 <section class="ai ai-teaser" id="ai" aria-labelledby="ai-h">
   <div class="wrap teaser">
@@ -380,6 +405,7 @@
   <div class="wrap foot-short">
     <ul class="foot-links">
       <li><a href="about.html">About and data</a></li>
+      <li><a href="https://huggingface.co/lszoszk">Datasets on Hugging Face</a></li>
       <li><a href="about.html#cite">How to cite</a></li>
       <li><a href="about.html#accessibility">Accessibility</a></li>
       <li><a href="about.html#privacy">Privacy</a></li>
