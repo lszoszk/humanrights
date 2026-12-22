@@ -41,7 +41,7 @@
   <div class="wrap">
     <h1 id="ai-h">Use with your AI assistant</h1>
     <div class="prose">
-      <p>Five of the tools can also be added to Claude, ChatGPT or another assistant that supports the Model Context Protocol (MCP). The connectors are hosted, so there is nothing to install: you add one address, and the assistant searches the same corpus as the website. The connector returns the text verbatim, with the UN symbol and paragraph (or the case name, application number and §), so the assistant can quote it instead of reconstructing it from memory and you can check every quotation.</p>
+      <p>Five of the tools can also be added to Claude, ChatGPT or another assistant that supports the Model Context Protocol (MCP). The connectors are hosted, so there is nothing to install: you add one address, and the assistant searches the same corpus as the website. The connector returns the text verbatim, with the UN symbol and paragraph (or the case name, application number and §), so the assistant can quote it instead of reconstructing it from memory and you can check every quotation. For Claude, the tools also have <a href="#skills">skills</a>, which add the method of each tool.</p>
     </div>
 
     <!-- TODO (later): one combined MCP address for all corpora. The addresses below use the VM's IP until humanrights.amu.edu.pl has a TLS certificate (checked 10.11.2026: the IP has a valid Let's Encrypt IP certificate; the domain still fails, no matching name). -->
@@ -125,6 +125,44 @@ claude mcp add --transport http travaux https://150.254.115.204/travaux-api/mcp 
         <p>The buttons next to each address open the editor and add the connector after you confirm.</p>
       </section>
     </div>
+
+    <!-- Skills (22.12.2026). Zips: this repo's skills/ (built by skills/build.py) and the tools' own sites; Claude Code: .claude-plugin/marketplace.json in this repo.
+         Claude steps checked 22.12.2026 against the help centre article "Use skills in Claude". Copy linted with lsz-voice (../skills_section_copy.md). -->
+    <section class="skills" id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <div class="prose">
+        <p>A skill is a folder of instructions in the Agent Skills format, which Claude loads when a question concerns the tool: how to search its documents, how to cite a paragraph, which kind of source weighs more and what to check before relying on it. Skills work together with the connector. However, the skills of HRC Voting carry their own copy of the data and work offline, and the skill of African Charter Researcher may call the public server through a short script where the environment has network access.</p>
+      </div>
+      <ul class="skill-list">
+        <li><span class="sk-tool">UN Human Rights Database</span><span class="sk-files"><a href="skills/un-human-rights-research.zip" download><span class="vh">Download the skill </span>un-human-rights-research<span class="vh"> (zip)</span></a> <a href="skills/un-citation-check.zip" download><span class="vh">Download the skill </span>un-citation-check<span class="vh"> (zip)</span></a> <a href="skills/treaty-body-case-law.zip" download><span class="vh">Download the skill </span>treaty-body-case-law<span class="vh"> (zip)</span></a></span></li>
+        <li><span class="sk-tool">UHRI+</span><span class="sk-files"><a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus.zip" download><span class="vh">Download the skill </span>uhri-plus<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus-country-brief.zip" download><span class="vh">Download the skill </span>uhri-plus-country-brief<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus-legal-grounding.zip" download><span class="vh">Download the skill </span>uhri-plus-legal-grounding<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus-dashboard-link.zip" download><span class="vh">Download the skill </span>uhri-plus-dashboard-link<span class="vh"> (zip)</span></a></span></li>
+        <li><span class="sk-tool">HRC Voting</span><span class="sk-files"><a href="https://lszoszk.github.io/hrc-voting/skills/hrc-voting.zip" download><span class="vh">Download the skill </span>hrc-voting<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/hrc-voting/skills/hrc-voting-cite.zip" download><span class="vh">Download the skill </span>hrc-voting-cite<span class="vh"> (zip)</span></a></span></li>
+        <li><span class="sk-tool">HUDOC Researcher</span><span class="sk-files"><a href="https://github.com/lszoszk/mcp-echr/raw/main/skills/echr-research.zip" download><span class="vh">Download the skill </span>echr-research<span class="vh"> (zip)</span></a></span></li>
+        <li><span class="sk-tool">African Charter Researcher</span><span class="sk-files"><a href="skills/african-charter-research.zip" download><span class="vh">Download the skill </span>african-charter-research<span class="vh"> (zip)</span></a></span></li>
+        <li><span class="sk-tool">UN Travaux Préparatoires</span><span class="sk-files"><a href="https://lszoszk.github.io/travaux-preparatoires/skills/travaux-research.zip" download><span class="vh">Download the skill </span>travaux-research<span class="vh"> (zip)</span></a></span></li>
+      </ul>
+      <div class="steps">
+        <section class="step" aria-labelledby="skills-claude">
+          <h3 id="skills-claude">Claude (web and desktop app)</h3>
+          <p>Download the zip file of a skill, click Plugins in the sidebar, then Add and Upload plugin, and choose the file. In older versions of the app, the same option is under Customize and then Skills. Skills require code execution, which is switched on in the settings (on Team and Enterprise plans, by an owner).</p>
+          <p class="src"><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude help centre<span class="vh">: skills</span></a></p>
+        </section>
+        <section class="step" aria-labelledby="skills-cc">
+          <h3 id="skills-cc">Claude Code</h3>
+          <p>Add the plugin marketplace of this site once, and then install the tools you need. The plugins bring the skills of a tool as well as its connector, where the tool has one.</p>
+          <div class="cmd">
+            <pre tabindex="0" role="region" aria-label="Claude Code commands for the skills"><code id="cmd-skills">claude plugin marketplace add lszoszk/humanrights
+claude plugin install unhrdb@human-rights-law
+claude plugin install uhri-plus@human-rights-law
+claude plugin install hrc-voting@human-rights-law
+claude plugin install hudoc-researcher@human-rights-law
+claude plugin install african-charter-researcher@human-rights-law
+claude plugin install travaux@human-rights-law</code></pre>
+            <button class="btn small" type="button" data-copy="#cmd-skills" data-stat="copy-skills-claude-code">Copy<span class="vh"> the Claude Code commands for the skills</span></button>
+          </div>
+        </section>
+      </div>
+    </section>
 
     <h2 class="prompts-h" id="prompts-h">Example prompts</h2>
     <ul class="prompts" aria-labelledby="prompts-h">

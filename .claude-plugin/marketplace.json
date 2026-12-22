@@ -1,0 +1,81 @@
+{
+  "name": "human-rights-law",
+  "owner": {
+    "name": "Łukasz Szoszkiewicz",
+    "url": "https://lszoszk.github.io/humanrights/"
+  },
+  "description": "Human Rights Law as Data: one plugin per tool, each with its MCP connector and skills for verbatim, paragraph-cited research in international human rights law.",
+  "plugins": [
+    {
+      "name": "human-rights-law-search",
+      "displayName": "Human Rights Law Search",
+      "description": "One paragraph-level search across the UN, the Council of Europe, the African and the Inter-American systems: the connector and a research skill.",
+      "source": "./skills/human-rights-law-search",
+      "mcpServers": {
+        "hr-law-search": { "type": "http", "url": "https://150.254.115.204/ihrl-search/mcp" }
+      },
+      "category": "research",
+      "tags": ["human-rights", "legal-research", "mcp"]
+    },
+    {
+      "name": "unhrdb",
+      "displayName": "UN Human Rights Database",
+      "description": "General comments, treaty-body views and Special Procedures reports: the connector, three skills (research, citation check, case law) and a quote guard.",
+      "source": { "source": "git-subdir", "url": "https://github.com/lszoszk/mcp-unhrdb.git", "path": "plugins/unhrdb" },
+      "category": "research",
+      "tags": ["human-rights", "united-nations", "legal-research", "mcp"]
+    },
+    {
+      "name": "uhri-plus",
+      "displayName": "UHRI+",
+      "description": "Recommendations of the UPR, the treaty bodies and the Special Procedures to States: four skills (search, country brief, legal grounding, dashboard links). Uses the UN Human Rights Database connector.",
+      "source": { "source": "git-subdir", "url": "https://github.com/lszoszk/UnitedNations_recommendations.git", "path": "skills" },
+      "skills": ".",
+      "dependencies": ["unhrdb"],
+      "category": "research",
+      "tags": ["human-rights", "united-nations", "upr", "recommendations"]
+    },
+    {
+      "name": "hrc-voting",
+      "displayName": "HRC Voting",
+      "description": "How States voted at the Commission on Human Rights, the Human Rights Council and the General Assembly's Third Committee: two skills with an offline snapshot of the data.",
+      "source": { "source": "git-subdir", "url": "https://github.com/lszoszk/hrc-voting.git", "path": "skills" },
+      "skills": ".",
+      "category": "research",
+      "tags": ["human-rights", "united-nations", "voting"]
+    },
+    {
+      "name": "travaux",
+      "displayName": "UN Travaux Préparatoires",
+      "description": "Drafting records of the UDHR, the ICCPR and the ICESCR: the connector and a research skill.",
+      "source": { "source": "git-subdir", "url": "https://github.com/lszoszk/travaux-preparatoires.git", "path": "site/skills/travaux-research" },
+      "mcpServers": {
+        "travaux": { "type": "http", "url": "https://150.254.115.204/travaux-api/mcp" }
+      },
+      "category": "research",
+      "tags": ["human-rights", "united-nations", "travaux-preparatoires", "mcp"]
+    },
+    {
+      "name": "hudoc-researcher",
+      "displayName": "HUDOC Researcher",
+      "description": "Judgments of the European Court of Human Rights, paragraph by paragraph, with the citation graph: the connector and a research skill.",
+      "source": { "source": "git-subdir", "url": "https://github.com/lszoszk/mcp-echr.git", "path": "skills/echr-research" },
+      "mcpServers": {
+        "echr": { "type": "http", "url": "https://150.254.115.204/echr-api/mcp" }
+      },
+      "category": "research",
+      "tags": ["human-rights", "echr", "case-law", "mcp"]
+    },
+    {
+      "name": "african-charter-researcher",
+      "displayName": "African Charter Researcher",
+      "description": "Decisions of the African Commission, the African Court and the ACERWC, with their soft law: the connector and a research skill.",
+      "source": "./skills/african-charter-research",
+      "mcpServers": {
+        "african-charter": { "type": "http", "url": "https://150.254.115.204/banjul-mcp/mcp" }
+      },
+      "category": "research",
+      "tags": ["human-rights", "african-charter", "case-law", "mcp"]
+    }
+  ]
+}
