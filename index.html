@@ -855,7 +855,9 @@ function drawNamed(d) {   // dokument nazwany w pytaniu (sygnatura, numer, nazwa
   const docs = d.documents || [], some = d.results.length > 0;
   if (!docs.length && !d.unknown) return;
   if (d.unknown) return $('#results').insertAdjacentHTML('afterbegin', `<li class="tz named">${d.by_name ? `No document under the name \u201c${esc(d.unknown)}\u201d. It may be here under another name, so try its number or UN symbol.` : `No document with the number \u201c${esc(d.unknown)}\u201d in this search.`}${some ? (d.mode === 'meaning' ? ' These paragraphs are only the closest in meaning.' : ' These paragraphs mention it.') : ''}</li>`);
-  $('#results').insertAdjacentHTML('afterbegin', `<li class="tz named">${docs.length === 1 ? 'The document you named' : d.several ? 'The documents you named' : 'Documents with this name or number'}, with ${docs.length === 1 ? 'its' : 'their'} first paragraph${(d.notes || []).map(n => `<span class="warn">${esc(n)}</span>`).join('')}</li>`
+  const pin = docs.filter(h => h.pinned), no = docs.filter(h => h.no_para).map(h => `There is no paragraph ${h.no_para} in ${h.symbol} here, so the first one is shown.`);   // „CRC/C/GC/12, para. 70” (28.12)
+  const at = !pin.length ? `, with ${docs.length === 1 ? 'its' : 'their'} first paragraph` : pin.length < docs.length ? '' : docs.length === 1 ? `, at paragraph ${esc(pin[0].para)}` : ', at the paragraphs you named';
+  $('#results').insertAdjacentHTML('afterbegin', `<li class="tz named">${docs.length === 1 ? 'The document you named' : d.several ? 'The documents you named' : 'Documents with this name or number'}${at}${[...no, ...(d.notes || [])].map(n => `<span class="warn">${esc(n)}</span>`).join('')}</li>`
     + docs.map((h, i) => hit(h).replace('<li class="hit', `<li class="hit named${i === docs.length - 1 ? ' tz-hit' : ''}`)).join('')
     + (d.mention && some ? `<li class="tz named">Paragraphs that mention ${d.several ? 'them' : 'it'}</li>` : ''));
   if (!some && d.mention) $('#results .empty').textContent = 'No paragraph in the documents searched mentions it.';
