@@ -1,0 +1,45 @@
+# Human Rights Law as Data
+
+> Human Rights Law Search goes through over 80,000 documents of UN human rights bodies and of the European, African and Inter-American systems paragraph by paragraph. The site also has six tools for work with a single system, nine open datasets and a connector (MCP) for AI assistants. Built by Łukasz Szoszkiewicz at Adam Mickiewicz University, Poznań. The tools are independent of the UN and of the regional bodies, and the official document, linked from the results, remains the authority.
+
+## Search
+
+- [Human Rights Law Search](https://lszoszk.github.io/humanrights/): write in plain words, in any language, or put the exact words in quotation marks.
+- Link to a search: https://lszoszk.github.io/humanrights/?q=<terms>, for example https://lszoszk.github.io/humanrights/?q=solitary%20confinement
+- The results are loaded by JavaScript. An AI assistant should use the connector below.
+
+## Connector for AI assistants (MCP)
+
+- Address (Streamable HTTP, free, no account): https://150.254.115.204/ihrl-search/mcp
+- [How to add it to Claude, ChatGPT and other assistants](https://lszoszk.github.io/humanrights/ai.html)
+
+## Tools
+
+- [UN Human Rights Database](https://lszoszk.github.io/generalcomments/): Read what treaty bodies and Special Procedures wrote, paragraph by paragraph.
+- [UHRI+](https://lszoszk.github.io/UnitedNations_recommendations/): Find the recommendations made to a State by the UPR, treaty bodies and Special Procedures.
+- [HRC Voting](https://lszoszk.github.io/hrc-voting/): See how States voted on human rights resolutions at the UN since 1946.
+- [UN Travaux Préparatoires](https://lszoszk.github.io/travaux-preparatoires/): Follow the drafting of the Universal Declaration and the two Covenants, speech by speech.
+- [HUDOC Researcher](https://lszoszk.github.io/ECHR-Dashboard/): Search the case law of the European Court of Human Rights by paragraph, with its citation network.
+- [African Charter Researcher](https://lszoszk.github.io/african-charter-researcher/): Search the documents of the African Commission, Court and Children’s Committee, with findings and citations.
+
+## Open data (Hugging Face)
+
+- [UN treaty bodies: General Comments](https://huggingface.co/datasets/lszoszk/treaty-bodies-general-comments): 192 documents, 7,606 paragraphs
+- [UN treaty bodies: jurisprudence](https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence): 4,486 decisions, 50,971 citation links
+- [UN Special Procedures](https://huggingface.co/datasets/lszoszk/un-special-procedures-reports): 1,631 reports, 166,413 paragraphs
+- [UHRI+](https://huggingface.co/datasets/lszoszk/uhri-recommendations): 321,232 recommendations and observations, incl. 40,743 of the treaty bodies before 2007
+- [HRC Voting](https://huggingface.co/datasets/lszoszk/hrc-voting): 81,240 votes of States since 1947, as well as the General Assembly’s Third Committee
+- [European Court of Human Rights](https://huggingface.co/datasets/lszoszk/ecthr-judgments): 29,519 judgments, incl. 9,306 only in French with an English machine translation, 354,985 citation links
+- [European Committee of Social Rights](https://huggingface.co/datasets/lszoszk/ecsr-documents): 57,670 documents in English and French
+- [African Commission, African Court and ACERWC](https://huggingface.co/datasets/lszoszk/african-charter-researcher): 1,863 documents, 98,985 paragraphs
+- [Inter-American Court and Commission](https://huggingface.co/datasets/lszoszk/inter-american-documents): 3,448 documents, split into pages, mostly in Spanish, with English metadata
+
+## How to cite
+
+- Cite the document by its own reference (for instance, E/C.12/1999/10, para. 13).
+- The search: Łukasz Szoszkiewicz, Human Rights Law Search (version 2026.12, Adam Mickiewicz University 2026), DOI: https://doi.org/10.5281/zenodo.25668837
+
+## More
+
+- [Use cases](https://lszoszk.github.io/humanrights/use-cases.html): seven questions from work with human rights documents, with the results to open.
+- [About](https://lszoszk.github.io/humanrights/about.html): how the search works, its limits, licences, accessibility and privacy.

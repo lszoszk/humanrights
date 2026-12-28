@@ -4,202 +4,315 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Use with your AI assistant · Human Rights Law as Data</title>
-<meta name="description" content="Add the UN Human Rights Database, UHRI+, HUDOC Researcher, African Charter Researcher and UN Travaux Préparatoires to Claude, ChatGPT or another MCP client, and check the answer against the source.">
+<meta name="description" content="Add the documents of Human Rights Law Search to Claude, ChatGPT or another MCP client with one address, and check the answer against the source.">
 <link rel="canonical" href="https://lszoszk.github.io/humanrights/ai.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Human Rights Law as Data">
 <meta property="og:title" content="Use with your AI assistant · Human Rights Law as Data">
-<meta property="og:description" content="Add the UN Human Rights Database, UHRI+, HUDOC Researcher, African Charter Researcher and UN Travaux Préparatoires to Claude, ChatGPT or another MCP client, and check the answer against the source.">
+<meta property="og:description" content="Add the documents of Human Rights Law Search to Claude, ChatGPT or another MCP client with one address, and check the answer against the source.">
 <meta property="og:url" content="https://lszoszk.github.io/humanrights/ai.html">
-<meta property="og:image" content="https://lszoszk.github.io/humanrights/assets/img/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://lszoszk.github.io/humanrights/ai.html",
+   "url": "https://lszoszk.github.io/humanrights/ai.html",
+   "name": "Use with your AI assistant · Human Rights Law as Data",
+   "description": "Add the documents of Human Rights Law Search to Claude, ChatGPT or another MCP client with one address, and check the answer against the source.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   },
+   "isPartOf": {
+    "@id": "https://lszoszk.github.io/humanrights/"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://lszoszk.github.io/humanrights/#lsz",
+   "name": "Łukasz Szoszkiewicz",
+   "url": "https://lszoszk.github.io/",
+   "sameAs": "https://orcid.org/0000-0001-6671-2893",
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Adam Mickiewicz University, Poznań",
+    "url": "https://amu.edu.pl/"
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://lszoszk.github.io/humanrights/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239a2a22'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' text-anchor='middle' fill='%23fff'%3E%C2%B6%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<meta name="twitter:image" content="https://lszoszk.github.io/humanrights/og-image.png">
+<link rel="stylesheet" href="b.css">
+<style>
+.sub .hero h1{max-width:18em}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:600 13.5px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--mute)}
+.btn.copied{border-color:var(--au);color:var(--au)}
+.btn.ghost{background:transparent;font-weight:500}
+main h2{font:600 28px/1.15 var(--serif);margin:0 0 8px;text-wrap:balance}
+main section{margin-top:68px}
+.intro{margin:0 0 24px;color:var(--mute);max-width:44em}
+body>footer.wrap{margin-top:80px}
+
+.citebox{max-width:min(620px,calc(100vw - 32px));border:1px solid var(--line);border-radius:14px;padding:26px 28px 22px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.35)}
+.citebox::backdrop{background:rgba(29,27,24,.35)}
+.citebox h2{font:600 24px/1.2 var(--serif);margin:0 0 14px;outline:none}
+.howcite{max-width:680px}
+.howcite p{margin:0 0 12px;font-size:15.5px;max-width:none}
+.howcite .ref{padding:14px 16px;background:var(--band);border-radius:10px;overflow-wrap:anywhere}
+.howcite .hc-btns{display:flex;gap:8px;margin-bottom:20px}
+.howcite .cbtn{min-height:40px;min-width:92px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 14.5px/1 var(--sans);cursor:pointer}
+.howcite .cbtn:hover{border-color:var(--mute)}
+.howcite details{border-top:1px solid var(--line)}
+.howcite summary{padding:12px 0;font-weight:600;font-size:15.5px;cursor:pointer}
+.howcite .dois{margin:0;padding:0;list-style:none;font-size:14.5px}
+.howcite .dois li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 0;border-top:1px solid var(--line)}
+.howcite .dois a{font-variant-numeric:tabular-nums}
+.howcite small{font-size:inherit;color:var(--mute)}
+.citebox a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.citebox a:hover{text-decoration-color:var(--brand)}
+.citebox .x{position:absolute;top:10px;right:12px;width:40px;height:40px;margin:0;border:0;background:none;font:400 26px/1 var(--sans);color:var(--mute);cursor:pointer;border-radius:8px}
+.citebox .x:hover{color:var(--ink);background:var(--band)}
+.citebox .x:focus-visible{outline-offset:-3px}
+
+
+.subhero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.hfilm{margin:0}.hfilm .tr{margin-top:10px}
+main.wrap>section{max-width:800px}
+main.wrap .intro{max-width:none}
+.note{font-size:14.5px;color:var(--mute);margin:12px 0 0}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.primary:hover{background:var(--brand);border-color:var(--brand)}
+.addsteps{list-style:none;margin:0;padding:0;counter-reset:st}
+.addsteps>li{position:relative;padding:0 0 34px 52px;border-left:1px solid var(--line);margin-left:16px}
+.addsteps>li:last-child{border-color:transparent;padding-bottom:0}
+.addsteps>li::before{counter-increment:st;content:counter(st);position:absolute;left:-17px;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:600 16px var(--sans)}
+.addsteps h3{font:600 20px/1.3 var(--serif);margin:0 0 12px}
+.mcpaddr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mcpaddr code{flex:1 1 300px;font:14px/1.4 ui-monospace,Menlo,monospace;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);overflow-wrap:anywhere}
+[role=tablist]{display:inline-flex;flex-wrap:nowrap;gap:2px;max-width:100%;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--field);margin-bottom:14px}
+[role=tab]{font:600 14px var(--sans);color:var(--mute);background:none;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px;white-space:nowrap}
+[role=tab][aria-selected=true]{background:var(--ink);color:var(--bg)}
+[role=tabpanel] p{margin:0 0 10px}
+[role=tabpanel] .src{font-size:14px}
+.ide{display:flex;flex-wrap:wrap;gap:8px}
+.cmd pre{margin:0 0 8px;padding:12px 14px;background:var(--band);border-radius:10px;overflow-x:auto;font:12.5px/1.6 ui-monospace,Menlo,monospace}
+.prompts{list-style:none;margin:0;padding:0}
+.prompts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;justify-items:start;padding:12px 0;border-top:1px solid var(--line)}   /* przycisk w pełnej szerokości (symulacja 22.12) */
+.prompts p{margin:0;font:italic 16px/1.5 var(--serif)}
+details.xtra{margin-top:6px}
+details.xtra>.note{margin:4px 0 10px}
+details.xtra>summary{cursor:pointer;padding:8px 0;font:600 14.5px var(--sans);color:var(--mute)}
+details.xtra>summary:hover{color:var(--ink)}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow>li{margin:0 0 22px}
+.flow h3{font:600 15px/1.35 var(--sans);margin:0 0 8px}
+.flow h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px}
+.flow>li>p{margin:0;font-size:15.5px}
+.ask{font:italic 17px/1.5 var(--serif)}
+.para{margin:0;padding:14px 16px;border-left:3px solid var(--un);background:var(--band);border-radius:0 10px 10px 0}
+.para p{margin:0;font:16px/1.55 var(--serif)}
+.para p::first-letter{font-weight:600}
+.para footer{all:unset;display:block;margin-top:10px;font:13px var(--sans);color:var(--mute)}
+.skhow{display:grid;gap:26px}   /* jedna kolumna: polecenia Claude Code mieszczą się w ramce */
+.skhow h3{font:600 17px/1.3 var(--serif);margin:0 0 8px}
+.skhow p{margin:0 0 10px;font-size:15.5px}
+.skl{list-style:none;margin:8px 0 16px;padding:0}
+.skl li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:4px 22px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.skl h4{margin:0;font:600 15px/1.3 var(--sans)}
+.skz{display:flex;flex-wrap:wrap;gap:2px 16px;font:13px/1.6 ui-monospace,Menlo,monospace}
+.skz a{overflow-wrap:anywhere}
+.limits{background:var(--band);border:1px solid var(--line);border-radius:14px;padding:30px clamp(18px,4vw,40px)}
+.limits ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:18px}   /* jedna kolumna, jak reszta strony */
+.limits li b{display:block;font:600 17px/1.3 var(--serif);margin-bottom:4px}
+.limits li{font-size:15px}
+.check{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.check h3{font:600 20px/1.3 var(--serif);margin:0 0 6px}
+.check p{margin:0 0 8px}
+@media (max-width:820px){.subhero,.skl li{grid-template-columns:1fr}.hfilm{max-width:520px}.prompts li{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.addsteps>li{padding-left:36px;margin-left:13px}.addsteps>li::before{width:26px;height:26px;left:-13px;font-size:14px}.cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}[role=tablist]{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;border-radius:14px;width:100%}[role=tab]{border-radius:10px;white-space:normal;line-height:1.2;padding:8px 6px}}
+
+</style>
 <script src="main.js" defer></script>
 <script src="statystyki.js" defer></script>
 </head>
 <body class="sub">
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="bar">
-  <div class="wrap bar-in">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">¶</span> Human Rights Law as Data</a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="index.html#tools">Tools</a></li>
-        <li><a href="index.html#data">Data</a></li>
-        <li><a href="ai.html" aria-current="page">Use with AI</a></li>
-        <li><a href="about.html#cite">Cite</a></li>
-        <li><a href="about.html">About</a></li>
-      </ul>
-    </nav>
-  </div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+  <a class="home" href="./"><span class="mark" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="translate(0.00 0.00) scale(1.0)"><path d="M21.99 10.15 L21.36 10.13 L20.75 10.09 L20.15 10.03 L19.56 9.97 L18.98 9.93 L18.40 9.92 L17.81 9.95 L17.22 10.04 L16.63 10.18 L16.04 10.40 L15.48 10.69 L14.94 11.06 L14.44 11.48 L13.99 11.97 L13.60 12.51 L13.26 13.08 L12.99 13.69 L12.79 14.32 L12.66 14.97 L12.56 15.64 L12.49 16.33 L12.44 17.03 L12.41 17.75 L12.40 18.49 L12.40 19.50 L12.40 20.50 L12.40 21.50 L12.40 22.50 L12.40 23.50 L12.40 24.50 L12.40 25.50 L12.40 26.48 L12.40 26.74 L12.39 26.95 L12.39 27.15 L12.40 27.34 L12.42 27.51 L12.45 27.68 L12.49 27.84 L12.52 28.01 L12.55 28.17 L12.58 28.34 L12.60 28.52 L12.60 28.71 L12.59 28.90 L12.55 29.11 L12.49 29.33 L12.39 29.55 L12.27 29.77 L12.10 29.99 L11.90 30.20 L11.66 30.39 L11.38 30.57 L11.07 30.72 L10.72 30.83 L9.40 32.00 L10.72 33.17 L11.07 33.28 L11.38 33.43 L11.66 33.61 L11.90 33.80 L12.10 34.01 L12.27 34.23 L12.39 34.45 L12.49 34.67 L12.55 34.89 L12.59 35.10 L12.60 35.29 L12.60 35.48 L12.58 35.66 L12.55 35.83 L12.52 35.99 L12.49 36.16 L12.45 36.32 L12.42 36.49 L12.40 36.66 L12.39 36.85 L12.39 37.05 L12.40 37.26 L12.40 37.52 L12.40 38.50 L12.40 39.50 L12.40 40.50 L12.40 41.50 L12.40 42.50 L12.40 43.50 L12.40 44.50 L12.40 45.51 L12.41 46.25 L12.44 46.97 L12.49 47.67 L12.56 48.36 L12.66 49.03 L12.79 49.68 L12.99 50.31 L13.26 50.92 L13.60 51.49 L13.99 52.03 L14.44 52.52 L14.94 52.94 L15.48 53.31 L16.04 53.60 L16.63 53.82 L17.22 53.96 L17.81 54.05 L18.40 54.08 L18.98 54.07 L19.56 54.03 L20.15 53.97 L20.75 53.91 L21.36 53.87 L21.99 53.85 L22.01 52.15 L21.42 52.11 L20.90 52.00 L20.42 51.84 L20.00 51.63 L19.64 51.39 L19.35 51.13 L19.13 50.86 L18.97 50.59 L18.87 50.34 L18.81 50.10 L18.80 49.88 L18.81 49.68 L18.84 49.49 L18.86 49.29 L18.88 49.09 L18.89 48.86 L18.87 48.60 L18.83 48.30 L18.77 47.97 L18.71 47.57 L18.66 47.13 L18.63 46.64 L18.61 46.09 L18.60 45.49 L18.60 44.50 L18.60 43.50 L18.60 42.50 L18.60 41.50 L18.60 40.50 L18.60 39.50 L18.60 38.50 L18.60 37.48 L18.59 37.00 L18.55 36.49 L18.47 36.00 L18.34 35.51 L18.18 35.03 L17.97 34.57 L17.72 34.13 L17.44 33.71 L17.13 33.32 L16.78 32.96 L16.41 32.63 L16.02 32.33 L15.61 32.07 L15.19 31.85 L14.75 31.66 L14.31 31.51 L13.86 31.38 L13.42 31.28 L12.97 31.20 L12.51 31.14 L12.06 31.08 L11.60 31.03 L11.13 30.97 L11.60 32.00 L11.13 33.03 L11.60 32.97 L12.06 32.92 L12.51 32.86 L12.97 32.80 L13.42 32.72 L13.86 32.62 L14.31 32.49 L14.75 32.34 L15.19 32.15 L15.61 31.93 L16.02 31.67 L16.41 31.37 L16.78 31.04 L17.13 30.68 L17.44 30.29 L17.72 29.87 L17.97 29.43 L18.18 28.97 L18.34 28.49 L18.47 28.00 L18.55 27.51 L18.59 27.00 L18.60 26.52 L18.60 25.50 L18.60 24.50 L18.60 23.50 L18.60 22.50 L18.60 21.50 L18.60 20.50 L18.60 19.50 L18.60 18.51 L18.61 17.91 L18.63 17.36 L18.66 16.87 L18.71 16.43 L18.77 16.03 L18.83 15.70 L18.87 15.40 L18.89 15.14 L18.88 14.91 L18.86 14.71 L18.84 14.51 L18.81 14.32 L18.80 14.12 L18.81 13.90 L18.87 13.66 L18.97 13.41 L19.13 13.14 L19.35 12.87 L19.64 12.61 L20.00 12.37 L20.42 12.16 L20.90 12.00 L21.42 11.89 L22.01 11.85Z" fill="currentColor"/><path d="M41.99 11.85 L42.58 11.89 L43.10 12.00 L43.58 12.16 L44.00 12.37 L44.36 12.61 L44.65 12.87 L44.87 13.14 L45.03 13.41 L45.13 13.66 L45.19 13.90 L45.20 14.12 L45.19 14.32 L45.16 14.51 L45.14 14.71 L45.12 14.91 L45.11 15.14 L45.13 15.40 L45.17 15.70 L45.23 16.03 L45.29 16.43 L45.34 16.87 L45.37 17.36 L45.39 17.91 L45.40 18.51 L45.40 19.50 L45.40 20.50 L45.40 21.50 L45.40 22.50 L45.40 23.50 L45.40 24.50 L45.40 25.50 L45.40 26.52 L45.41 27.00 L45.45 27.51 L45.53 28.00 L45.66 28.49 L45.82 28.97 L46.03 29.43 L46.28 29.87 L46.56 30.29 L46.87 30.68 L47.22 31.04 L47.59 31.37 L47.98 31.67 L48.39 31.93 L48.81 32.15 L49.25 32.34 L49.69 32.49 L50.14 32.62 L50.58 32.72 L51.03 32.80 L51.49 32.86 L51.94 32.92 L52.40 32.97 L52.87 33.03 L52.40 32.00 L52.87 30.97 L52.40 31.03 L51.94 31.08 L51.49 31.14 L51.03 31.20 L50.58 31.28 L50.14 31.38 L49.69 31.51 L49.25 31.66 L48.81 31.85 L48.39 32.07 L47.98 32.33 L47.59 32.63 L47.22 32.96 L46.87 33.32 L46.56 33.71 L46.28 34.13 L46.03 34.57 L45.82 35.03 L45.66 35.51 L45.53 36.00 L45.45 36.49 L45.41 37.00 L45.40 37.48 L45.40 38.50 L45.40 39.50 L45.40 40.50 L45.40 41.50 L45.40 42.50 L45.40 43.50 L45.40 44.50 L45.40 45.49 L45.39 46.09 L45.37 46.64 L45.34 47.13 L45.29 47.57 L45.23 47.97 L45.17 48.30 L45.13 48.60 L45.11 48.86 L45.12 49.09 L45.14 49.29 L45.16 49.49 L45.19 49.68 L45.20 49.88 L45.19 50.10 L45.13 50.34 L45.03 50.59 L44.87 50.86 L44.65 51.13 L44.36 51.39 L44.00 51.63 L43.58 51.84 L43.10 52.00 L42.58 52.11 L41.99 52.15 L42.01 53.85 L42.64 53.87 L43.25 53.91 L43.85 53.97 L44.44 54.03 L45.02 54.07 L45.60 54.08 L46.19 54.05 L46.78 53.96 L47.37 53.82 L47.96 53.60 L48.52 53.31 L49.06 52.94 L49.56 52.52 L50.01 52.03 L50.40 51.49 L50.74 50.92 L51.01 50.31 L51.21 49.68 L51.34 49.03 L51.44 48.36 L51.51 47.67 L51.56 46.97 L51.59 46.25 L51.60 45.51 L51.60 44.50 L51.60 43.50 L51.60 42.50 L51.60 41.50 L51.60 40.50 L51.60 39.50 L51.60 38.50 L51.60 37.52 L51.60 37.26 L51.61 37.05 L51.61 36.85 L51.60 36.66 L51.58 36.49 L51.55 36.32 L51.51 36.16 L51.48 35.99 L51.45 35.83 L51.42 35.66 L51.40 35.48 L51.40 35.29 L51.41 35.10 L51.45 34.89 L51.51 34.67 L51.61 34.45 L51.73 34.23 L51.90 34.01 L52.10 33.80 L52.34 33.61 L52.62 33.43 L52.93 33.28 L53.28 33.17 L54.60 32.00 L53.28 30.83 L52.93 30.72 L52.62 30.57 L52.34 30.39 L52.10 30.20 L51.90 29.99 L51.73 29.77 L51.61 29.55 L51.51 29.33 L51.45 29.11 L51.41 28.90 L51.40 28.71 L51.40 28.52 L51.42 28.34 L51.45 28.17 L51.48 28.01 L51.51 27.84 L51.55 27.68 L51.58 27.51 L51.60 27.34 L51.61 27.15 L51.61 26.95 L51.60 26.74 L51.60 26.48 L51.60 25.50 L51.60 24.50 L51.60 23.50 L51.60 22.50 L51.60 21.50 L51.60 20.50 L51.60 19.50 L51.60 18.49 L51.59 17.75 L51.56 17.03 L51.51 16.33 L51.44 15.64 L51.34 14.97 L51.21 14.32 L51.01 13.69 L50.74 13.08 L50.40 12.51 L50.01 11.97 L49.56 11.48 L49.06 11.06 L48.52 10.69 L47.96 10.40 L47.37 10.18 L46.78 10.04 L46.19 9.95 L45.60 9.92 L45.02 9.93 L44.44 9.97 L43.85 10.03 L43.25 10.09 L42.64 10.13 L42.01 10.15Z" fill="currentColor"/><circle cx="32" cy="21.5" r="6.2" fill="currentColor"/><path d="M22.6 45.5C22.6 35.4 26.6 30.6 32 30.6S41.4 35.4 41.4 45.5Z" fill="currentColor"/></g></svg></span><span class="name">Human Rights Law as Data</span></a>
+  <nav aria-label="Main"><a href="./#tools" data-tools>Tools</a><a href="use-cases.html">Use cases</a><a href="ai.html" aria-current="page">Use with AI</a><a href="data.html">Data</a><a href="about.html#cite" data-cite>Cite</a><a href="about.html">About</a></nav>
 </header>
-
-<main id="main" class="page">
-<section class="ai" aria-labelledby="ai-h">
-  <div class="wrap">
-    <h1 id="ai-h">Use with your AI assistant</h1>
-    <div class="prose">
-      <p>Five of the tools can also be added to Claude, ChatGPT or another assistant that supports the Model Context Protocol (MCP). The connectors are hosted, so there is nothing to install: you add one address, and the assistant searches the same corpus as the website. The connector returns the text verbatim, with the UN symbol and paragraph (or the case name, application number and §), so the assistant can quote it instead of reconstructing it from memory and you can check every quotation. For Claude, the tools also have <a href="#skills">skills</a>, which add the method of each tool.</p>
-    </div>
-
-    <!-- TODO (later): one combined MCP address for all corpora. The addresses below use the VM's IP until humanrights.amu.edu.pl has a TLS certificate (checked 10.11.2026: the IP has a valid Let's Encrypt IP certificate; the domain still fails, no matching name). -->
-    <ul class="connectors">
-      <li class="connector">
-        <h2>UN Human Rights Database and UHRI+</h2>
-        <p class="conn-scope">General Comments, Views, Special Procedures reports and recommendations to States (one connector)</p>
-        <div class="addr">
-          <code id="addr-unhrdb">https://150.254.115.204/unhrdb-mcp-rpc/mcp</code>
-          <button class="btn small" type="button" data-copy="#addr-unhrdb" data-stat="copy-unhrdb">Copy<span class="vh"> the address of the UN Human Rights Database and UHRI+ connector</span></button>
-          <a class="btn small ghost" href="cursor://anysphere.cursor-deeplink/mcp/install?name=unhrdb&amp;config=eyJ1cmwiOiJodHRwczovLzE1MC4yNTQuMTE1LjIwNC91bmhyZGItbWNwLXJwYy9tY3AifQ==">Add to Cursor<span class="vh">: UN Human Rights Database and UHRI+</span></a>
-          <a class="btn small ghost" href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522unhrdb%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252F150.254.115.204%252Funhrdb-mcp-rpc%252Fmcp%2522%257D">Add to VS Code<span class="vh">: UN Human Rights Database and UHRI+</span></a>
-        </div>
-      </li>
-      <li class="connector">
-        <h2>HUDOC Researcher</h2>
-        <p class="conn-scope">Judgments of the European Court of Human Rights</p>
-        <div class="addr">
-          <code id="addr-echr">https://150.254.115.204/echr-api/mcp</code>
-          <button class="btn small" type="button" data-copy="#addr-echr" data-stat="copy-echr">Copy<span class="vh"> the address of the HUDOC Researcher connector</span></button>
-          <a class="btn small ghost" href="cursor://anysphere.cursor-deeplink/mcp/install?name=echr&amp;config=eyJ1cmwiOiJodHRwczovLzE1MC4yNTQuMTE1LjIwNC9lY2hyLWFwaS9tY3AifQ==">Add to Cursor<span class="vh">: HUDOC Researcher</span></a>
-          <a class="btn small ghost" href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522echr%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252F150.254.115.204%252Fechr-api%252Fmcp%2522%257D">Add to VS Code<span class="vh">: HUDOC Researcher</span></a>
-        </div>
-      </li>
-      <li class="connector">
-        <h2>African Charter Researcher</h2>
-        <p class="conn-scope">Decisions of the African Commission, the African Court and the African Committee of Experts on the Rights and Welfare of the Child, with their general comments, guidelines, concluding observations and resolutions</p>
-        <div class="addr">
-          <code id="addr-banjul">https://150.254.115.204/banjul-mcp/mcp</code>
-          <button class="btn small" type="button" data-copy="#addr-banjul" data-stat="copy-banjul">Copy<span class="vh"> the address of the African Charter Researcher connector</span></button>
-          <a class="btn small ghost" href="cursor://anysphere.cursor-deeplink/mcp/install?name=african-charter&amp;config=eyJ1cmwiOiJodHRwczovLzE1MC4yNTQuMTE1LjIwNC9iYW5qdWwtbWNwL21jcCJ9">Add to Cursor<span class="vh">: African Charter Researcher</span></a>
-          <a class="btn small ghost" href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522african-charter%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252F150.254.115.204%252Fbanjul-mcp%252Fmcp%2522%257D">Add to VS Code<span class="vh">: African Charter Researcher</span></a>
-        </div>
-      </li>
-      <li class="connector">
-        <h2>UN Travaux Préparatoires</h2>
-        <p class="conn-scope">Drafting records of the UDHR, the ICCPR and the ICESCR</p>
-        <div class="addr">
-          <code id="addr-travaux">https://150.254.115.204/travaux-api/mcp</code>
-          <button class="btn small" type="button" data-copy="#addr-travaux" data-stat="copy-travaux">Copy<span class="vh"> the address of the UN Travaux Préparatoires connector</span></button>
-          <a class="btn small ghost" href="cursor://anysphere.cursor-deeplink/mcp/install?name=travaux&amp;config=eyJ1cmwiOiJodHRwczovLzE1MC4yNTQuMTE1LjIwNC90cmF2YXV4LWFwaS9tY3AifQ==">Add to Cursor<span class="vh">: UN Travaux Préparatoires</span></a>
-          <a class="btn small ghost" href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522travaux%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252F150.254.115.204%252Ftravaux-api%252Fmcp%2522%257D">Add to VS Code<span class="vh">: UN Travaux Préparatoires</span></a>
-        </div>
-      </li>
-    </ul>
-
-    <div class="prose">
-      <p class="callout">However, the Free plan of Claude allows only one custom connector, so choose the corpus you need most. One address for all the corpora is planned.</p>
-      <p>HRC Voting, however, runs as an MCP server on your own computer (it works offline), and <a href="https://github.com/lszoszk/mcp-hrc-voting">its repository</a> explains how to install it.</p>
-      <section class="warn" aria-labelledby="ai-conf-h">
-        <h2 id="ai-conf-h">Confidential text</h2>
-        <p>The conversation with an assistant goes to the company that runs it (e.g., Anthropic for Claude, OpenAI for ChatGPT), so do not put confidential text into it, such as a draft submission or a client's file. The connectors themselves receive only what the assistant sends them in a search (the search terms or the citation to look up).</p>
-      </section>
-    </div>
-
-    <div class="steps">
-      <section class="step" aria-labelledby="step-claude">
-        <h2 id="step-claude">Claude (web and desktop app)</h2>
-        <p>Open Customize and then Connectors, click Add and choose Add custom connector. Give it a name, paste the address, choose No sign in and click Add. In a new chat, switch the connector on in the tools menu. On Team and Enterprise plans an owner adds the connector first in Organization settings, and members then click Connect.</p>
-        <p class="src"><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude help centre<span class="vh">: custom connectors</span></a></p>
-      </section>
-      <!-- Checked 10.11.2026 against OpenAI's developer documentation ("Connect and test your plugin"): custom MCP servers are now added as plugins. The page names no plans, only "account and workspace policies". -->
-      <section class="step" aria-labelledby="step-chatgpt">
-        <h2 id="step-chatgpt">ChatGPT</h2>
-        <p>Open Plugins, select the plus button and then Add custom MCP server. Give it a name, paste the address as the MCP server URL, choose no authentication, confirm the risk warning and select Create as a plugin. In a new chat, type @ and choose it. Whether you can add a custom server depends on your plan and, on a work account, on the settings of your workspace.</p>
-        <p class="src"><a href="https://developers.openai.com/plugins/deploy/connect-chatgpt">OpenAI documentation<span class="vh">: connecting a custom MCP server in ChatGPT</span></a></p>
-      </section>
-      <section class="step" aria-labelledby="step-cc">
-        <h2 id="step-cc">Claude Code</h2>
-        <p>Run the command below in a terminal, and the connector is available in every project.</p>
-        <div class="cmd">
-          <pre tabindex="0" role="region" aria-label="Claude Code commands"><code id="cmd-cc">claude mcp add --transport http unhrdb https://150.254.115.204/unhrdb-mcp-rpc/mcp --scope user
-claude mcp add --transport http echr https://150.254.115.204/echr-api/mcp --scope user
-claude mcp add --transport http african-charter https://150.254.115.204/banjul-mcp/mcp --scope user
-claude mcp add --transport http travaux https://150.254.115.204/travaux-api/mcp --scope user</code></pre>
-          <button class="btn small" type="button" data-copy="#cmd-cc" data-stat="copy-claude-code">Copy<span class="vh"> the Claude Code commands</span></button>
-        </div>
-      </section>
-      <section class="step" aria-labelledby="step-ide">
-        <h2 id="step-ide">Cursor and VS Code</h2>
-        <p>The buttons next to each address open the editor and add the connector after you confirm.</p>
-      </section>
-    </div>
-
-    <!-- Skills (22.12.2026). Zips: this repo's skills/ (built by skills/build.py) and the tools' own sites; Claude Code: .claude-plugin/marketplace.json in this repo.
-         Claude steps checked 22.12.2026 against the help centre article "Use skills in Claude". Copy linted with lsz-voice (../skills_section_copy.md). -->
-    <section class="skills" id="skills" aria-labelledby="skills-h">
-      <h2 id="skills-h">Skills</h2>
-      <div class="prose">
-        <p>A skill is a folder of instructions in the Agent Skills format, which Claude loads when a question concerns the tool: how to search its documents, how to cite a paragraph, which kind of source weighs more and what to check before relying on it. Skills work together with the connector. However, the skills of HRC Voting carry their own copy of the data and work offline, and the skill of African Charter Researcher may call the public server through a short script where the environment has network access.</p>
-      </div>
-      <ul class="skill-list">
-        <li><span class="sk-tool">UN Human Rights Database</span><span class="sk-files"><a href="skills/un-human-rights-research.zip" download><span class="vh">Download the skill </span>un-human-rights-research<span class="vh"> (zip)</span></a> <a href="skills/un-citation-check.zip" download><span class="vh">Download the skill </span>un-citation-check<span class="vh"> (zip)</span></a> <a href="skills/treaty-body-case-law.zip" download><span class="vh">Download the skill </span>treaty-body-case-law<span class="vh"> (zip)</span></a></span></li>
-        <li><span class="sk-tool">UHRI+</span><span class="sk-files"><a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus.zip" download><span class="vh">Download the skill </span>uhri-plus<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus-country-brief.zip" download><span class="vh">Download the skill </span>uhri-plus-country-brief<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus-legal-grounding.zip" download><span class="vh">Download the skill </span>uhri-plus-legal-grounding<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus-dashboard-link.zip" download><span class="vh">Download the skill </span>uhri-plus-dashboard-link<span class="vh"> (zip)</span></a></span></li>
-        <li><span class="sk-tool">HRC Voting</span><span class="sk-files"><a href="https://lszoszk.github.io/hrc-voting/skills/hrc-voting.zip" download><span class="vh">Download the skill </span>hrc-voting<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/hrc-voting/skills/hrc-voting-cite.zip" download><span class="vh">Download the skill </span>hrc-voting-cite<span class="vh"> (zip)</span></a></span></li>
-        <li><span class="sk-tool">HUDOC Researcher</span><span class="sk-files"><a href="https://github.com/lszoszk/mcp-echr/raw/main/skills/echr-research.zip" download><span class="vh">Download the skill </span>echr-research<span class="vh"> (zip)</span></a></span></li>
-        <li><span class="sk-tool">African Charter Researcher</span><span class="sk-files"><a href="skills/african-charter-research.zip" download><span class="vh">Download the skill </span>african-charter-research<span class="vh"> (zip)</span></a></span></li>
-        <li><span class="sk-tool">UN Travaux Préparatoires</span><span class="sk-files"><a href="https://lszoszk.github.io/travaux-preparatoires/skills/travaux-research.zip" download><span class="vh">Download the skill </span>travaux-research<span class="vh"> (zip)</span></a></span></li>
+<dialog id="citebox" class="citebox" aria-labelledby="cite-h">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2 id="cite-h" tabindex="-1" autofocus>How to cite</h2>
+  <div class="howcite">
+    <p class="ref">Łukasz Szoszkiewicz, <i>Human Rights Law Search</i> (version 2026.12, Adam Mickiewicz University 2026) &lt;https://lszoszk.github.io/<wbr>humanrights/&gt; accessed <span data-today>[date]</span>, DOI: <a href="https://doi.org/10.5281/zenodo.25668837">10.5281/zenodo.25668837</a></p>
+    <p class="hc-btns"><button type="button" class="cbtn" data-copy="ref">Copy</button> <button type="button" class="cbtn" data-copy="bib" aria-label="BibTeX, copy the reference in this format">BibTeX</button><span class="vh" aria-live="polite"></span></p>
+    <p>Cite the document you quote by its own reference (for instance, E/C.12/1999/10, para.&nbsp;13, or <i>Ponomaryovi v. Bulgaria</i>, no.&nbsp;5335/05, §&nbsp;63), as the official record is the source.</p>
+    <details>
+      <summary>If you used one of the tools</summary>
+      <p>Cite the tool by its own DOI, with the version or the date of access. The Zenodo pages of the tools export the reference in BibTeX and other formats.</p>
+      <ul class="dois">
+        <li><span>UN Human Rights Database <small>with Zuzanna Kowalska</small></span> <a href="https://doi.org/10.5281/zenodo.10495719">10.5281/zenodo.10495719</a></li>
+        <li><span>UHRI+</span> <a href="https://doi.org/10.5281/zenodo.21319464">10.5281/zenodo.21319464</a></li>
+        <li><span>HRC Voting</span> <a href="https://doi.org/10.5281/zenodo.21281232">10.5281/zenodo.21281232</a></li>
+        <li><span>HUDOC Researcher <small>with Sebastian Marcisz</small></span> <a href="https://doi.org/10.5281/zenodo.21319703">10.5281/zenodo.21319703</a></li>
+        <li><span>African Charter Researcher</span> <a href="https://doi.org/10.5281/zenodo.24841548">10.5281/zenodo.24841548</a></li>
+        <li><span>UN Travaux Préparatoires</span> <a href="https://doi.org/10.5281/zenodo.23940406">10.5281/zenodo.23940406</a></li>
+        <li><span>MCP server for the UN Human Rights Database and UHRI+</span> <a href="https://doi.org/10.5281/zenodo.21319705">10.5281/zenodo.21319705</a></li>
       </ul>
-      <div class="steps">
-        <section class="step" aria-labelledby="skills-claude">
-          <h3 id="skills-claude">Claude (web and desktop app)</h3>
-          <p>Download the zip file of a skill, click Plugins in the sidebar, then Add and Upload plugin, and choose the file. In older versions of the app, the same option is under Customize and then Skills. Skills require code execution, which is switched on in the settings (on Team and Enterprise plans, by an owner).</p>
-          <p class="src"><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude help centre<span class="vh">: skills</span></a></p>
-        </section>
-        <section class="step" aria-labelledby="skills-cc">
-          <h3 id="skills-cc">Claude Code</h3>
-          <p>Add the plugin marketplace of this site once, and then install the tools you need. The plugins bring the skills of a tool as well as its connector, where the tool has one.</p>
-          <div class="cmd">
-            <pre tabindex="0" role="region" aria-label="Claude Code commands for the skills"><code id="cmd-skills">claude plugin marketplace add lszoszk/humanrights
-claude plugin install unhrdb@human-rights-law
+    </details>
+  </div>
+</dialog>
+<div id="content">
+<section class="hero" aria-labelledby="top-h">
+  <div class="wrap subhero">
+    <div>
+      <h1 id="top-h">Use the documents in your AI assistant</h1>
+      <p class="lead">The search can also be added to Claude, ChatGPT or another assistant that supports the Model Context Protocol (MCP). The answer can then quote the paragraph as the document has it, with its symbol and number.</p>
+    </div>
+    <figure class="hfilm">
+      <div class="poster"><img src="https://lszoszk.github.io/assets/img/tools/ai-film-poster.jpg" alt="" width="1280" height="720"><button type="button" class="play" data-src="https://lszoszk.github.io/assets/video/ai-film.mp4" aria-label="Play the film on the connector (2 min 5 s, English subtitles in the picture)"><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button><span class="len" aria-hidden="true">2:05</span></div>
+      <details class="tr"><summary>Transcript<span class="vh"> of the film on the connector</span></summary><p>Ask an AI assistant about a general comment, and the answer is generated from its training data or from web pages found in a search, often summaries of the document, so a quotation or a paragraph number in it may not exist.</p><p>A connector, built on the Model Context Protocol, links the assistant to the same documents you search on these websites.</p><p>Ask, for instance, about restrictions that must be necessary in a democratic society, and the connector returns paragraph 40 of General Comment No. 37 verbatim, with its symbol.</p><p>The quotation in the answer then comes from the document itself, and you can check it by its symbol and paragraph number.</p><p>One address connects the documents of the United Nations, the Council of Europe, the African and the Inter-American systems, so a single connector is enough, even on the Free plan of Claude.</p><p>Adding it takes three steps: copy the address, add it in Claude, ChatGPT, Claude Code or your code editor, and ask for the paragraph with its number.</p><p>The answer is still generated, so it may shorten a quotation or attach it to the wrong paragraph, and Check finds such errors by comparing the quotations with the source.</p><p>In Claude and ChatGPT, web search is on by default, also on the free plans. In a test of 100 questions, answers written with the connector quoted the relevant paragraph word for word in 96 cases, compared with 55 with web search and 7 from training data alone.</p><p>In seven other languages, the answers quoted the relevant paragraph word for word in 27 to 29 of 30 questions, compared with 29 in English, but ten put a translation made by the model in quotation marks.</p><p>The official document remains the authority, one click away from every paragraph.</p></details>
+    </figure>
+  </div>
+</section>
+<main class="wrap">
+  <section aria-labelledby="add-h">
+    <h2 id="add-h">Add the connector in three steps</h2>
+    <p class="intro">The connector is hosted, so there is nothing to install.</p>
+    <ol class="addsteps">
+      <li><h3>Copy the address</h3>
+        <div class="mcpaddr"><code id="addr-search">https://150.254.115.204/<wbr>ihrl-search/mcp</code>
+          <button class="btn primary" type="button" data-copy="#addr-search" data-stat="copy-mcp-search">Copy<span class="vh"> the address of the connector</span></button></div>
+        <p class="note">One address covers all the documents, so a single connector is enough, also on the Free plan of Claude, which allows one custom connector.</p>
+      </li>
+      <li><h3>Add it to your assistant</h3>
+        <div role="tablist" aria-label="Assistant"><button type="button" role="tab" id="tab-claude" aria-controls="pane-claude" aria-selected="true">Claude</button><button type="button" role="tab" id="tab-chatgpt" aria-controls="pane-chatgpt" aria-selected="false" tabindex="-1">ChatGPT</button><button type="button" role="tab" id="tab-cc" aria-controls="pane-cc" aria-selected="false" tabindex="-1">Claude Code</button><button type="button" role="tab" id="tab-ide" aria-controls="pane-ide" aria-selected="false" tabindex="-1">Cursor and VS Code</button></div>
+      <div role="tabpanel" id="pane-claude" aria-labelledby="tab-claude"><p>Open Customize and then Connectors, click Add and choose Add custom connector. Give it a name, paste the address, choose No sign in and click Add. In a new chat, switch the connector on in the tools menu. On Team and Enterprise plans an owner adds the connector first in Organization settings, and members then click Connect.</p>
+        <p class="src"><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude help centre<span class="vh">: custom connectors</span></a></p></div>
+      <div role="tabpanel" id="pane-chatgpt" aria-labelledby="tab-chatgpt" hidden><p>Open Plugins, select the plus button and then Add custom MCP server. Give it a name, paste the address as the MCP server URL, choose no authentication, confirm the risk warning and select Create as a plugin. In a new chat, type @ and choose it. Whether you can add a custom server depends on your plan and, on a work account, on the settings of your workspace.</p>
+        <p class="src"><a href="https://developers.openai.com/plugins/deploy/connect-chatgpt">OpenAI documentation<span class="vh">: connecting a custom MCP server in ChatGPT</span></a></p></div>
+      <div role="tabpanel" id="pane-cc" aria-labelledby="tab-cc" hidden><p>Run the command below in a terminal, and the connector is available in every project.</p>
+        <div class="cmd">
+          <pre tabindex="0" role="region" aria-label="Claude Code command"><code id="cmd-cc">claude mcp add --transport http hrl-search https://150.254.115.204/ihrl-search/mcp --scope user</code></pre>
+          <button class="btn small" type="button" data-copy="#cmd-cc" data-stat="copy-claude-code">Copy<span class="vh"> the Claude Code command</span></button>
+        </div></div>
+      <div role="tabpanel" id="pane-ide" aria-labelledby="tab-ide" hidden><p>The buttons below open the editor, which adds the connector after you confirm.</p><p class="ide"><a class="btn" href="cursor://anysphere.cursor-deeplink/mcp/install?name=hrl-search&amp;config=eyJ1cmwiOiJodHRwczovLzE1MC4yNTQuMTE1LjIwNC9paHJsLXNlYXJjaC9tY3AifQ==">Add to Cursor</a><a class="btn" href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522hrl-search%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252F150.254.115.204%252Fihrl-search%252Fmcp%2522%257D">Add to VS Code</a></p></div>
+      </li>
+      <li><h3>Ask for the paragraph, with its number</h3>
+        <ul class="prompts">
+      <li><p id="p2">Find the judgments of the European Court of Human Rights on bans of marches and pride parades, and quote the key paragraph with the case name, application number and paragraph.</p><button class="btn" type="button" data-copy="#p2" data-stat="copy-prompt-2">Copy<span class="vh"> prompt 2</span></button></li>
+      <li><p id="p3">How have the African Commission on Human and Peoples’ Rights and the Inter-American Court of Human Rights treated bans of public demonstrations? Quote the key paragraphs with the document, its date and the paragraph number.</p><button class="btn" type="button" data-copy="#p3" data-stat="copy-prompt-3">Copy<span class="vh"> prompt 3</span></button></li>
+        </ul>
+        <details class="xtra"><summary>One more example</summary>
+          <ul class="prompts">
+      <li><p id="p4">Which recommendations on the right of peaceful assembly were made in the Universal Periodic Review in 2026? Quote five of them with the UN symbol, the State under review and the recommending State.</p><button class="btn" type="button" data-copy="#p4" data-stat="copy-prompt-4">Copy<span class="vh"> prompt 4</span></button></li>
+          </ul>
+        </details>
+        <p class="note">Keep confidential text out of the conversation, which goes to the company that runs the assistant (<a href="#lim-h">what the connector does not do</a>).</p>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="what-h">
+    <h2 id="what-h">What changes</h2>
+    <p class="intro">The connector searches the same documents as the website and returns the text verbatim.</p>
+    <ol class="flow">
+      <li><h3>You ask</h3><p class="ask">What did the Human Rights Committee say in General Comment No. 37 about restrictions on peaceful assembly that must be “necessary in a democratic society”? Quote the paragraphs with their numbers.</p></li>
+      <li><h3>The connector returns the paragraph</h3>
+        <blockquote class="para" cite="https://docs.un.org/en/CCPR/C/GC/37"><p>40. Article 21 provides that any restrictions must be “necessary in a democratic society”. Restrictions must therefore be necessary and proportionate in the context of a society based on democracy, the rule of law, political pluralism and human rights, as opposed to being merely reasonable or expedient. Such restrictions must be appropriate responses to a pressing social need, relating to one of the permissible grounds listed in article 21. They must also be the least intrusive among the measures that might serve the relevant protective function. Moreover, they must be proportionate, which requires a value assessment, weighing the nature and detrimental impact of the interference on the exercise of the right against the resultant benefit to one of the grounds for interfering. If the detriment outweighs the benefit, the restriction is disproportionate and thus not permissible.</p>
+          <footer>Human Rights Committee, General Comment No. 37 (2020), <a href="https://docs.un.org/en/CCPR/C/GC/37">CCPR/C/GC/37</a>, para. 40 · verbatim from the corpus</footer></blockquote></li>
+      <li><h3>The answer quotes it, and you check</h3><p>The answer can cite the paragraph by symbol and number, so you can open the official document or paste the answer into Check, which compares the quotations with the source.</p></li>
+    </ol>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <p class="intro">A skill is a folder of instructions in the Agent Skills format, which Claude loads when a question concerns the tool. It explains how to search the documents, how to cite a paragraph, which kind of source weighs more and what to check before relying on it. Skills work together with the connector.</p>
+    <div class="skhow">
+      <div><h3>Claude (web and desktop app)</h3>
+        <p><a class="btn" href="https://lszoszk.github.io/humanrights/skills/human-rights-law-search.zip" download>Download the skill (zip)<span class="vh"> of Human Rights Law Search</span></a></p>
+        <p>Download the zip file of a skill, click Plugins in the sidebar, then Add and Upload plugin, and choose the file. In older versions of the app, the same option is under Customize and then Skills. Skills require code execution, which is switched on in the settings (on Team and Enterprise plans, by an owner).</p>
+        <p class="src"><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude help centre<span class="vh">: skills</span></a></p></div>
+      <div><h3>Claude Code</h3>
+        <p>Add the plugin marketplace of this site once, and then install the tools you need. The plugins bring the skills of a tool as well as its connector, where the tool has one.</p>
+        <div class="cmd"><pre tabindex="0" role="region" aria-label="Claude Code commands for the skill"><code id="cmd-skills">claude plugin marketplace add lszoszk/humanrights
+claude plugin install human-rights-law-search@human-rights-law</code></pre>
+          <button class="btn" type="button" data-copy="#cmd-skills" data-stat="copy-skills-claude-code">Copy<span class="vh"> the Claude Code commands for the skill</span></button></div></div>
+    </div>
+    <details class="xtra"><summary>Skills and connectors of the other tools</summary>
+      <p class="note">Three tools also have a connector of their own, for what the search does not hold: the drafting records in <a href="https://lszoszk.github.io/travaux-preparatoires/">UN Travaux Préparatoires</a>, the votes in <a href="https://lszoszk.github.io/hrc-voting/">HRC Voting</a> and the citations between judgments in <a href="https://lszoszk.github.io/ECHR-Dashboard/">HUDOC Researcher</a>. Their pages explain how to add them.</p>
+      <p class="note">The skills of HRC Voting carry their own copy of the data and work offline, while the skills of Human Rights Law Search and African Charter Researcher may call the public server through a short script where the environment has network access.</p>
+      <ul class="skl">
+        <li><h4>UN Human Rights Database</h4><span class="skz"><a href="https://lszoszk.github.io/humanrights/skills/un-human-rights-research.zip" download><span class="vh">Download the skill </span>un-human-rights-research<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/humanrights/skills/un-citation-check.zip" download><span class="vh">Download the skill </span>un-citation-check<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/humanrights/skills/treaty-body-case-law.zip" download><span class="vh">Download the skill </span>treaty-body-case-law<span class="vh"> (zip)</span></a></span></li>
+        <li><h4>UHRI+</h4><span class="skz"><a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus.zip" download><span class="vh">Download the skill </span>uhri-plus<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus-country-brief.zip" download><span class="vh">Download the skill </span>uhri-plus-country-brief<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus-legal-grounding.zip" download><span class="vh">Download the skill </span>uhri-plus-legal-grounding<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/UnitedNations_recommendations/skills/uhri-plus-dashboard-link.zip" download><span class="vh">Download the skill </span>uhri-plus-dashboard-link<span class="vh"> (zip)</span></a></span></li>
+        <li><h4>HRC Voting</h4><span class="skz"><a href="https://lszoszk.github.io/hrc-voting/skills/hrc-voting.zip" download><span class="vh">Download the skill </span>hrc-voting<span class="vh"> (zip)</span></a> <a href="https://lszoszk.github.io/hrc-voting/skills/hrc-voting-cite.zip" download><span class="vh">Download the skill </span>hrc-voting-cite<span class="vh"> (zip)</span></a></span></li>
+        <li><h4>HUDOC Researcher</h4><span class="skz"><a href="https://github.com/lszoszk/mcp-echr/raw/main/skills/echr-research.zip" download><span class="vh">Download the skill </span>echr-research<span class="vh"> (zip)</span></a></span></li>
+        <li><h4>African Charter Researcher</h4><span class="skz"><a href="https://lszoszk.github.io/humanrights/skills/african-charter-research.zip" download><span class="vh">Download the skill </span>african-charter-research<span class="vh"> (zip)</span></a></span></li>
+        <li><h4>UN Travaux Préparatoires</h4><span class="skz"><a href="https://lszoszk.github.io/travaux-preparatoires/skills/travaux-research.zip" download><span class="vh">Download the skill </span>travaux-research<span class="vh"> (zip)</span></a></span></li>
+      </ul>
+      <div class="cmd"><pre tabindex="0" role="region" aria-label="Claude Code commands for the other tools"><code id="cmd-skills-more">claude plugin install unhrdb@human-rights-law
 claude plugin install uhri-plus@human-rights-law
 claude plugin install hrc-voting@human-rights-law
 claude plugin install hudoc-researcher@human-rights-law
 claude plugin install african-charter-researcher@human-rights-law
 claude plugin install travaux@human-rights-law</code></pre>
-            <button class="btn small" type="button" data-copy="#cmd-skills" data-stat="copy-skills-claude-code">Copy<span class="vh"> the Claude Code commands for the skills</span></button>
-          </div>
-        </section>
-      </div>
-    </section>
+        <button class="btn" type="button" data-copy="#cmd-skills-more" data-stat="copy-skills-claude-code-more">Copy<span class="vh"> the Claude Code commands for the other tools</span></button></div>
+    </details>
+  </section>
 
-    <h2 class="prompts-h" id="prompts-h">Example prompts</h2>
-    <ul class="prompts" aria-labelledby="prompts-h">
-      <!-- Prompts on peaceful assembly (10.11.2026), each checked against its corpus: GC 37 ¶40 (unhrdb); Alekseyev v. Russia, no. 4916/07, and Bączkowski and Others v. Poland, no. 1543/06 (echr); 15 speeches on "democratic society" under ICCPR art. 21, 1949–1952 (travaux); 118 UPR recommendations of 2026 with the theme (UHRI). -->
-      <li><p id="p1">What did the Human Rights Committee say in General Comment No. 37 about restrictions on peaceful assembly that must be “necessary in a democratic society”? Quote the paragraphs with their numbers.</p>
-        <button class="btn small" type="button" data-copy="#p1" data-stat="copy-prompt-1">Copy<span class="vh"> the first prompt</span></button></li>
-      <li><p id="p2">Find the judgments of the European Court of Human Rights on bans of marches and pride parades, and quote the key paragraph with the case name, application number and paragraph.</p>
-        <button class="btn small" type="button" data-copy="#p2" data-stat="copy-prompt-2">Copy<span class="vh"> the second prompt</span></button></li>
-      <li><p id="p3">What did the delegations in the Commission on Human Rights say between 1949 and 1952 about the words “in a democratic society” in the article that became Article 21 of the ICCPR? Cite each speech by UN symbol and page or paragraph.</p>
-        <button class="btn small" type="button" data-copy="#p3" data-stat="copy-prompt-3">Copy<span class="vh"> the third prompt</span></button></li>
-      <li><p id="p4">Which recommendations on the right of peaceful assembly were made in the Universal Periodic Review in 2026? Quote five of them with the UN symbol, the State under review and the recommending State.</p>
-        <button class="btn small" type="button" data-copy="#p4" data-stat="copy-prompt-4">Copy<span class="vh"> the fourth prompt</span></button></li>
+  <section class="limits" aria-labelledby="lim-h">
+    <h2 id="lim-h">What the connector does not do</h2>
+    <ul>
+      <li><b>It does not make the answer verbatim.</b>The answer is still generated by the model, so it may misquote a paragraph, attach a quotation to the wrong one or state a finding the text does not contain.</li>
+      <li><b>It finds only what the search finds.</b>If the connector returns nothing, a relevant paragraph may still exist, so try other words or search on this website.</li>
+      <li><b>It does not replace the official text.</b>Some corpora include machine translations and shortened UN recommendations from 2006–2011 (both marked as such), as well as text read from scanned pages. For this reason, quote from the official document, which is one click away.</li>
+      <li><b>It does not keep the conversation confidential.</b>The conversation with an assistant goes to the company that runs it (e.g., Anthropic for Claude, OpenAI for ChatGPT), so do not put confidential text into it, such as a draft submission or a client's file. The connector itself receives only what the assistant sends it in a search (the search terms or the citation to look up).</li>
     </ul>
-
-    <section class="check-step" aria-labelledby="check-h">
-      <h2 id="check-h">Check the answer</h2>
-      <p>The assistant writes its own answer, and it may still misquote a paragraph or attach a quotation to the wrong one. For this reason, paste the answer into Check before you use it, which compares every quotation and citation with the source (<a href="https://lszoszk.github.io/generalcomments/#check">Check in the UN Human Rights Database</a> for UN documents, <a href="https://lszoszk.github.io/ECHR-Dashboard/check.html">HUDOC Researcher Check</a> for the judgments of the Court, <a href="https://lszoszk.github.io/african-charter-researcher/#check">African Charter Researcher Check</a> for the African Commission and Court and <a href="https://lszoszk.github.io/travaux-preparatoires/#view=check">Travaux Check</a> for the drafting records). The first three keep your text in the browser and fetch only the identifiers of the cited documents, while Travaux Check reads the text on its server and keeps it nowhere.</p>
-    </section>
-
-    <!-- Later: a 90 s film on the connectors goes here (the placeholder was removed for the launch on 10.11.2026). -->
-  </div>
-</section>
+    <div class="check" id="check">
+      <h3>Check the answer before you use it</h3>
+      <p>Paste the answer into Check, which compares the quotations and citations with the source (<a href="https://lszoszk.github.io/generalcomments/#check">Check in the UN Human Rights Database</a> for UN documents, <a href="https://lszoszk.github.io/ECHR-Dashboard/check.html">HUDOC Researcher Check</a> for the judgments of the Court, <a href="https://lszoszk.github.io/african-charter-researcher/#check">African Charter Researcher Check</a> for the African Commission and Court and <a href="https://lszoszk.github.io/travaux-preparatoires/#view=check">Travaux Check</a> for the drafting records).</p>
+      <p class="note">The first three keep your text in the browser and fetch only the identifiers of the cited documents, while Travaux Check reads the text on its server and keeps it nowhere.</p>
+    </div>
+  </section>
 </main>
-
-<footer class="foot">
-  <div class="wrap foot-short">
-    <ul class="foot-links">
-      <li><a href="about.html">About and data</a></li>
-      <li><a href="https://huggingface.co/lszoszk">Datasets on Hugging Face</a></li>
-      <li><a href="about.html#cite">How to cite</a></li>
-      <li><a href="about.html#accessibility">Accessibility</a></li>
-      <li><a href="about.html#privacy">Privacy</a></li>
-    </ul>
-    <p>© 2026 <a href="https://lszoszk.github.io/">Łukasz Szoszkiewicz</a> · Adam Mickiewicz University, Poznań</p>
-  </div>
+</div>
+<p id="live" class="vh" aria-live="polite"></p>
+<footer class="wrap">
+  <ul class="foot-links"><li><a href="about.html">About and data</a></li><li><a href="about.html#cite" data-cite>How to cite</a></li><li><a href="about.html#accessibility">Accessibility</a></li><li><a href="about.html#privacy">Privacy</a></li></ul>
+  <p>© 2026 <a href="https://lszoszk.github.io/">Łukasz Szoszkiewicz</a> · Adam Mickiewicz University, Poznań</p>
 </footer>
-
-<div class="vh" role="status" aria-live="polite" id="live"></div>
+<script>
+document.querySelectorAll('[data-cite]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('citebox').showModal(); });   // bez JS: about.html#cite
+document.querySelectorAll('.howcite').forEach(c => {
+  const now = new Date(), ref = c.querySelector('.ref'), said = c.querySelector('[aria-live]');
+  c.querySelector('[data-today]').textContent = now.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+  const bib = "@dataset{szoszkiewicz_human_rights_law_search_2026,\n  author    = {Szoszkiewicz, {\\L}ukasz},\n  title     = {Human Rights Law Search},\n  version   = {2026.12},\n  year      = {2026},\n  publisher = {Zenodo},\n  doi       = {10.5281/zenodo.25668837},\n  url       = {https://lszoszk.github.io/humanrights/},\n  urldate   = {DATE}\n}".replace('DATE', now.toLocaleDateString('sv-SE'));   // sv-SE: RRRR-MM-DD w strefie użytkownika
+  c.querySelectorAll('[data-copy]').forEach(b => { const label = b.textContent; b.onclick = async () => {
+    const isRef = b.dataset.copy === 'ref', text = isRef ? ref.textContent : bib;
+    try {
+      if (isRef && window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({'text/plain': new Blob([text], {type: 'text/plain'}), 'text/html': new Blob([ref.innerHTML.replace('<wbr>', '')], {type: 'text/html'})})]);   // z kursywą do Worda
+      else await navigator.clipboard.writeText(text);
+    } catch { said.textContent = 'Copying is blocked in this browser'; b.textContent = 'Not copied'; setTimeout(() => { b.textContent = label; said.textContent = ''; }, 2500); return; }
+    b.textContent = 'Copied'; said.textContent = isRef ? 'Reference copied' : 'BibTeX copied';
+    setTimeout(() => { b.textContent = label; said.textContent = ''; }, 1800);
+  }; });
+});
+document.querySelectorAll('.play').forEach(b => b.onclick = () => {   // film w miejscu plakatu, jak na głównej
+  const v = Object.assign(document.createElement('video'), {src: b.dataset.src, controls: true, playsInline: true});
+  v.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^Play /, ''));
+  b.parentNode.replaceChildren(v); v.focus(); v.play().catch(() => {});
+});
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const pick = t => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); };
+tabs.forEach((t, i) => { t.onclick = () => pick(t); t.onkeydown = ev => { const d = {ArrowRight: 1, ArrowLeft: -1}[ev.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); } }; });
+</script>
 </body>
 </html>

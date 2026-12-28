@@ -79,7 +79,7 @@
 
   function klik(e) {
     var el = e.target && e.target.closest && e.target.closest('[data-stat],a[href],button,summary,[role="button"],[data-live],[data-open]');
-    if (!el) return;
+    if (!el || el.closest('#who-card')) return;
     var a = el.closest('a[href]'), et;
     if (el.hasAttribute('data-stat')) et = 'klik/' + czysc(el.getAttribute('data-stat'), 40);
     else if (a && !el.hasAttribute('data-live') && !el.hasAttribute('data-open') && (a.getAttribute('href') || '#').charAt(0) !== '#') {

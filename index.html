@@ -1,478 +1,1015 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-api="https://150.254.115.204/ihrl-search/api/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Human Rights Law as Data</title>
-<meta name="description" content="Six free tools that search the documents of UN human rights bodies and the decisions of regional human rights bodies (the European Court of Human Rights, and the African Commission, the African Court and the ACERWC) paragraph by paragraph, with a ready citation and the original one click away.">
+<title>Human Rights Law Search: UN, European, African and Inter-American documents</title>
+<meta name="description" content="Search over 80,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.">
 <link rel="canonical" href="https://lszoszk.github.io/humanrights/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Human Rights Law as Data">
-<meta property="og:description" content="Find what UN bodies and regional human rights courts actually said: six free tools, paragraph by paragraph, citation ready, the original one click away.">
+<meta property="og:site_name" content="Human Rights Law as Data">
+<meta property="og:title" content="Human Rights Law Search: UN, European, African and Inter-American documents">
+<meta property="og:description" content="Search over 80,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.">
 <meta property="og:url" content="https://lszoszk.github.io/humanrights/">
-<meta property="og:image" content="https://lszoszk.github.io/humanrights/assets/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Human Rights Law as Data: Find what UN bodies and regional human rights courts actually said.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239a2a22'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' text-anchor='middle' fill='%23fff'%3E%C2%B6%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
-<script src="main.js" defer></script>
-<script src="statystyki.js" defer></script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {"@type": "WebPage", "@id": "https://lszoszk.github.io/humanrights/", "name": "Human Rights Law as Data", "url": "https://lszoszk.github.io/humanrights/", "inLanguage": "en",
-     "author": {"@id": "#lsz"}},
-    {"@type": "Person", "@id": "#lsz", "name": "Łukasz Szoszkiewicz", "url": "https://lszoszk.github.io/", "affiliation": {"@type": "CollegeOrUniversity", "name": "Adam Mickiewicz University, Poznań"}},
-    {"@type": "SoftwareApplication", "name": "UN Human Rights Database", "url": "https://lszoszk.github.io/generalcomments/", "applicationCategory": "Research", "operatingSystem": "Web", "isAccessibleForFree": true, "sameAs": "https://doi.org/10.5281/zenodo.10495719", "author": [{"@id": "#lsz"}, {"@type": "Person", "name": "Zuzanna Kowalska"}]},
-    {"@type": "SoftwareApplication", "name": "UHRI+", "url": "https://lszoszk.github.io/UnitedNations_recommendations/", "applicationCategory": "Research", "operatingSystem": "Web", "isAccessibleForFree": true, "sameAs": "https://doi.org/10.5281/zenodo.21319464", "author": {"@id": "#lsz"}},
-    {"@type": "SoftwareApplication", "name": "HRC Voting", "url": "https://lszoszk.github.io/hrc-voting/", "applicationCategory": "Research", "operatingSystem": "Web", "isAccessibleForFree": true, "sameAs": "https://doi.org/10.5281/zenodo.21281232", "author": {"@id": "#lsz"}},
-    {"@type": "SoftwareApplication", "name": "African Charter Researcher", "url": "https://lszoszk.github.io/african-charter-researcher/", "applicationCategory": "Research", "operatingSystem": "Web", "isAccessibleForFree": true, "author": [{"@id": "#lsz"}]},
-    {"@type": "SoftwareApplication", "name": "HUDOC Researcher", "url": "https://lszoszk.github.io/ECHR-Dashboard/", "applicationCategory": "Research", "operatingSystem": "Web", "isAccessibleForFree": true, "sameAs": "https://doi.org/10.5281/zenodo.21319703", "author": [{"@id": "#lsz"}, {"@type": "Person", "name": "Sebastian Marcisz"}]},
-    {"@type": "SoftwareApplication", "name": "UN Travaux Préparatoires", "url": "https://lszoszk.github.io/travaux-preparatoires/", "applicationCategory": "Research", "operatingSystem": "Web", "isAccessibleForFree": true, "sameAs": "https://doi.org/10.5281/zenodo.23940406", "author": {"@id": "#lsz"}},
-    {"@type": "VideoObject", "name": "Challenging a ban on a protest", "description": "A 100-second film that follows one task, challenging a ban on a peaceful assembly, through the four UN tools: Article 21 of the ICCPR, General Comment No. 37 and the jurisprudence of the Human Rights Committee in the UN Human Rights Database, the drafting records in UN Travaux Préparatoires, recommendations in UHRI+, votes in HRC Voting, and the citation check. English subtitles.", "thumbnailUrl": "https://lszoszk.github.io/humanrights/assets/img/hero-film-poster.jpg", "uploadDate": "2026-11-10", "duration": "PT1M42S", "contentUrl": "https://lszoszk.github.io/humanrights/assets/video/hero-film.mp4", "encodingFormat": "video/mp4", "inLanguage": "en", "author": {"@id": "#lsz"}},
-    {"@type": "VideoObject", "name": "HUDOC Researcher in 100 seconds", "description": "A 100-second film on HUDOC Researcher, an independent toolkit built on HUDOC data for paragraph-level work with the case law of the European Court of Human Rights. English subtitles.", "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/hudoc-researcher-film-poster.jpg", "uploadDate": "2026-10-12", "duration": "PT1M42S", "contentUrl": "https://lszoszk.github.io/assets/video/hudoc-researcher-film.mp4", "encodingFormat": "video/mp4", "inLanguage": "en", "author": {"@id": "#lsz"}},
-    {"@type": "VideoObject", "name": "UN Travaux Préparatoires in 90 seconds", "description": "A 90-second film on UN Travaux Préparatoires, an independent resource built from the UN's own drafting records of the Universal Declaration of Human Rights and the two Covenants (1946–66). English subtitles.", "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/travaux-film-poster.jpg", "uploadDate": "2026-11-04", "duration": "PT1M29S", "contentUrl": "https://lszoszk.github.io/assets/video/travaux-film.mp4", "encodingFormat": "video/mp4", "inLanguage": "en", "author": {"@id": "#lsz"}},
-    {"@type": "VideoObject", "name": "African Charter Researcher in 100 seconds", "description": "A 100-second film on African Charter Researcher, an independent tool built on the documents of the African Commission on Human and Peoples' Rights, the African Court on Human and Peoples' Rights and the ACERWC: the decisions split into their paragraphs with findings and themes, Search and its citation, Influence, the Workspace, the other documents and their translations, Ask, Statistics, Check and the MCP connector. English subtitles.", "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/african-charter-researcher-film-poster.jpg", "uploadDate": "2026-12-04", "duration": "PT1M41S", "contentUrl": "https://lszoszk.github.io/assets/video/african-charter-researcher-film.mp4", "encodingFormat": "video/mp4", "inLanguage": "en", "author": {"@type": "Person", "name": "Łukasz Szoszkiewicz"}},
-    {"@type": "VideoObject", "name": "HRC Voting in 110 seconds", "description": "A 110-second film on HRC Voting, an independent tool built on the voting records of the OHCHR Library and the UN Digital Library: the Commission on Human Rights, the Human Rights Council and the Third Committee of the General Assembly, Topics, the roll-call map, amendments, the committee and plenary votes, Countries, Blocs, Texts, the gaps in the catalogue and the MCP server. English subtitles.", "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/hrc-voting-film-poster.jpg", "uploadDate": "2026-12-22", "duration": "PT1M50S", "contentUrl": "https://lszoszk.github.io/assets/video/hrc-voting-film.mp4", "encodingFormat": "video/mp4", "inLanguage": "en", "author": {"@type": "Person", "name": "Łukasz Szoszkiewicz"}},
-    {"@type": "VideoObject", "name": "UHRI+ in 100 seconds", "description": "A 100-second film on UHRI+, an independent tool built on the Universal Human Rights Index of OHCHR and the bayefsky.com archive: recommendations of the Universal Periodic Review, the treaty bodies and the Special Procedures, the overview of a theme, Search and its citation, Profiles, Labels, export, offline search and the MCP connector. English subtitles.", "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/uhri-film-poster.jpg", "uploadDate": "2026-12-22", "duration": "PT1M42S", "contentUrl": "https://lszoszk.github.io/assets/video/uhri-film.mp4", "encodingFormat": "video/mp4", "inLanguage": "en", "author": {"@type": "Person", "name": "Łukasz Szoszkiewicz"}},
-    {"@type": "VideoObject", "name": "The UN Human Rights Database in 100 seconds", "description": "A 100-second film on the UN Human Rights Database, an independent tool built on the UN's own documents: general comments, the decisions of eight treaty bodies and the thematic reports of the Special Procedures, paragraph by paragraph, with Search and its citation, the reader, the citation network, Ask, Check and the MCP connector. English subtitles.", "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/unhrdb-film-poster.jpg", "uploadDate": "2026-12-22", "duration": "PT1M39S", "contentUrl": "https://lszoszk.github.io/assets/video/unhrdb-film.mp4", "encodingFormat": "video/mp4", "inLanguage": "en", "author": {"@type": "Person", "name": "Łukasz Szoszkiewicz"}}
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://lszoszk.github.io/humanrights/",
+   "url": "https://lszoszk.github.io/humanrights/",
+   "name": "Human Rights Law Search: UN, European, African and Inter-American documents",
+   "description": "Search over 80,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://lszoszk.github.io/humanrights/#lsz",
+   "name": "Łukasz Szoszkiewicz",
+   "url": "https://lszoszk.github.io/",
+   "sameAs": "https://orcid.org/0000-0001-6671-2893",
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Adam Mickiewicz University, Poznań",
+    "url": "https://amu.edu.pl/"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Human Rights Law Search",
+   "url": "https://lszoszk.github.io/humanrights/",
+   "description": "Search over 80,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.",
+   "applicationCategory": "Research",
+   "operatingSystem": "Web",
+   "isAccessibleForFree": true,
+   "sameAs": "https://doi.org/10.5281/zenodo.25668836",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "UN Human Rights Database",
+   "url": "https://lszoszk.github.io/generalcomments/",
+   "description": "Read what treaty bodies and Special Procedures wrote, paragraph by paragraph.",
+   "applicationCategory": "Research",
+   "operatingSystem": "Web",
+   "isAccessibleForFree": true,
+   "sameAs": "https://doi.org/10.5281/zenodo.10495719",
+   "author": [
+    {
+     "@id": "https://lszoszk.github.io/humanrights/#lsz"
+    },
+    {
+     "@type": "Person",
+     "name": "Zuzanna Kowalska"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "UHRI+",
+   "url": "https://lszoszk.github.io/UnitedNations_recommendations/",
+   "description": "Find the recommendations made to a State by the UPR, treaty bodies and Special Procedures.",
+   "applicationCategory": "Research",
+   "operatingSystem": "Web",
+   "isAccessibleForFree": true,
+   "sameAs": "https://doi.org/10.5281/zenodo.21319464",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "HRC Voting",
+   "url": "https://lszoszk.github.io/hrc-voting/",
+   "description": "See how States voted on human rights resolutions at the UN since 1946.",
+   "applicationCategory": "Research",
+   "operatingSystem": "Web",
+   "isAccessibleForFree": true,
+   "sameAs": "https://doi.org/10.5281/zenodo.21281232",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "UN Travaux Préparatoires",
+   "url": "https://lszoszk.github.io/travaux-preparatoires/",
+   "description": "Follow the drafting of the Universal Declaration and the two Covenants, speech by speech.",
+   "applicationCategory": "Research",
+   "operatingSystem": "Web",
+   "isAccessibleForFree": true,
+   "sameAs": "https://doi.org/10.5281/zenodo.23940406",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "HUDOC Researcher",
+   "url": "https://lszoszk.github.io/ECHR-Dashboard/",
+   "description": "Search the case law of the European Court of Human Rights by paragraph, with its citation network.",
+   "applicationCategory": "Research",
+   "operatingSystem": "Web",
+   "isAccessibleForFree": true,
+   "sameAs": "https://doi.org/10.5281/zenodo.21319703",
+   "author": [
+    {
+     "@id": "https://lszoszk.github.io/humanrights/#lsz"
+    },
+    {
+     "@type": "Person",
+     "name": "Sebastian Marcisz"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "African Charter Researcher",
+   "url": "https://lszoszk.github.io/african-charter-researcher/",
+   "description": "Search the documents of the African Commission, Court and Children’s Committee, with findings and citations.",
+   "applicationCategory": "Research",
+   "operatingSystem": "Web",
+   "isAccessibleForFree": true,
+   "sameAs": "https://doi.org/10.5281/zenodo.24841548",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "HUDOC Researcher in 100 seconds",
+   "description": "A 100-second film on HUDOC Researcher, an independent toolkit built on HUDOC data for paragraph-level work with the case law of the European Court of Human Rights. English subtitles.",
+   "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/hudoc-researcher-film-poster.jpg",
+   "uploadDate": "2026-10-12",
+   "duration": "PT1M42S",
+   "contentUrl": "https://lszoszk.github.io/assets/video/hudoc-researcher-film.mp4",
+   "encodingFormat": "video/mp4",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "UN Travaux Préparatoires in 90 seconds",
+   "description": "A 90-second film on UN Travaux Préparatoires, an independent resource built from the UN's own drafting records of the Universal Declaration of Human Rights and the two Covenants (1946–66). English subtitles.",
+   "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/travaux-film-poster.jpg",
+   "uploadDate": "2026-11-04",
+   "duration": "PT1M29S",
+   "contentUrl": "https://lszoszk.github.io/assets/video/travaux-film.mp4",
+   "encodingFormat": "video/mp4",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "African Charter Researcher in 100 seconds",
+   "description": "A 100-second film on African Charter Researcher, an independent tool built on the documents of the African Commission on Human and Peoples' Rights, the African Court on Human and Peoples' Rights and the ACERWC: the decisions split into their paragraphs with findings and themes, Search and its citation, Influence, the Workspace, the other documents and their translations, Ask, Statistics, Check and the MCP connector. English subtitles.",
+   "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/african-charter-researcher-film-poster.jpg",
+   "uploadDate": "2026-12-04",
+   "duration": "PT1M41S",
+   "contentUrl": "https://lszoszk.github.io/assets/video/african-charter-researcher-film.mp4",
+   "encodingFormat": "video/mp4",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "HRC Voting in 110 seconds",
+   "description": "A 110-second film on HRC Voting, an independent tool built on the voting records of the OHCHR Library and the UN Digital Library: the Commission on Human Rights, the Human Rights Council and the Third Committee of the General Assembly, Topics, the roll-call map, amendments, the committee and plenary votes, Countries, Blocs, Texts, the gaps in the catalogue and the MCP server. English subtitles.",
+   "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/hrc-voting-film-poster.jpg",
+   "uploadDate": "2026-12-22",
+   "duration": "PT1M50S",
+   "contentUrl": "https://lszoszk.github.io/assets/video/hrc-voting-film.mp4",
+   "encodingFormat": "video/mp4",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "UHRI+ in 100 seconds",
+   "description": "A 100-second film on UHRI+, an independent tool built on the Universal Human Rights Index of OHCHR and the bayefsky.com archive: recommendations of the Universal Periodic Review, the treaty bodies and the Special Procedures, the overview of a theme, Search and its citation, Profiles, Labels, export, offline search and the MCP connector. English subtitles.",
+   "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/uhri-film-poster.jpg",
+   "uploadDate": "2026-12-22",
+   "duration": "PT1M42S",
+   "contentUrl": "https://lszoszk.github.io/assets/video/uhri-film.mp4",
+   "encodingFormat": "video/mp4",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "The UN Human Rights Database in 100 seconds",
+   "description": "A 100-second film on the UN Human Rights Database, an independent tool built on the UN's own documents: general comments, the decisions of eight treaty bodies and the thematic reports of the Special Procedures, paragraph by paragraph, with Search and its citation, the reader, the citation network, Ask, Check and the MCP connector. English subtitles.",
+   "thumbnailUrl": "https://lszoszk.github.io/assets/img/tools/unhrdb-film-poster.jpg",
+   "uploadDate": "2026-12-22",
+   "duration": "PT1M39S",
+   "contentUrl": "https://lszoszk.github.io/assets/video/unhrdb-film.mp4",
+   "encodingFormat": "video/mp4",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   }
+  }
+ ]
 }
 </script>
+<meta name="claude:search" content="One search box across the case law and practice of international human rights bodies: UN treaty bodies, special procedures, Human Rights Council and General Assembly resolutions, the European Court of Human Rights, the European Committee of Social Rights, the African Commission, Court and Committee, and the Inter-American Court and Commission (official English versions). Results are paragraphs with their number, body, date and State, linked back to the specialised tools. A proportional bar of the four systems doubles as the filter.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://lszoszk.github.io/humanrights/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lszoszk.github.io/humanrights/og-image.png">
+<link rel="stylesheet" href="b.css">
+<script src="statystyki.js" defer></script>
+<script src="who.js" data-tool="human-rights-law-search" data-avoid="#f" data-endpoint="https://lszoszk.goatcounter.com/count" defer></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="bar">
-  <div class="wrap bar-in">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">¶</span> Human Rights Law as Data</a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#tools">Tools</a></li>
-        <li><a href="#data">Data</a></li>
-        <li><a href="ai.html">Use with AI</a></li>
-        <li><a href="about.html#cite">Cite</a></li>
-        <li><a href="about.html">About</a></li>
+<body class="start">
+<a class="skip" href="#search">Skip to the search</a>
+<header class="wrap top">
+  <a class="home" href="./"><span class="mark" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="translate(0.00 0.00) scale(1.0)"><path d="M21.99 10.15 L21.36 10.13 L20.75 10.09 L20.15 10.03 L19.56 9.97 L18.98 9.93 L18.40 9.92 L17.81 9.95 L17.22 10.04 L16.63 10.18 L16.04 10.40 L15.48 10.69 L14.94 11.06 L14.44 11.48 L13.99 11.97 L13.60 12.51 L13.26 13.08 L12.99 13.69 L12.79 14.32 L12.66 14.97 L12.56 15.64 L12.49 16.33 L12.44 17.03 L12.41 17.75 L12.40 18.49 L12.40 19.50 L12.40 20.50 L12.40 21.50 L12.40 22.50 L12.40 23.50 L12.40 24.50 L12.40 25.50 L12.40 26.48 L12.40 26.74 L12.39 26.95 L12.39 27.15 L12.40 27.34 L12.42 27.51 L12.45 27.68 L12.49 27.84 L12.52 28.01 L12.55 28.17 L12.58 28.34 L12.60 28.52 L12.60 28.71 L12.59 28.90 L12.55 29.11 L12.49 29.33 L12.39 29.55 L12.27 29.77 L12.10 29.99 L11.90 30.20 L11.66 30.39 L11.38 30.57 L11.07 30.72 L10.72 30.83 L9.40 32.00 L10.72 33.17 L11.07 33.28 L11.38 33.43 L11.66 33.61 L11.90 33.80 L12.10 34.01 L12.27 34.23 L12.39 34.45 L12.49 34.67 L12.55 34.89 L12.59 35.10 L12.60 35.29 L12.60 35.48 L12.58 35.66 L12.55 35.83 L12.52 35.99 L12.49 36.16 L12.45 36.32 L12.42 36.49 L12.40 36.66 L12.39 36.85 L12.39 37.05 L12.40 37.26 L12.40 37.52 L12.40 38.50 L12.40 39.50 L12.40 40.50 L12.40 41.50 L12.40 42.50 L12.40 43.50 L12.40 44.50 L12.40 45.51 L12.41 46.25 L12.44 46.97 L12.49 47.67 L12.56 48.36 L12.66 49.03 L12.79 49.68 L12.99 50.31 L13.26 50.92 L13.60 51.49 L13.99 52.03 L14.44 52.52 L14.94 52.94 L15.48 53.31 L16.04 53.60 L16.63 53.82 L17.22 53.96 L17.81 54.05 L18.40 54.08 L18.98 54.07 L19.56 54.03 L20.15 53.97 L20.75 53.91 L21.36 53.87 L21.99 53.85 L22.01 52.15 L21.42 52.11 L20.90 52.00 L20.42 51.84 L20.00 51.63 L19.64 51.39 L19.35 51.13 L19.13 50.86 L18.97 50.59 L18.87 50.34 L18.81 50.10 L18.80 49.88 L18.81 49.68 L18.84 49.49 L18.86 49.29 L18.88 49.09 L18.89 48.86 L18.87 48.60 L18.83 48.30 L18.77 47.97 L18.71 47.57 L18.66 47.13 L18.63 46.64 L18.61 46.09 L18.60 45.49 L18.60 44.50 L18.60 43.50 L18.60 42.50 L18.60 41.50 L18.60 40.50 L18.60 39.50 L18.60 38.50 L18.60 37.48 L18.59 37.00 L18.55 36.49 L18.47 36.00 L18.34 35.51 L18.18 35.03 L17.97 34.57 L17.72 34.13 L17.44 33.71 L17.13 33.32 L16.78 32.96 L16.41 32.63 L16.02 32.33 L15.61 32.07 L15.19 31.85 L14.75 31.66 L14.31 31.51 L13.86 31.38 L13.42 31.28 L12.97 31.20 L12.51 31.14 L12.06 31.08 L11.60 31.03 L11.13 30.97 L11.60 32.00 L11.13 33.03 L11.60 32.97 L12.06 32.92 L12.51 32.86 L12.97 32.80 L13.42 32.72 L13.86 32.62 L14.31 32.49 L14.75 32.34 L15.19 32.15 L15.61 31.93 L16.02 31.67 L16.41 31.37 L16.78 31.04 L17.13 30.68 L17.44 30.29 L17.72 29.87 L17.97 29.43 L18.18 28.97 L18.34 28.49 L18.47 28.00 L18.55 27.51 L18.59 27.00 L18.60 26.52 L18.60 25.50 L18.60 24.50 L18.60 23.50 L18.60 22.50 L18.60 21.50 L18.60 20.50 L18.60 19.50 L18.60 18.51 L18.61 17.91 L18.63 17.36 L18.66 16.87 L18.71 16.43 L18.77 16.03 L18.83 15.70 L18.87 15.40 L18.89 15.14 L18.88 14.91 L18.86 14.71 L18.84 14.51 L18.81 14.32 L18.80 14.12 L18.81 13.90 L18.87 13.66 L18.97 13.41 L19.13 13.14 L19.35 12.87 L19.64 12.61 L20.00 12.37 L20.42 12.16 L20.90 12.00 L21.42 11.89 L22.01 11.85Z" fill="currentColor"/><path d="M41.99 11.85 L42.58 11.89 L43.10 12.00 L43.58 12.16 L44.00 12.37 L44.36 12.61 L44.65 12.87 L44.87 13.14 L45.03 13.41 L45.13 13.66 L45.19 13.90 L45.20 14.12 L45.19 14.32 L45.16 14.51 L45.14 14.71 L45.12 14.91 L45.11 15.14 L45.13 15.40 L45.17 15.70 L45.23 16.03 L45.29 16.43 L45.34 16.87 L45.37 17.36 L45.39 17.91 L45.40 18.51 L45.40 19.50 L45.40 20.50 L45.40 21.50 L45.40 22.50 L45.40 23.50 L45.40 24.50 L45.40 25.50 L45.40 26.52 L45.41 27.00 L45.45 27.51 L45.53 28.00 L45.66 28.49 L45.82 28.97 L46.03 29.43 L46.28 29.87 L46.56 30.29 L46.87 30.68 L47.22 31.04 L47.59 31.37 L47.98 31.67 L48.39 31.93 L48.81 32.15 L49.25 32.34 L49.69 32.49 L50.14 32.62 L50.58 32.72 L51.03 32.80 L51.49 32.86 L51.94 32.92 L52.40 32.97 L52.87 33.03 L52.40 32.00 L52.87 30.97 L52.40 31.03 L51.94 31.08 L51.49 31.14 L51.03 31.20 L50.58 31.28 L50.14 31.38 L49.69 31.51 L49.25 31.66 L48.81 31.85 L48.39 32.07 L47.98 32.33 L47.59 32.63 L47.22 32.96 L46.87 33.32 L46.56 33.71 L46.28 34.13 L46.03 34.57 L45.82 35.03 L45.66 35.51 L45.53 36.00 L45.45 36.49 L45.41 37.00 L45.40 37.48 L45.40 38.50 L45.40 39.50 L45.40 40.50 L45.40 41.50 L45.40 42.50 L45.40 43.50 L45.40 44.50 L45.40 45.49 L45.39 46.09 L45.37 46.64 L45.34 47.13 L45.29 47.57 L45.23 47.97 L45.17 48.30 L45.13 48.60 L45.11 48.86 L45.12 49.09 L45.14 49.29 L45.16 49.49 L45.19 49.68 L45.20 49.88 L45.19 50.10 L45.13 50.34 L45.03 50.59 L44.87 50.86 L44.65 51.13 L44.36 51.39 L44.00 51.63 L43.58 51.84 L43.10 52.00 L42.58 52.11 L41.99 52.15 L42.01 53.85 L42.64 53.87 L43.25 53.91 L43.85 53.97 L44.44 54.03 L45.02 54.07 L45.60 54.08 L46.19 54.05 L46.78 53.96 L47.37 53.82 L47.96 53.60 L48.52 53.31 L49.06 52.94 L49.56 52.52 L50.01 52.03 L50.40 51.49 L50.74 50.92 L51.01 50.31 L51.21 49.68 L51.34 49.03 L51.44 48.36 L51.51 47.67 L51.56 46.97 L51.59 46.25 L51.60 45.51 L51.60 44.50 L51.60 43.50 L51.60 42.50 L51.60 41.50 L51.60 40.50 L51.60 39.50 L51.60 38.50 L51.60 37.52 L51.60 37.26 L51.61 37.05 L51.61 36.85 L51.60 36.66 L51.58 36.49 L51.55 36.32 L51.51 36.16 L51.48 35.99 L51.45 35.83 L51.42 35.66 L51.40 35.48 L51.40 35.29 L51.41 35.10 L51.45 34.89 L51.51 34.67 L51.61 34.45 L51.73 34.23 L51.90 34.01 L52.10 33.80 L52.34 33.61 L52.62 33.43 L52.93 33.28 L53.28 33.17 L54.60 32.00 L53.28 30.83 L52.93 30.72 L52.62 30.57 L52.34 30.39 L52.10 30.20 L51.90 29.99 L51.73 29.77 L51.61 29.55 L51.51 29.33 L51.45 29.11 L51.41 28.90 L51.40 28.71 L51.40 28.52 L51.42 28.34 L51.45 28.17 L51.48 28.01 L51.51 27.84 L51.55 27.68 L51.58 27.51 L51.60 27.34 L51.61 27.15 L51.61 26.95 L51.60 26.74 L51.60 26.48 L51.60 25.50 L51.60 24.50 L51.60 23.50 L51.60 22.50 L51.60 21.50 L51.60 20.50 L51.60 19.50 L51.60 18.49 L51.59 17.75 L51.56 17.03 L51.51 16.33 L51.44 15.64 L51.34 14.97 L51.21 14.32 L51.01 13.69 L50.74 13.08 L50.40 12.51 L50.01 11.97 L49.56 11.48 L49.06 11.06 L48.52 10.69 L47.96 10.40 L47.37 10.18 L46.78 10.04 L46.19 9.95 L45.60 9.92 L45.02 9.93 L44.44 9.97 L43.85 10.03 L43.25 10.09 L42.64 10.13 L42.01 10.15Z" fill="currentColor"/><circle cx="32" cy="21.5" r="6.2" fill="currentColor"/><path d="M22.6 45.5C22.6 35.4 26.6 30.6 32 30.6S41.4 35.4 41.4 45.5Z" fill="currentColor"/></g></svg></span><span class="name">Human Rights Law as Data</span></a>
+  <nav aria-label="Main"><a href="./#tools" data-tools>Tools</a><a href="use-cases.html">Use cases</a><a href="ai.html">Use with AI</a><a href="data.html">Data</a><a href="about.html#cite" data-cite>Cite</a><a href="about.html">About</a></nav>
+<dialog id="citebox" class="citebox" aria-labelledby="cite-h">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2 id="cite-h" tabindex="-1" autofocus>How to cite</h2>
+  <div class="howcite">
+    <p class="ref">Łukasz Szoszkiewicz, <i>Human Rights Law Search</i> (version 2026.12, Adam Mickiewicz University 2026) &lt;https://lszoszk.github.io/<wbr>humanrights/&gt; accessed <span data-today>[date]</span>, DOI: <a href="https://doi.org/10.5281/zenodo.25668837">10.5281/zenodo.25668837</a></p>
+    <p class="hc-btns"><button type="button" class="cbtn" data-copy="ref">Copy</button> <button type="button" class="cbtn" data-copy="bib" aria-label="BibTeX, copy the reference in this format">BibTeX</button><span class="vh" aria-live="polite"></span></p>
+    <p>Cite the document you quote by its own reference (for instance, E/C.12/1999/10, para.&nbsp;13, or <i>Ponomaryovi v. Bulgaria</i>, no.&nbsp;5335/05, §&nbsp;63), as the official record is the source.</p>
+    <details>
+      <summary>If you used one of the tools</summary>
+      <p>Cite the tool by its own DOI, with the version or the date of access. The Zenodo pages of the tools export the reference in BibTeX and other formats.</p>
+      <ul class="dois">
+        <li><span>UN Human Rights Database <small>with Zuzanna Kowalska</small></span> <a href="https://doi.org/10.5281/zenodo.10495719">10.5281/zenodo.10495719</a></li>
+        <li><span>UHRI+</span> <a href="https://doi.org/10.5281/zenodo.21319464">10.5281/zenodo.21319464</a></li>
+        <li><span>HRC Voting</span> <a href="https://doi.org/10.5281/zenodo.21281232">10.5281/zenodo.21281232</a></li>
+        <li><span>HUDOC Researcher <small>with Sebastian Marcisz</small></span> <a href="https://doi.org/10.5281/zenodo.21319703">10.5281/zenodo.21319703</a></li>
+        <li><span>African Charter Researcher</span> <a href="https://doi.org/10.5281/zenodo.24841548">10.5281/zenodo.24841548</a></li>
+        <li><span>UN Travaux Préparatoires</span> <a href="https://doi.org/10.5281/zenodo.23940406">10.5281/zenodo.23940406</a></li>
+        <li><span>MCP server for the UN Human Rights Database and UHRI+</span> <a href="https://doi.org/10.5281/zenodo.21319705">10.5281/zenodo.21319705</a></li>
       </ul>
-    </nav>
+    </details>
   </div>
+</dialog>
 </header>
 
-<main id="main">
-
-<!-- ============ HERO ============ -->
-<section class="hero" id="top" aria-labelledby="hero-h">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="tagline">Find it. Cite it. Check it.</p>
-      <h1 id="hero-h">Find what UN bodies and regional human rights courts actually said</h1>
-      <p class="lead">Six free tools search the documents of UN human rights bodies and the judgments of regional human rights courts paragraph by paragraph, with a ready citation and the original one click away.</p>
-    </div>
-
-    <!-- Hero film, 10.11.2026: peaceful assembly, the four UN tools (plan and sources: ../films/hero_film_plan_assembly.md; render: ../films/out/hero2_v1_subs_web.mp4). Subtitles are in the picture, as in the HUDOC and Travaux films. -->
-    <figure class="hero-film" aria-labelledby="hero-film-cap">
-      <video controls preload="none" playsinline poster="assets/img/hero-film-poster.jpg" width="1920" height="1080">
-        <source src="assets/video/hero-film.mp4" type="video/mp4">
-        Your browser cannot play embedded video; <a href="assets/video/hero-film.mp4">download the film (mp4, 17 MB)</a>.
-      </video>
-      <figcaption id="hero-film-cap">Challenging a ban on a protest with the four UN tools, in 100 seconds and with English subtitles in the picture. The film shows the counts of the day it was recorded. <a href="#transcript-hero" data-transcript>Read the transcript</a></figcaption>
-      <details class="transcript" id="transcript-hero">
-        <summary>Transcript<span class="vh"> of the film Challenging a ban on a protest</span></summary>
-          <p>A lawyer who challenges a ban on a peaceful assembly starts with the treaty, here Article 21 of the International Covenant on Civil and Political Rights, which allows only restrictions necessary in a democratic society.</p>
-          <p>The UN Human Rights Database is the first to make all General Comments of the treaty bodies searchable paragraph by paragraph, and it also holds their jurisprudence and the thematic reports of the Special Procedures.</p>
-          <p>Here, General Comment No. 37 explains the test, one click on Jurisprudence shows how the Committee applies it, for instance, to a picket refused in Saint Petersburg (Savolaynen v. Russian Federation, 2022), and one more click copies the paragraph with its citation.</p>
-          <p>If the meaning is still unclear, UN Travaux Préparatoires shows the drafting debate, in which Eleanor Roosevelt opposed these words because of their ambiguity and René Cassin defined a democratic society as one based upon respect for human rights.</p>
-          <p>UHRI+ gathers more than 3,700 recommendations and observations on peaceful assembly from the Universal Periodic Review, the treaty bodies and the Special Procedures, and HRC Voting shows how States vote on the resolution of the Human Rights Council on peaceful protests.</p>
-          <p>In the age of AI, one may want to verify a quotation from a UN document seen in a draft or online before using it, and Check does it in a few seconds: here it finds the quotation in paragraph 40, while the draft cites paragraph 41.</p>
-          <p>Behind the four tools are three principles: no answer is generated, the paragraph is the unit, and every passage is one click from the source.</p>
-          <p>Human Rights Law as Data. Find it. Cite it. Check it.</p>
-      </details>
-    </figure>
-  </div>
-
+<section class="hero" id="search" aria-label="Search">
   <div class="wrap">
-    <ul class="numbers">
-      <li><strong>320k+</strong><span>paragraphs of UN bodies</span></li>
-      <li><strong>270k+</strong><span>recommendations to States</span></li>
-      <li><strong>29k+</strong><span>judgments of the European Court of Human Rights</span></li>
-      <li><strong>80k+</strong><span>votes by States</span></li>
-    </ul>
-
-    <h2 class="chips-h" id="tasks-h">Start from your task</h2>
-    <ul class="chips" aria-labelledby="tasks-h">
-      <li><a class="chip" href="https://lszoszk.github.io/generalcomments/?q=%22necessary+in+a+democratic+society%22&amp;tb=CCPR">
-        <span class="chip-task">The Committee's reading of an article</span>
-        <span class="chip-eg">Restrictions on peaceful assembly (General Comment No. 37)</span>
-        <span class="chip-tool">UN Human Rights Database</span></a></li>
-      <!-- UHRI+ reads its filters from the hash (checked 8.11.2026; Overview with the theme filter checked 9.11.2026). No single State in the example (Łukasz, 9.11.2026). Keep it in the hash: a ?query would reach GoatCounter. -->
-      <li><a class="chip" href="https://lszoszk.github.io/UnitedNations_recommendations/dashboard.html#view=overview&amp;theme=Right%20to%20peaceful%20assembly">
-        <span class="chip-task">Seeing what UN mechanisms recommend</span>
-        <span class="chip-eg">Recommendations and observations on peaceful assembly, all States</span>
-        <span class="chip-tool">UHRI+</span></a></li>
-      <li><a class="chip" href="https://lszoszk.github.io/ECHR-Dashboard/?q=%22democratic+society%22+case%3A1543%2F06">
-        <span class="chip-task">Litigating in Strasbourg</span>
-        <span class="chip-eg">The bans of a march in Warsaw (Bączkowski and Others v. Poland)</span>
-        <span class="chip-tool">HUDOC Researcher</span></a></li>
-      <!-- HRC Voting reads #res=<symbol> since PR lszoszk/hrc-voting#3 (merged 10.11.2026): the record with a roll-call opens its roll-call sheet. -->
-      <li><a class="chip" href="https://lszoszk.github.io/hrc-voting/#res=A/HRC/RES/25/38">
-        <span class="chip-task">Lobbying on a resolution</span>
-        <span class="chip-eg">The vote on peaceful protests in 2014 (A/HRC/RES/25/38)</span>
-        <span class="chip-tool">HRC Voting</span></a></li>
-      <li><a class="chip" href="https://lszoszk.github.io/travaux-preparatoires/#view=search&amp;q=%22democratic+society%22&amp;instrument=ICCPR">
-        <span class="chip-task">What the drafters meant</span>
-        <span class="chip-eg">“In a democratic society” in the Covenant debates</span>
-        <span class="chip-tool">UN Travaux Préparatoires</span></a></li>
-      <li><div class="chip chip-multi">
-        <span class="chip-task">Checking a draft before it goes out</span>
-        <span class="chip-eg">Citations and quotations checked against the judgments or the drafting records</span>
-        <span class="chip-links">
-          <a class="chip-tool" href="https://lszoszk.github.io/ECHR-Dashboard/check.html">HUDOC Researcher Check<span class="vh">: citations of the European Court of Human Rights</span></a>
-          <a class="chip-tool" href="https://lszoszk.github.io/travaux-preparatoires/#view=check">Travaux Check<span class="vh">: citations of the UN drafting records</span></a>
-        </span></div></li>
-    </ul>
+    <h1>Search over 80,000 documents of international human rights law</h1>
+    <p class="lead">The search goes through the documents of UN bodies and of the European, African and Inter-American systems paragraph by paragraph, and shows the passage with a ready citation and a link to the official text.</p>
+    <form id="f" role="search">
+      <span class="qbox">
+        <input id="q" type="search" autocomplete="off" spellcheck="false" maxlength="300" placeholder="Describe an issue, or type the words to find" aria-label="Search">
+        <button type="button" class="opsbtn" id="opsbtn" aria-label="Search operators" aria-expanded="false" aria-controls="opspop">?</button>
+        <div class="opspop" id="opspop" hidden>
+          <b>Search operators</b>
+          <dl><dt><code>"exact phrase"</code></dt><dd>these words in this order</dd>
+            <dt><code>detent*</code></dt><dd>any ending (detention, detentions)</dd>
+            <dt><code>-word</code></dt><dd>leaves the word out</dd>
+            <dt><code>a OR b</code></dt><dd>either word</dd></dl>
+          <p>With operators, the other words must appear close together. Without quotes or operators, the search goes by meaning.</p>
+        </div>
+      </span>
+      <button class="go" type="submit">Search</button>
+    </form>
+    <div class="ladder" id="level">
+      <div class="caprow"><span class="cap" id="levelcap">Documents searched</span><button type="button" class="lvmore" id="lvmore" aria-expanded="false">Change</button></div>
+      <div class="steps" role="radiogroup" aria-labelledby="levelcap">
+        <button type="button" role="radio" data-l="1"><i></i><b>Case law &amp; general comments<span class="def">default</span></b><small>Judgments, decisions on cases, general comments<span class="n"></span></small></button>
+        <button type="button" role="radio" data-l="2"><i></i><b>+ Concluding observations</b><small>Reviews of State reports<span class="n"></span></small></button>
+        <button type="button" role="radio" data-l="3"><i></i><b>+ Special Procedures, UPR, resolutions</b><small>Thematic reports and country visits, UPR, resolutions, commissions of inquiry<span class="n"></span></small></button>
+      </div>
+    </div>
+    <p class="try">Try <button type="button">solitary confinement</button><span class="sep"> · </span><button type="button">"best interests of the child"</button><span class="sep"> · </span><button type="button">freedom of expression online</button></p>
+    <p class="hint">Write in plain words, in any language. The search also finds paragraphs that use other words. <button type="button" class="linkish" data-about>How the search works</button></p>
+    <div class="spec" id="spec">
+      <span class="cap">Human rights systems</span>
+      <div class="bars" id="bars"></div>
+      <div class="labels" id="labels"></div>
+    </div>
   </div>
 </section>
 
-<!-- ============ TOOLS ============ -->
-<section class="tools" id="tools" aria-labelledby="tools-h">
-  <div class="wrap">
-    <h2 id="tools-h">The UN human rights system</h2>
+<main class="wrap">
+  <div class="tools">
+    <span id="status" aria-live="polite"></span>
+    <div class="match" id="match" role="group" aria-label="How to match" hidden>
+      <button type="button" data-m="auto" aria-pressed="true">By meaning</button>
+      <button type="button" data-m="words" aria-pressed="false">Exact words<small id="exn"></small></button>
+    </div>
+    <button class="refine" id="refine" type="button" aria-expanded="false" aria-controls="filters">Refine</button>
+  </div>
+  <div id="filters">
+    <div class="pick" id="state"></div>
+    <label>From <input id="y1" class="yr" type="number" inputmode="numeric" min="1946" max="2027" placeholder="1946"></label>
+    <label>To <input id="y2" class="yr" type="number" inputmode="numeric" min="1946" max="2027" placeholder="2026"></label>
+    <div class="pick" id="src"></div>
+    <div class="pick" id="body"></div>
+    <label>Sort <select id="order"><option value="mix">Relevance</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited first</option></select></label>
+  </div>
+  <div id="inside" class="landing">
+    <section id="example" aria-labelledby="exh" hidden>
+      <div class="exhead">
+        <h2 id="exh">Example · the first 3 of <span id="exnum"></span> matches by meaning for <b id="exq"></b></h2>
+        <a id="exall" href="./">See all</a>
+      </div>
+      <ol id="exlist"></ol>
+      <details class="howto">
+        <summary>How to read a result</summary>
+        <p>The text is the paragraph as the body published it (shortened and machine-translated paragraphs are marked), and the title opens the official document. “Cited by” counts the later documents in this search that cite the document. For the most cited 10%, it also gives the rank among documents of the same type from the same system and year (e.g., a judgment of the European Court from 2023 is compared only with other judgments of this Court from 2023). However, the citations are extracted automatically from the texts, so the numbers are approximate. <a href="about.html#search">How the search works</a></p>
+      </details>
+    </section>
 
-    <ul class="cards">
-
-      <!-- UNHRDB -->
-      <li class="card" id="unhrdb">
-        <!-- Silent loop, peaceful assembly, recorded on the live site 8.11.2026 (../films/tools/h2-capture-find.cjs, cut and encoded by ../films/tools/make_loop.py). -->
-        <div class="card-media has-loop">
-          <div class="loop-frame">
-          <video class="loop" muted loop playsinline preload="metadata" width="1280" height="960" poster="assets/img/unhrdb-loop-poster.jpg" aria-label="Animation without sound: in the UN Human Rights Database, a search for “necessary in a democratic society”, narrowed to the Human Rights Committee, returns paragraph 40 of General Comment No. 37 (CCPR/C/GC/37) with the search words highlighted; one click on the cite button copies the citation in OSCOLA format.">
-            <source src="assets/video/unhrdb-loop.mp4" type="video/mp4">
-          </video>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>UN Human Rights Database</h3>
-          <p>What UN treaty bodies and Special Procedures wrote, paragraph by paragraph.</p>
-          <ul class="metrics">
-            <li><strong>320k+</strong> paragraphs</li>
-            <li><strong>6,000+</strong> UN documents</li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="https://lszoszk.github.io/generalcomments/">Open<span class="vh"> the UN Human Rights Database</span></a>
-            <button class="btn" type="button" aria-expanded="false" aria-controls="film-unhrdb" data-film>Film (100 s)<span class="vh">: UN Human Rights Database</span></button>
-          </div>
-        </div>
-        <!-- 100-second film since 22.12.2026 (../../tool_films_2026-12/: narration, plan and render) -->
-        <div class="film" id="film-unhrdb" hidden>
-          <figure>
-            <video controls preload="none" playsinline poster="https://lszoszk.github.io/assets/img/tools/unhrdb-film-poster.jpg" width="1280" height="720" aria-describedby="film-unhrdb-cap">
-              <source src="https://lszoszk.github.io/assets/video/unhrdb-film.mp4" type="video/mp4">
-              Your browser cannot play embedded video; <a href="https://lszoszk.github.io/assets/video/unhrdb-film.mp4">download the film (mp4, 17 MB)</a>.
-            </video>
-            <figcaption id="film-unhrdb-cap">The UN Human Rights Database in 100 seconds, with English subtitles in the picture. The film shows the counts of the day it was recorded. <a href="#transcript-unhrdb" data-transcript>Read the transcript</a></figcaption>
-          </figure>
-          <details class="transcript" id="transcript-unhrdb">
-            <summary>Transcript<span class="vh"> of the UN Human Rights Database film</span></summary>
-            <p>UN treaty bodies and the Special Procedures have written thousands of general comments, decisions and thematic reports, and finding the paragraph to cite usually means reading them document by document. The UN Human Rights Database, an independent tool built on the UN's own documents, brings them into one place, paragraph by paragraph.</p>
+    <section id="tools" class="deeper" aria-labelledby="toolsh">
+      <h2 id="toolsh">For deeper work, six tools built on the same documents</h2>
+      <p>The films show the tools at work, take less than two minutes and have English subtitles in the picture.</p>
+      <div class="tiles">
+      <article class="tile" style="--c:var(--un)">
+        <div class="poster"><img src="https://lszoszk.github.io/assets/img/tools/unhrdb-film-poster.jpg" alt="" loading="lazy" width="800" height="450"><button type="button" class="play" data-src="https://lszoszk.github.io/assets/video/unhrdb-film.mp4" aria-label="Play the film on UN Human Rights Database (1 min 39 s, English subtitles in the picture)"><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button><span class="len" aria-hidden="true">1:39</span></div>
+        <span class="sys">United Nations</span>
+        <h3><a href="https://lszoszk.github.io/generalcomments/">UN Human Rights Database</a></h3>
+        <p>Read what treaty bodies and Special Procedures wrote, paragraph by paragraph.</p>
+        <details class="tr"><summary>Transcript<span class="vh"> of the film on UN Human Rights Database</span></summary><p>UN treaty bodies and the Special Procedures have written thousands of general comments, decisions and thematic reports, and finding the paragraph to cite usually means reading them document by document. The UN Human Rights Database, an independent tool built on the UN's own documents, brings them into one place, paragraph by paragraph.</p>
             <p>It holds the general comments, the decisions of eight treaty bodies and the thematic reports of the Special Procedures, more than 6,300 documents in 329,000 paragraphs. Search takes phrases and operators and keeps the general comments, the decisions and the reports apart, as their legal weight differs. A result opens with its paragraph number, the paragraphs around it and a citation in eleven formats, with a link to the UN document. The reader adds the outline of the document, related paragraphs and your notes, which stay in your browser.</p>
             <p>The citation network shows which decisions cite a general comment (66 for General Comment No. 37) and lists the references found to be wrong. Ask takes a question in plain words and returns the closest paragraphs verbatim. Check compares the UN citations in your text with the catalogue and flags a paragraph that does not exist or a general comment that was never adopted.</p>
-            <p>The MCP connector and three Claude skills connect an AI assistant to the same paragraphs, so that its answers quote them verbatim. The UN document remains the authority, one click away from every paragraph.</p>
-          </details>
-        </div>
-      </li>
-
-      <!-- UHRI+ -->
-      <li class="card" id="uhri">
-        <!-- Silent loop, peaceful assembly, all States, recorded on the live site 9.11.2026 (../films/tools/h2-capture-overview.cjs, cut and encoded by ../films/tools/make_loop.py). -->
-        <div class="card-media has-loop">
-          <div class="loop-frame">
-          <video class="loop" muted loop playsinline preload="metadata" width="1280" height="960" poster="assets/img/uhri-loop-poster.jpg" aria-label="Animation without sound: the UHRI+ overview for the theme “Right to peaceful assembly” shows 3,723 recommendations and observations, of which 2,060 come from the Universal Periodic Review, 1,004 from the treaty bodies and 659 from the Special Procedures; a world map shows where they were addressed and a chart shows their number by year since 2006.">
-            <source src="assets/video/uhri-loop.mp4" type="video/mp4">
-          </video>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>UHRI+</h3>
-          <p>Recommendations to States from the Universal Periodic Review, treaty bodies and Special Procedures.</p>
-          <ul class="metrics">
-            <li><strong>270k+</strong> recommendations</li>
-            <li><strong>2006–2026</strong></li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="https://lszoszk.github.io/UnitedNations_recommendations/">Open<span class="vh"> UHRI+</span></a>
-            <button class="btn" type="button" aria-expanded="false" aria-controls="film-uhri" data-film>Film (100 s)<span class="vh">: UHRI+</span></button>
-          </div>
-        </div>
-        <!-- 100-second film since 22.12.2026 (../../tool_films_2026-12/: narration, plan and render) -->
-        <div class="film" id="film-uhri" hidden>
-          <figure>
-            <video controls preload="none" playsinline poster="https://lszoszk.github.io/assets/img/tools/uhri-film-poster.jpg" width="1280" height="720" aria-describedby="film-uhri-cap">
-              <source src="https://lszoszk.github.io/assets/video/uhri-film.mp4" type="video/mp4">
-              Your browser cannot play embedded video; <a href="https://lszoszk.github.io/assets/video/uhri-film.mp4">download the film (mp4, 15 MB)</a>.
-            </video>
-            <figcaption id="film-uhri-cap">UHRI+ in 100 seconds, with English subtitles in the picture. The film shows the counts of the day it was recorded. <a href="#transcript-uhri" data-transcript>Read the transcript</a></figcaption>
-          </figure>
-          <details class="transcript" id="transcript-uhri">
-            <summary>Transcript<span class="vh"> of the UHRI+ film</span></summary>
-            <p>Every year, the Universal Periodic Review, the treaty bodies and the Special Procedures address thousands of recommendations to States, and the Universal Human Rights Index of OHCHR collects them in one database. UHRI+, an independent tool built on the Index, lets you search and count them across States, mechanisms and years.</p>
+            <p>The MCP connector and three Claude skills connect an AI assistant to the same paragraphs, so that its answers quote them verbatim. The UN document remains the authority, one click away from every paragraph.</p></details>
+      </article>
+      <article class="tile" style="--c:var(--un)">
+        <div class="poster"><img src="https://lszoszk.github.io/assets/img/tools/uhri-film-poster.jpg" alt="" loading="lazy" width="800" height="450"><button type="button" class="play" data-src="https://lszoszk.github.io/assets/video/uhri-film.mp4" aria-label="Play the film on UHRI+ (1 min 42 s, English subtitles in the picture)"><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button><span class="len" aria-hidden="true">1:42</span></div>
+        <span class="sys">United Nations</span>
+        <h3><a href="https://lszoszk.github.io/UnitedNations_recommendations/">UHRI+</a></h3>
+        <p>Find the recommendations made to a State by the UPR, treaty bodies and Special Procedures.</p>
+        <details class="tr"><summary>Transcript<span class="vh"> of the film on UHRI+</span></summary><p>Every year, the Universal Periodic Review, the treaty bodies and the Special Procedures address thousands of recommendations to States, and the Universal Human Rights Index of OHCHR collects them in one database. UHRI+, an independent tool built on the Index, lets you search and count them across States, mechanisms and years.</p>
             <p>It holds more than 320,000 records, and those of 1986 to 2006 come from the bayefsky.com archive of the concluding observations of the treaty bodies. Choose a theme, such as the right to peaceful assembly, and the overview splits its 3,810 records between the three mechanisms, on a map and on a timeline. Search takes word forms, phrases and operators, and a result opens in a side panel with its UN symbol, paragraph and a citation ready to copy.</p>
             <p>Profiles summarize States, groups, themes and mechanisms, and Labels lets you code the whole corpus with your own rules. Filtered records export to Excel, CSV or JSON, and the whole corpus, or your own export from the Index, can be searched offline in the browser. The counts show how often a State was reviewed, not how it performs, and the themes of the older records were assigned automatically.</p>
-            <p>The hosted MCP connector and four Claude skills connect an AI assistant to the same records, so that its answers quote them verbatim, with the UN symbol. The reports of the UN bodies remain the authority, one click away from every recommendation.</p>
-          </details>
-        </div>
-      </li>
-
-      <!-- HRC Voting -->
-      <li class="card" id="hrc-voting">
-        <!-- Silent loop, peaceful assembly, recorded on the live site 8.11.2026 (../films/tools/h2-capture-politics.cjs, cut and encoded by ../films/tools/make_loop.py). -->
-        <div class="card-media has-loop">
-          <div class="loop-frame">
-          <video class="loop" muted loop playsinline preload="metadata" width="1280" height="960" poster="assets/img/hrc-voting-loop-poster.jpg" aria-label="Animation without sound: in HRC Voting, the subject “Right to Assembly - Public Demonstrations”, with amendments, lists the recorded votes on the Human Rights Council’s resolutions on peaceful protests from 2014 to 2024; the roll-call of A/HRC/56/L.45, an amendment of the Russian Federation to the 2024 resolution, shows it rejected by 4 votes to 26, with 14 abstentions, on a map of how each State voted.">
-            <source src="assets/video/hrc-voting-loop.mp4" type="video/mp4">
-          </video>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>HRC Voting</h3>
-          <p>How States voted on human rights resolutions at the UN since 1946.</p>
-          <ul class="metrics">
-            <li><strong>80k+</strong> country votes</li>
-            <li><strong>1946–2026</strong></li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="https://lszoszk.github.io/hrc-voting/">Open<span class="vh"> HRC Voting</span></a>
-            <button class="btn" type="button" aria-expanded="false" aria-controls="film-hrc-voting" data-film>Film (110 s)<span class="vh">: HRC Voting</span></button>
-          </div>
-        </div>
-        <!-- 110-second film since 22.12.2026 (../../tool_films_2026-12/: narration, plan and render) -->
-        <div class="film" id="film-hrc-voting" hidden>
-          <figure>
-            <video controls preload="none" playsinline poster="https://lszoszk.github.io/assets/img/tools/hrc-voting-film-poster.jpg" width="1280" height="720" aria-describedby="film-hrc-voting-cap">
-              <source src="https://lszoszk.github.io/assets/video/hrc-voting-film.mp4" type="video/mp4">
-              Your browser cannot play embedded video; <a href="https://lszoszk.github.io/assets/video/hrc-voting-film.mp4">download the film (mp4, 13 MB)</a>.
-            </video>
-            <figcaption id="film-hrc-voting-cap">HRC Voting in 110 seconds, with English subtitles in the picture. The film shows the counts of the day it was recorded. <a href="#transcript-hrc-voting" data-transcript>Read the transcript</a></figcaption>
-          </figure>
-          <details class="transcript" id="transcript-hrc-voting">
-            <summary>Transcript<span class="vh"> of the HRC Voting film</span></summary>
-            <p>Since 1946, UN human rights bodies have adopted thousands of resolutions, and the record of who voted how is kept text by text in the OHCHR Library and the UN Digital Library. HRC Voting, an independent tool built on these records, brings them into one place.</p>
+            <p>The hosted MCP connector and four Claude skills connect an AI assistant to the same records, so that its answers quote them verbatim, with the UN symbol. The reports of the UN bodies remain the authority, one click away from every recommendation.</p></details>
+      </article>
+      <article class="tile" style="--c:var(--un)">
+        <div class="poster"><img src="https://lszoszk.github.io/assets/img/tools/hrc-voting-film-poster.jpg" alt="" loading="lazy" width="800" height="450"><button type="button" class="play" data-src="https://lszoszk.github.io/assets/video/hrc-voting-film.mp4" aria-label="Play the film on HRC Voting (1 min 50 s, English subtitles in the picture)"><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button><span class="len" aria-hidden="true">1:50</span></div>
+        <span class="sys">United Nations</span>
+        <h3><a href="https://lszoszk.github.io/hrc-voting/">HRC Voting</a></h3>
+        <p>See how States voted on human rights resolutions at the UN since 1946.</p>
+        <details class="tr"><summary>Transcript<span class="vh"> of the film on HRC Voting</span></summary><p>Since 1946, UN human rights bodies have adopted thousands of resolutions, and the record of who voted how is kept text by text in the OHCHR Library and the UN Digital Library. HRC Voting, an independent tool built on these records, brings them into one place.</p>
             <p>It covers the Commission on Human Rights, the Human Rights Council and the Third Committee of the General Assembly, with the position of the States in more than 2,700 recorded votes. Topics follow the subject tags of the OHCHR catalogue, such as the resolutions on peaceful protests. A click on a symbol opens the roll-call, with a map of how the States voted, the official result and a link to the record.</p>
             <p>Amendments are kept apart from resolutions. In 2024, for instance, an amendment to the text on peaceful protests was rejected by 4 votes to 26, and the resolution itself was adopted without a vote. For the General Assembly, the committee vote stands next to the plenary vote, with the States that changed their position.</p>
             <p>Countries shows the record of a State and its closest voting partners, Blocs shows which States vote alike and how united the regional groups are, and Texts searches the resolutions clause by clause. The catalogue has gaps, and in about one recorded vote in fifty the positions of the States do not add up to the official totals, as the Methodology explains.</p>
-            <p>The MCP server and two Claude skills connect an AI assistant to the same records, so that its answers give the symbol and the vote. The records of the OHCHR Library and the UN Digital Library remain the authority, one click away from every vote.</p>
-          </details>
-        </div>
-      </li>
-
-      <!-- Travaux -->
-      <li class="card" id="travaux">
-        <!-- Silent loop, peaceful assembly, recorded on the live site 8.11.2026 (../films/tools/h2-capture-origin.cjs, cut and encoded by ../films/tools/make_loop.py). -->
-        <div class="card-media has-loop">
-          <div class="loop-frame">
-          <video class="loop" muted loop playsinline preload="metadata" width="1280" height="960" poster="assets/img/travaux-loop-poster.jpg" aria-label="Animation without sound: in UN Travaux Préparatoires, a search for “democratic society”, narrowed to Article 21 of the ICCPR, lists the 1952 vote that added the words “in a democratic society” (E/CN.4/SR.325, page 20: 9 votes to 8, with 1 abstention) and earlier speeches on them; opening the record shows the vote in E/CN.4/SR.325.">
-            <source src="assets/video/travaux-loop.mp4" type="video/mp4">
-          </video>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>UN Travaux Préparatoires</h3>
-          <p>How the Universal Declaration and the two Covenants were drafted, speech by speech.</p>
-          <ul class="metrics">
-            <li><strong>29k+</strong> speeches</li>
-            <li><strong>1946–66</strong></li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="https://lszoszk.github.io/travaux-preparatoires/">Open<span class="vh"> UN Travaux Préparatoires</span></a>
-            <button class="btn" type="button" aria-expanded="false" aria-controls="film-travaux" data-film>Film (90 s)<span class="vh">: UN Travaux Préparatoires</span></button>
-          </div>
-        </div>
-        <div class="film" id="film-travaux" hidden>
-          <figure>
-            <video controls preload="none" playsinline poster="https://lszoszk.github.io/assets/img/tools/travaux-film-poster.jpg" width="1280" height="720" aria-describedby="film-travaux-cap">
-              <source src="https://lszoszk.github.io/assets/video/travaux-film.mp4" type="video/mp4">
-              Your browser cannot play embedded video; <a href="https://lszoszk.github.io/assets/video/travaux-film.mp4">download the film (mp4, 16 MB)</a>.
-            </video>
-            <figcaption id="film-travaux-cap">UN Travaux Préparatoires in 90 seconds, with English subtitles in the picture. The film shows the counts of the day it was recorded. <a href="#transcript-travaux" data-transcript>Read the transcript</a></figcaption>
-          </figure>
-          <details class="transcript" id="transcript-travaux">
-            <summary>Transcript<span class="vh"> of the UN Travaux Préparatoires film</span></summary>
-            <p>The Universal Declaration of Human Rights and the two Covenants were drafted at the United Nations between 1946 and 1966, and the drafting records run to more than eighteen thousand pages. To find who said what, and why a provision reads as it does, one reads them page by page. UN Travaux Préparatoires, an independent resource built from the UN's own documents, divides them into speeches, each with its speaker, delegation, date, article and page.</p>
+            <p>The MCP server and two Claude skills connect an AI assistant to the same records, so that its answers give the symbol and the vote. The records of the OHCHR Library and the UN Digital Library remain the authority, one click away from every vote.</p></details>
+      </article>
+      <article class="tile" style="--c:var(--un)">
+        <div class="poster"><img src="https://lszoszk.github.io/assets/img/tools/travaux-film-poster.jpg" alt="" loading="lazy" width="800" height="450"><button type="button" class="play" data-src="https://lszoszk.github.io/assets/video/travaux-film.mp4" aria-label="Play the film on UN Travaux Préparatoires (1 min 29 s, English subtitles in the picture)"><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button><span class="len" aria-hidden="true">1:29</span></div>
+        <span class="sys">United Nations</span>
+        <h3><a href="https://lszoszk.github.io/travaux-preparatoires/">UN Travaux Préparatoires</a></h3>
+        <p>Follow the drafting of the Universal Declaration and the two Covenants, speech by speech.</p>
+        <details class="tr"><summary>Transcript<span class="vh"> of the film on UN Travaux Préparatoires</span></summary><p>The Universal Declaration of Human Rights and the two Covenants were drafted at the United Nations between 1946 and 1966, and the drafting records run to more than eighteen thousand pages. To find who said what, and why a provision reads as it does, one reads them page by page. UN Travaux Préparatoires, an independent resource built from the UN's own documents, divides them into speeches, each with its speaker, delegation, date, article and page.</p>
             <p>Search opens every result in its record, at its page, with a ready citation and a link to the UN copy. Each article can be followed through the drafting: its text at every stage, the meetings that debated it, and every vote, by name where the record gives one. Ask takes a question in plain words and returns the passages closest to it in meaning, even when the delegates used other words.</p>
             <p>Summary records paraphrase the speakers, the text is machine-read, and about one article tag in twenty is wrong: the About page gives every figure, and every passage links to the scan. AI brings new risks, such as invented quotations, and two tools answer them.</p>
-            <p>Check holds every citation and quotation in your draft against the record it names. Through the MCP server and the Claude skill, your AI assistant cites the records by symbol and page, instead of from memory. The UN document remains the authority, one click away from every speech.</p>
-          </details>
-        </div>
-      </li>
-    </ul>
-
-  </div>
-</section>
-
-<!-- ============ REGIONAL COURTS (decision 8.11.2026: the hero film covers the UN system only) ============ -->
-<section class="tools tools-regional" id="regional" aria-labelledby="regional-h">
-  <div class="wrap">
-    <h2 id="regional-h">Regional human rights courts</h2>
-    <p class="section-note">HUDOC Researcher covers the European Court of Human Rights, and African Charter Researcher the African Commission, the African Court and the African Committee of Experts on the Rights and Welfare of the Child. A tool for one more regional system is under way.</p>
-
-    <ul class="cards">
-
-      <!-- HUDOC Researcher -->
-      <li class="card" id="hudoc">
-        <!-- Silent loop, peaceful assembly, recorded on the live site 8.11.2026 (../films/tools/h2-capture-hudoc.cjs, cut and encoded by ../films/tools/make_loop.py). -->
-        <div class="card-media has-loop">
-          <div class="loop-frame">
-          <video class="loop" muted loop playsinline preload="metadata" width="1280" height="960" poster="assets/img/hudoc-loop-poster.jpg" aria-label="Animation without sound: in HUDOC Researcher, a search for “democratic society” in application no. 1543/06 opens Bączkowski and Others v. Poland (3 May 2007) at paragraphs 68 to 70 of the Court’s assessment, with the search words highlighted in paragraph 69, and the Cite button copies an OSCOLA citation of the paragraph.">
-            <source src="assets/video/hudoc-loop.mp4" type="video/mp4">
-          </video>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>HUDOC Researcher</h3>
-          <p>Judgments of the European Court of Human Rights, paragraph by paragraph, with their citation network.</p>
-          <ul class="metrics">
-            <li><strong>20k+</strong> judgments in English</li>
-            <li><strong>9,000+</strong> only in French</li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="https://lszoszk.github.io/ECHR-Dashboard/">Open<span class="vh"> HUDOC Researcher</span></a>
-            <button class="btn" type="button" aria-expanded="false" aria-controls="film-hudoc" data-film>Film (100 s)<span class="vh">: HUDOC Researcher</span></button>
-          </div>
-        </div>
-        <div class="film" id="film-hudoc" hidden>
-          <figure>
-            <video controls preload="none" playsinline poster="https://lszoszk.github.io/assets/img/tools/hudoc-researcher-film-poster.jpg" width="1280" height="720" aria-describedby="film-hudoc-cap">
-              <source src="https://lszoszk.github.io/assets/video/hudoc-researcher-film.mp4" type="video/mp4">
-              Your browser cannot play embedded video; <a href="https://lszoszk.github.io/assets/video/hudoc-researcher-film.mp4">download the film (mp4, 17 MB)</a>.
-            </video>
-            <figcaption id="film-hudoc-cap">HUDOC Researcher in 100 seconds, with English subtitles in the picture. The film shows the counts of the day it was recorded. <a href="#transcript-hudoc" data-transcript>Read the transcript</a></figcaption>
-          </figure>
-          <details class="transcript" id="transcript-hudoc">
-            <summary>Transcript<span class="vh"> of the HUDOC Researcher film</span></summary>
-            <p>Working with the tens of thousands of judgments of the European Court of Human Rights usually means a database search and then other tools (PDFs, spreadsheets, notes, reference managers) to organize the results by hand. HUDOC Researcher, an independent toolkit built on HUDOC data, brings that work into one place.</p>
+            <p>Check holds every citation and quotation in your draft against the record it names. Through the MCP server and the Claude skill, your AI assistant cites the records by symbol and page, instead of from memory. The UN document remains the authority, one click away from every speech.</p></details>
+      </article>
+      <article class="tile" style="--c:var(--coe)">
+        <div class="poster"><img src="img/hudoc-researcher-film-poster.jpg" alt="" loading="lazy" width="800" height="450"><button type="button" class="play" data-src="https://lszoszk.github.io/assets/video/hudoc-researcher-film.mp4" aria-label="Play the film on HUDOC Researcher (1 min 42 s, English subtitles in the picture)"><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button><span class="len" aria-hidden="true">1:42</span></div>
+        <span class="sys">Council of Europe</span>
+        <h3><a href="https://lszoszk.github.io/ECHR-Dashboard/">HUDOC Researcher</a></h3>
+        <p>Search the case law of the European Court of Human Rights by paragraph, with its citation network.</p>
+        <details class="tr"><summary>Transcript<span class="vh"> of the film on HUDOC Researcher</span></summary><p>Working with the tens of thousands of judgments of the European Court of Human Rights usually means a database search and then other tools (PDFs, spreadsheets, notes, reference managers) to organize the results by hand. HUDOC Researcher, an independent toolkit built on HUDOC data, brings that work into one place.</p>
             <p>Every judgment is split into the Court's own paragraphs, each labelled with the part of the judgment it belongs to. Search takes keywords, phrases and Boolean operators, as in HUDOC, and a side drawer shows the paragraph in its context, with a link to the same paragraph in HUDOC and a ready OSCOLA citation. The beta holds all the judgments in English (over 20,000) and the judgments HUDOC publishes only in French (over 9,000), the most-cited also in unofficial English translation.</p>
             <p>When you know only the facts, Semantic Search lets you describe the case in plain words (in any language), and its citation network shows which judgments the Court builds on. Statistics present the whole corpus by year, formation, State, Article and outcome. Research in the age of AI brings new risks, such as invented case names and quotations, and HUDOC Researcher answers them with three tools.</p>
-            <p>Check compares every citation and quotation in your draft with the text of the judgment. Through the MCP server and the Claude skill, your own AI assistant quotes the Court verbatim, with the case, application number and paragraph, instead of paraphrasing from memory. HUDOC remains the authoritative source, and HUDOC Researcher is built to keep it one click away from every paragraph.</p>
-          </details>
-        </div>
-      </li>
-      <!-- African Charter Researcher (20.11.2026; until 3.12.2026 Banjul Researcher): still image of the live site; the 100-second film since 4.12.2026 (../../afhr_pilot_2026-11/film/) -->
-      <li class="card" id="banjul">
-        <div class="card-media">
-          <img src="assets/img/african-charter-shot.jpg" width="1280" height="679" loading="lazy" alt="African Charter Researcher showing 287 paragraphs from 60 documents for the search “free legal assistance” with violation of Article 7; the first result is Hassan Bundala Swaga v Tanzania, paragraph 84, with the search words highlighted.">
-        </div>
-        <div class="card-body">
-          <h3>African Charter Researcher</h3>
-          <p>Decisions of the African Commission, the African Court and the African Committee of Experts on the Rights and Welfare of the Child, paragraph by paragraph, with the findings of violation, themes, a citation network and a citation check.</p>
-          <ul class="metrics">
-            <li><strong>1,100+</strong> decisions and opinions</li>
-            <li><strong>1988–2026</strong></li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="https://lszoszk.github.io/african-charter-researcher/">Open<span class="vh"> African Charter Researcher</span></a>
-            <a class="btn" href="https://lszoszk.github.io/african-charter-researcher/#check">Check<span class="vh">: citations of the African Commission, Court and Children's Committee</span></a>
-            <button class="btn" type="button" aria-expanded="false" aria-controls="film-banjul" data-film>Film (100 s)<span class="vh">: African Charter Researcher</span></button>
-          </div>
-        </div>
-        <div class="film" id="film-banjul" hidden>
-          <figure>
-            <video controls preload="none" playsinline poster="https://lszoszk.github.io/assets/img/tools/african-charter-researcher-film-poster.jpg" width="1280" height="720" aria-describedby="film-banjul-cap">
-              <source src="https://lszoszk.github.io/assets/video/african-charter-researcher-film.mp4" type="video/mp4">
-              Your browser cannot play embedded video; <a href="https://lszoszk.github.io/assets/video/african-charter-researcher-film.mp4">download the film (mp4, 11 MB)</a>.
-            </video>
-            <figcaption id="film-banjul-cap">African Charter Researcher in 100 seconds, with English subtitles in the picture. The film shows the counts of the day it was recorded. <a href="#transcript-banjul" data-transcript>Read the transcript</a></figcaption>
-          </figure>
-          <details class="transcript" id="transcript-banjul">
-            <summary>Transcript<span class="vh"> of the African Charter Researcher film</span></summary>
-            <p>The case law of the African human rights system is spread over three bodies, several websites and more than a thousand PDF files, some of them scanned and some only in French. African Charter Researcher, an independent tool built on the bodies' own documents, brings it into one place.</p>
+            <p>Check compares every citation and quotation in your draft with the text of the judgment. Through the MCP server and the Claude skill, your own AI assistant quotes the Court verbatim, with the case, application number and paragraph, instead of paraphrasing from memory. HUDOC remains the authoritative source, and HUDOC Researcher is built to keep it one click away from every paragraph.</p></details>
+      </article>
+      <article class="tile" style="--c:var(--au)">
+        <div class="poster"><img src="https://lszoszk.github.io/assets/img/tools/african-charter-researcher-film-poster.jpg" alt="" loading="lazy" width="800" height="450"><button type="button" class="play" data-src="https://lszoszk.github.io/assets/video/african-charter-researcher-film.mp4" aria-label="Play the film on African Charter Researcher (1 min 41 s, English subtitles in the picture)"><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button><span class="len" aria-hidden="true">1:41</span></div>
+        <span class="sys">African system</span>
+        <h3><a href="https://lszoszk.github.io/african-charter-researcher/">African Charter Researcher</a></h3>
+        <p>Search the documents of the African Commission, Court and Children’s Committee, with findings and citations.</p>
+        <details class="tr"><summary>Transcript<span class="vh"> of the film on African Charter Researcher</span></summary><p>The case law of the African human rights system is spread over three bodies, several websites and more than a thousand PDF files, some of them scanned and some only in French. African Charter Researcher, an independent tool built on the bodies' own documents, brings it into one place.</p>
             <p>Every decision, judgment and separate opinion of the African Commission, the African Court and the African Committee of Experts on the Rights and Welfare of the Child is split into paragraphs, with its findings of violation and its themes. Search takes words, phrases and operators, such as violation of Article 7, and a side panel shows each paragraph in its context, with a citation ready to copy. Each result shows how many other documents cite it, and the Workspace keeps the paragraphs you save, with your notes.</p>
             <p>The general comments, guidelines, concluding observations and resolutions of the Commission are searched together with the case law, and documents published only in French or Portuguese come with an unofficial English translation. Ask lets you put a question in your own words and finds the paragraphs that answer it, case law first. Statistics show the caseload, the findings and the citations, and every number opens the decisions behind it.</p>
-            <p>Check compares every citation and quotation in your text with the decision itself. Through the MCP connector, your AI assistant quotes the decisions verbatim, with the case, the number and the paragraph. The documents of the Commission, the Court and the Committee remain the authoritative source, one click away from every paragraph.</p>
-          </details>
-        </div>
-      </li>
-    </ul>
-
-  </div>
-</section>
-
-<!-- ============ OPEN DATA (21.12.2026: the datasets on Hugging Face; copy linted with lsz-voice, ../data_section_copy.md) ============ -->
-<section class="data" id="data" aria-labelledby="data-h">
-  <div class="wrap">
-    <div class="teaser">
-      <div>
-        <h2 id="data-h">Open data</h2>
-        <p>The data behind the tools are on Hugging Face, together with two corpora that have no tool yet: the documents of the European Committee of Social Rights and of the Inter-American Court and Commission. The documents are split into paragraphs (or pages), with metadata and, where possible, the citation links between them, and they can be downloaded as Parquet files or loaded in Python with one line, under non-commercial licences.</p>
+            <p>Check compares every citation and quotation in your text with the decision itself. Through the MCP connector, your AI assistant quotes the decisions verbatim, with the case, the number and the paragraph. The documents of the Commission, the Court and the Committee remain the authoritative source, one click away from every paragraph.</p></details>
+      </article>
       </div>
-      <a class="btn primary" href="https://huggingface.co/lszoszk">All datasets on Hugging Face</a>
-    </div>
-    <ul class="datasets">
-      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/treaty-bodies-general-comments">UN treaty bodies: General Comments</a><span class="ds-meta">192 documents, 7,606 paragraphs</span><code class="ds-id">lszoszk/treaty-bodies-general-comments</code></li>
-      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence">UN treaty bodies: jurisprudence</a><span class="ds-meta">4,463 decisions, 50,971 citation links</span><code class="ds-id">lszoszk/treaty-bodies-jurisprudence</code></li>
-      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/un-special-procedures-reports">UN Special Procedures</a><span class="ds-meta">1,631 reports, 166,413 paragraphs</span><code class="ds-id">lszoszk/un-special-procedures-reports</code></li>
-      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/uhri-recommendations">UHRI+</a><span class="ds-meta">313,245 recommendations and observations, incl. 40,743 of the treaty bodies before 2007</span><code class="ds-id">lszoszk/uhri-recommendations</code></li>
-      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/hrc-voting">HRC Voting</a><span class="ds-meta">80,958 votes of States since 1946, as well as the General Assembly’s Third Committee</span><code class="ds-id">lszoszk/hrc-voting</code></li>
-      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/ecthr-judgments">European Court of Human Rights</a><span class="ds-meta">29,519 judgments, incl. 9,306 only in French with an English machine translation, 354,985 citation links</span><code class="ds-id">lszoszk/ecthr-judgments</code></li>
-      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/ecsr-documents">European Committee of Social Rights</a> <span class="ds-tag">No tool yet</span><span class="ds-meta">57,670 documents in English and French</span><code class="ds-id">lszoszk/ecsr-documents</code></li>
-      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/inter-american-documents">Inter-American Court and Commission</a> <span class="ds-tag">No tool yet</span><span class="ds-meta">3,465 documents, texts mostly in Spanish, with English metadata</span><code class="ds-id">lszoszk/inter-american-documents</code></li>
-      <li><a class="ds-name" href="https://huggingface.co/datasets/lszoszk/african-charter-researcher">African Commission, African Court and ACERWC</a><span class="ds-meta">1,862 documents, 98,011 paragraphs</span><code class="ds-id">lszoszk/african-charter-researcher</code></li>
-    </ul>
-  </div>
-</section>
+    </section>
 
-<!-- ============ AI (teaser; full page: ai.html) ============ -->
-<section class="ai ai-teaser" id="ai" aria-labelledby="ai-h">
-  <div class="wrap teaser">
-    <div>
-      <h2 id="ai-h">Use with your AI assistant</h2>
-      <!-- 22.12.2026: two forms, MCP connector and skills; copy linted with lsz-voice (../skills_section_copy.md) -->
-      <p>The tools work with an AI assistant in two forms. The MCP connector (Model Context Protocol) gives Claude, ChatGPT and other assistants access to the documents themselves, so that the assistant quotes them verbatim, with symbol and paragraph. For Claude, skills add the method of a given tool: how to search it, how to cite a paragraph and what to check before relying on it. In Claude Code, one command installs both, and Check lets you compare the answer with the source.</p>
-    </div>
-    <a class="btn primary" href="ai.html">Connectors and skills</a>
-  </div>
-</section>
+    <section class="else" id="use" aria-label="In your AI assistant and as open data">
+      <div id="ai">
+        <h2>In your AI assistant</h2>
+        <p>An assistant such as Claude or ChatGPT can search the same documents through <a href="ai.html">a connector</a> (MCP) and quote a paragraph verbatim, with its symbol and number. For Claude, there are also skills, i.e., instructions on how to search a given tool, how to cite a paragraph and what to check before relying on it. However, the answer itself is generated, so it is worth comparing with the source in Check.</p>
+        <a href="ai.html">Connectors and skills</a>
+      </div>
+      <div id="data">
+        <h2>As open data</h2>
+        <p>The documents behind the search are on Hugging Face in nine datasets, split into paragraphs or pages, with metadata and, where possible, the citation links between them, as Parquet files under non-commercial licences.</p>
+        <a href="data.html">The nine datasets, with downloads</a>
+      </div>
+    </section>
 
-<!-- ============ WHY (short; full text: about.html#principles) ============ -->
-<section class="why" id="why" aria-labelledby="why-h">
-  <div class="wrap">
-    <h2 id="why-h">Why you can rely on it</h2>
-    <ol class="principles short">
-      <li>
-        <h3>No answer is generated</h3>
-        <p>Every result is the verbatim text of the document, with its UN symbol and paragraph (or case name and §).</p>
-      </li>
-      <li>
-        <h3>The paragraph is the unit</h3>
-        <p>One click copies a paragraph, a speech, a vote or a recommendation with its full citation.</p>
-      </li>
-      <li>
-        <h3>One click from the source</h3>
-        <p>Each result links to the official record (UN documents, OHCHR databases or HUDOC).</p>
-      </li>
-    </ol>
-    <p class="more"><a href="about.html#principles">The principles in full, with their limits</a></p>
+    <section id="why" class="rely" aria-labelledby="whyh">
+      <h2 id="whyh">Why you can rely on it</h2>
+      <ol>
+        <li><h3>No answer is generated</h3><p>Every result is the verbatim text of the document, with its UN symbol and paragraph (or case name and §). The exception is about 24,500 UN recommendations from 2006–2011, which the Universal Human Rights Index holds in a shortened form (marked as such).</p></li>
+        <li><h3>The paragraph is the unit</h3><p>One click copies a paragraph, a speech, a vote or a recommendation with its full citation.</p></li>
+        <li><h3>One click from the source</h3><p>Each result links to the official record (UN documents, OHCHR databases, HUDOC, the databases of the African bodies or SUMMA for the Inter-American system).</p></li>
+      </ol>
+      <a href="about.html#principles">The principles in full, with their limits</a>
+    </section>
+  <nav class="dots" aria-label="On this page">
+    <a href="#search"><span>Search</span></a><a href="#example"><span>Example</span></a><a href="#tools"><span>Tools</span></a><a href="#use"><span>AI and data</span></a><a href="#why"><span>Why you can rely on it</span></a>
+  </nav>
   </div>
-</section>
-
+  <h2 id="resh" class="rh">Results</h2>
+  <p id="hidden" class="hid" hidden></p>
+  <ol id="results"></ol>
+  <div id="pager"></div>
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer class="foot">
-  <div class="wrap foot-short">
-    <ul class="foot-links">
-      <li><a href="about.html">About and data</a></li>
-      <li><a href="https://huggingface.co/lszoszk">Datasets on Hugging Face</a></li>
-      <li><a href="about.html#cite">How to cite</a></li>
-      <li><a href="about.html#accessibility">Accessibility</a></li>
-      <li><a href="about.html#privacy">Privacy</a></li>
-    </ul>
-    <p>© 2026 <a href="https://lszoszk.github.io/">Łukasz Szoszkiewicz</a> · Adam Mickiewicz University, Poznań</p>
-  </div>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer class="wrap">
+  <ul class="foot-links"><li><a href="about.html">About and data</a></li><li><button type="button" class="linkish" data-about>How the search works</button></li><li><a href="about.html#cite" data-cite>How to cite</a></li><li><a href="about.html#accessibility">Accessibility</a></li><li><a href="about.html#privacy">Privacy</a></li></ul>
+  <p id="asof"></p>
+  <p id="mcpline" hidden>The search also works as a connector for AI assistants (MCP): <button class="mcp" id="mcp" type="button">copy its address</button>, or <a href="ai.html">see how to add it</a>.</p>
+  <p>Texts and metadata come from the public datasets of Łukasz Szoszkiewicz on Hugging Face (CC BY-NC-SA 4.0; UHRI CC BY-NC 4.0; HRC voting PolyForm Noncommercial 1.0.0). The official record remains the source, so check the linked document before you quote it. For the Inter-American Court and Commission, the search holds only documents with an official English version (from SUMMA and the Court's website), and results link to the original where it is in another language.</p>
+  <p>© 2026 <a href="https://lszoszk.github.io/">Łukasz Szoszkiewicz</a> · Adam Mickiewicz University, Poznań</p>
 </footer>
 
-<div class="vh" role="status" aria-live="polite" id="live"></div>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <form method="dialog" class="x"><button aria-label="Close">×</button></form>
+  <h2 id="aboutTitle" tabindex="-1" autofocus>About this search</h2>
+  <p>Human Rights Law Search is built by Łukasz Szoszkiewicz (Adam Mickiewicz University in Poznań) on his public datasets of human rights documents. It puts these collections in one index of paragraphs, so that one query shows what the treaty bodies, the European Court and the regional commissions and courts have said on the same issue.</p>
+  <h3>What is searched</h3>
+  <div class="srcs" id="aboutList"></div>
+  <h3>How the search works</h3>
+  <p>By meaning, the default for plain words, compares the query and the paragraphs as vectors made by Voyage AI (voyage-4-large), and a second Voyage AI model (rerank-3) puts the closest paragraphs in order. The query can be in any language, as the paragraphs are matched by meaning, and the results keep the wording of the documents. For this reason, the query is sent to Voyage AI. Exact words finds the paragraphs that contain the plain words close together, and the number next to it gives how many there are. However, quotes, <code>*</code>, <code>-word</code> and <code>OR</code> switch the search to Exact words, and such a query stays on the server of the search at Adam Mickiewicz University. If you switch it back to By meaning, its plain words are sent to Voyage AI.</p>
+  <p>Results are mixed across sources (By meaning, as well as the order by date or by citations, shows at most three paragraphs from one document). A click on a system in the coloured bar limits the search to it, and Refine adds one or more States, sources and bodies, the years and the order by date or by citations.</p>
+  <p>Most cited first relies on the citations between the documents in this search, extracted automatically from their text. The note next to the title gives how many later documents cite a given document and, for the top 10%, its rank among documents of the same type from the same system and year (e.g., top 1% of ECtHR judgments from 2023). If there are only a few such documents, the group covers several years (e.g., all general comments of the UN treaty bodies form one group). Documents from different systems are never compared. Since a judgment from 2023 had less time to be cited than a judgment from 2005, the order divides the number of citations by the share of citations that documents of this age usually collect (estimated from documents older than 15 years). Recommendations from concluding observations and the UPR have no such number, as citations point to the whole report. The numbers are approximate and follow the updates of the citation data.</p>
+  <div id="aboutMcp" hidden>
+    <h3>Connector for AI assistants</h3>
+    <p>An AI assistant connected through MCP (Model Context Protocol) can run the same searches with the same filters, read the paragraphs around a result and list the collections. Moreover, its tools return the same citations and links as this page. How to add it in Claude, ChatGPT and other assistants: <a href="ai.html">Use with AI</a>.</p>
+    <div class="addr"><code id="mcpAddr"></code><button type="button" id="mcpCopy">Copy</button></div>
+  </div>
+  <h3>Data and licences</h3>
+  <p>The texts and metadata come from nine public datasets on Hugging Face: <span id="hfList"></span>. They are published under CC BY-NC-SA 4.0, except UHRI (CC BY-NC 4.0) and HRC voting (PolyForm Noncommercial 1.0.0). The code of this search is under the PolyForm Noncommercial License 1.0.0. The official record remains the source, so check the linked document before you quote it.</p>
+</dialog>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const SYS = {un: 'United Nations', coe: 'Council of Europe', au: 'African system', ia: 'Inter-American system'};
+const LABEL = {gc: 'General comments', tbj: 'Treaty body views & decisions', uhri: 'Concluding observations & UPR (UHRI)',
+  sp: 'Special Procedures reports', hrcv: 'HRC & General Assembly resolutions', ecthr: 'European Court of Human Rights',
+  ecsr: 'European Committee of Social Rights', acr: 'African Commission, Court & ACERWC',
+  iacthr: 'Inter-American Court of Human Rights', iachr: 'Inter-American Commission on Human Rights',
+  wgad: 'Working Group on Arbitrary Detention', co: 'Concluding observations (full text)',
+  spv: 'Special Procedures country visits', coi: 'Commissions of inquiry & fact-finding missions'};
+const BODY = {ECtHR: 'European Court of Human Rights', ECSR: 'European Committee of Social Rights', ACHPR: 'African Commission',
+  AfCHPR: 'African Court', ACERWC: 'ACERWC', UPR: 'Universal Periodic Review', HRC: 'Human Rights Council', GA: 'General Assembly', CHR: 'Commission on Human Rights',
+  IACtHR: 'Inter-American Court of Human Rights', IACHR: 'Inter-American Commission on Human Rights'};
+const LANG = {es: 'Spanish', pt: 'Portuguese', fr: 'French'};
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n.toLocaleString('en-GB');
+const SORT = {mix: '', rank: '', newest: 'newest first', oldest: 'oldest first', cited: 'most cited first'};
+const short = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 2).replace(/\.?0+$/, '') + ' million' : fmt(n);
+const date = d => { if (!d) return ''; const [y, m, dd] = d.split('-'); return m ? `${dd ? +dd + ' ' : ''}${MON[+m - 1]} ${y}` : y; };
+let META = null, page = 1, on = {un: true, coe: true, au: true, ia: true}, last = null, MODE = 'auto', LEVEL = 1, HID = 0;   // MODE: przełącznik By meaning / Exact words (w adresie &mode=words); 'meaning' = „By meaning” przy cudzysłowie i operatorach
+const OPS = /"|\*|(^|\s)-\w|\bOR\b/;   // jak hybrid.OPERATORS: takie zapytania domyślnie idą po słowach
+
+const SMALL = new Set(['and','of','the','v.','v','for','in','on','to','a','an']);
+function caseName(t) {  // te same reguły co case_name() w scripts/cite.py
+  if (!t || !(t.startsWith('CASE OF ') || t.replace(/ v\. /g, ' V. ') === t.toUpperCase())) return t;
+  return t.replace(/^CASE OF /, '').toLowerCase().split(' ').map((w, i) =>
+    i && SMALL.has(w) ? w : w.replace(/(^|[-(’'.])(\p{L})/gu, (m, p, c) => p + c.toUpperCase())).join(' ')
+    .replace(/\bMc(\p{L})/gu, (m, c) => 'Mc' + c.toUpperCase());
+}
+
+function drawSpectrum(counts) {
+  const tot = {un: 0, coe: 0, au: 0, ia: 0}, by = {un: [], coe: [], au: [], ia: []};
+  for (const [s, n] of Object.entries(counts)) { const y = META.sources[s].system; tot[y] += n; by[y].push([s, n]); }
+  const sum = Object.values(tot).reduce((a, b) => a + b, 0) || 1;
+  const grow = y => Math.max(tot[y] / sum, .16);
+  const ids = ['un', 'coe', 'au', 'ia'];
+  $('#bars').innerHTML = ids.map(y => `<span class="seg" data-sys="${y}" aria-hidden="true" style="--c:var(--${y});flex-grow:${grow(y)}">${
+    by[y].filter(([, n]) => n).map(([s, n]) => `<i title="${esc(LABEL[s])}: ${fmt(n)}" style="flex-grow:${n}"></i>`).join('') || '<i></i>'}</span>`).join('');
+  $('#labels').innerHTML = ids.map(y => `<button type="button" class="lab" data-sys="${y}" aria-pressed="${on[y]}" style="--c:var(--${y});flex-grow:${grow(y)}">
+    <b>${SYS[y]}</b><span>${last ? (tot[y] > 9999 && capped(by[y]) ? 'over ' : '') + fmt(tot[y]) + ' found' : short(tot[y]) + ' paragraphs'}</span></button>`).join('');
+  document.querySelectorAll('.seg,.lab').forEach(el => { el.setAttribute('aria-pressed', on[el.dataset.sys]); el.onclick = () => toggle(el.dataset.sys); });
+  fitLabels();
+}
+function fitLabels() {   // a label is never narrower than its text (on a wide screen); its bar segment keeps the same width
+  const labs = [...document.querySelectorAll('#labels .lab')], segs = document.querySelectorAll('#bars .seg');
+  const text = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+  // the text's own width (the dot before the name: 16 px), not the width the label has now
+  const need = labs.map(l => Math.ceil(Math.max(text(l.querySelector('b')) + 16, text(l.querySelector('span')))) + 14);
+  const room = $('#labels').clientWidth - 4 * (labs.length - 1);
+  const fit = matchMedia('(min-width:641px)').matches && need.reduce((a, b) => a + b, 0) <= room;
+  labs.forEach((l, i) => { const w = fit ? need[i] + 'px' : ''; l.style.minWidth = w; if (segs[i]) segs[i].style.minWidth = w; });
+}
+addEventListener('resize', fitLabels); document.fonts.ready.then(fitLabels);
+const capped = arr => arr.some(([, n]) => n > 10000);
+function toggle(y) {   // pierwszy klik: tylko ten system; potem klik dodaje albo usuwa; gdy nic nie zostaje: wszystkie
+  if (Object.values(on).every(Boolean)) for (const k in on) on[k] = k === y;
+  else on[y] = !on[y];
+  if (!Object.values(on).some(Boolean)) on = {un: true, coe: true, au: true, ia: true};
+  document.querySelectorAll('.seg,.lab').forEach(el => el.setAttribute('aria-pressed', on[el.dataset.sys]));
+  if ($('#q').value.trim()) { page = 1; run(); }
+}
+
+const DESC = {
+  gc: 'Issued by the UN treaty bodies, including the general recommendations of CEDAW and CERD and the joint general comments.',
+  tbj: 'Views and decisions of the UN treaty bodies on individual communications.',
+  sp: 'Reports of the Special Procedures of the Human Rights Council and of the former Commission on Human Rights, mostly thematic.',
+  uhri: 'Recommendations and concerns from the concluding observations of the treaty bodies and from the Universal Periodic Review (Universal Human Rights Index), with concluding observations before 2007 added from bayefsky.com.',
+  hrcv: 'Resolutions and decisions of the Human Rights Council, the former Commission on Human Rights and the General Assembly, with amendments, split into their paragraphs.',
+  ecsr: 'Conclusions, decisions on collective complaints and statements of interpretation of the European Committee of Social Rights. A few documents exist only in French.',
+  ecthr: 'Judgments of the European Court of Human Rights, with separate opinions. Judgments available only in French are machine-translated into English and shown with the French original.',
+  acr: 'Decisions, judgments and resolutions of the African Commission, the African Court and the African Committee of Experts on the Rights and Welfare of the Child. Documents available only in French, Portuguese or Arabic are machine-translated and marked as such.',
+  iacthr: 'Judgments, advisory opinions and orders of the Inter-American Court that have an official English version.',
+  iachr: 'Admissibility and merits reports of the Inter-American Commission that have an official English version.',
+  wgad: 'Opinions of the Working Group on Arbitrary Detention on individual cases.',
+  co: 'Full text of recent concluding observations of the treaty bodies that the Universal Human Rights Index does not yet cover.',
+  spv: 'Reports of the Special Procedures on their country visits.',
+  coi: 'Reports and conference room papers of the commissions of inquiry and fact-finding missions of the Human Rights Council.'};
+const LEVELS_ABOUT = `<div><h4>Documents searched</h4>
+  <p><b>Case law &amp; general comments</b> (the default) General comments, views and decisions on individual cases, judgments, decisions and advisory opinions, and their equivalents in the regional systems.</p>
+  <p><b>+ Concluding observations</b> Adds the concluding observations of the treaty bodies, the conclusions of the European Committee of Social Rights and the concluding observations of the African Commission.</p>
+  <p><b>+ Special Procedures, UPR, resolutions</b> Adds thematic reports and country visits of the Special Procedures, the Universal Periodic Review, resolutions, Committee of Ministers acts and commissions of inquiry. Sources chosen under Refine are searched in full.</p></div>`;
+const HLABEL = {uhri: 'UPR and Special Procedures recommendations', ecsr: 'other ECSR documents', acr: 'other African system documents',
+  sp: 'Special Procedures reports', hrcv: 'resolutions', spv: 'country visits', coi: 'commissions of inquiry', co: 'concluding observations'};
+const hlabel = s => s === 'uhri' && LEVEL === 1 ? 'concluding observations, UPR and Special Procedures recommendations' : HLABEL[s] || LABEL[s];   // na poziomie 1 UHRI zawiera też uwagi końcowe
+const NIGHTLY = new Set(['ecthr', 'uhri']);
+const HF = [['treaty-bodies-general-comments', 'general comments'], ['treaty-bodies-jurisprudence', 'treaty body jurisprudence'],
+  ['un-special-procedures-reports', 'Special Procedures reports'], ['uhri-recommendations', 'UHRI recommendations'], ['hrc-voting', 'HRC voting'],
+  ['ecthr-judgments', 'ECtHR judgments'], ['ecsr-documents', 'ECSR documents'], ['african-charter-researcher', 'African Charter Researcher'],
+  ['inter-american-documents', 'Inter-American documents']];
+function about() {
+  const groups = {un: [], coe: [], au: [], ia: []};
+  for (const [k, v] of Object.entries(META.sources)) {
+    const yrs = v.from && v.latest ? `${v.from}–${String(v.latest).slice(0, 4)}` : '';
+    const fresh = NIGHTLY.has(k) ? 'checked every night' : v.latest ? 'latest ' + (String(v.latest).length > 4 ? date(v.latest) : v.latest) : '';
+    groups[v.system].push(`<p><b>${esc(LABEL[k])}</b> ${esc(DESC[k] || '')}<small>${[v.documents ? fmt(v.documents) + ' documents' : '',
+      fmt(META.corpus[k] || 0) + ' paragraphs', yrs, fresh].filter(Boolean).join(' · ')}</small></p>`);
+  }
+  $('#aboutList').innerHTML = LEVELS_ABOUT + Object.entries(groups).map(([y, p]) => `<div style="--c:var(--${y})"><h4>${SYS[y]}</h4>${p.join('')}</div>`).join('');
+  $('#hfList').innerHTML = HF.map(([id, name]) => `<a href="https://huggingface.co/datasets/lszoszk/${id}" target="_blank" rel="noopener">${name}</a>`).join(', ');
+}
+function inside() {
+  const groups = {un: [], coe: [], au: [], ia: []};
+  for (const [s, n] of Object.entries(META.corpus)) groups[META.sources[s].system].push(`<li>${esc(LABEL[s])}<span>${fmt(n)}</span></li>`);
+  about();   // strona główna B: zamiast listy źródeł przykład, filmy, AI i dane (lista zostaje w „How the search works”)
+}
+
+const API = document.documentElement.dataset.api || 'api/', BASE = new URL('..', new URL(API, location.href)).href;   // strona i API mogą mieć różne adresy (wariant B)
+const api = async (p, sec = 30) => { const r = await fetch(API + p, {signal: AbortSignal.timeout(sec * 1000)}); if (r.status === 401) { location.href = BASE + 'login'; throw new Error('login'); } if (r.status === 429) throw new Error('busy'); return r; };
+let loading = null;   // META jest potrzebne do wyników; po nieudanej próbie (awaria serwera) wczytanie można powtórzyć
+const load = () => loading ||= api('meta', 10).then(r => r.json()).then(m => {
+  META = m; levelSizes();
+  PICK.state = picker('state', 'State', 'Any State', 'States', 'Type a State',
+    [{group: '', options: m.states.map(s => ({key: s.code, label: s.name}))}]);
+  PICK.src = picker('src', 'Source', 'All sources', 'sources', '',
+    Object.keys(SYS).map(y => ({group: SYS[y], options: Object.keys(m.sources).filter(k => m.sources[k].system === y).map(k => ({key: k, label: LABEL[k]}))})));
+  PICK.body = picker('body', 'Body', 'All bodies', 'bodies', 'Type a body, e.g. CRC or torture',
+    (m.bodies || []).map(g => ({group: g.group, options: g.options.map(o => ({key: o.key, label: o.label, short: o.key}))})));
+  $('#asof').textContent = `${fmt(Object.values(m.corpus).reduce((a, b) => a + b, 0))} paragraphs from 9 datasets. Index built ${date(m.built.slice(0, 10))}.`;
+  if (matchMedia('(max-width:480px)').matches) $('#q').placeholder = 'Describe an issue';   // telefon: krótsza podpowiedź (audyt 22.12)
+  drawSpectrum(m.corpus); inside();
+  if (m.mcp) {   // łącznik MCP: adres publiczny od 22.12 (na stronie z hasłem widoczny po zalogowaniu)
+    const addr = new URL(m.mcp, BASE).href;
+    const copy = async () => { if (await clip(addr)) toast('Connector address copied', 'In Claude, add it as a custom connector under Settings, Connectors.'); };
+    $('#mcpline').hidden = false; $('#aboutMcp').hidden = false; $('#mcpAddr').textContent = addr;
+    $('#mcp').onclick = copy; $('#mcpCopy').onclick = copy;
+  }
+  fromURL();
+}).catch(e => { loading = null; throw e; });
+async function showExample() {   // jeden z kilku zapisanych przykładów (landing_b/make_examples.py), losowany przy każdym wejściu, bez zapytania do API
+  try {
+    const all = await (await fetch('examples.json')).json(), e = all[Math.floor(Math.random() * all.length)];
+    $('#exq').textContent = e.q; $('#exnum').textContent = fmt(e.n);
+    $('#exall').textContent = `See all ${fmt(e.n)} \u2192`; $('#exall').href = '?q=' + encodeURIComponent(e.q);
+    $('#exall').onclick = ev => { ev.preventDefault(); $('#q').value = e.q; fresh(); scrollTo(0, 0); };
+    $('#exlist').innerHTML = e.results.map((h, i, a) => hit(h, a[i - 1])).join('');
+    $('#example').hidden = false;
+  } catch { /* bez przykładu strona działa dalej */ }
+  if (location.hash === '#tools') $('#tools').scrollIntoView({behavior: 'instant'});   // z podstrony: przykład wczytał się nad filmami i przesunął je
+}
+const boot = () => load().catch(e => { const q = new URLSearchParams(location.search).get('q') || ''; if (q.trim().length > 1) { $('#q').value = q; down(e); } });
+function fromURL() {   // adres odtwarza całe wyszukiwanie (zapytanie, tryb, systemy i filtry); także po Wstecz / Dalej
+  const sp = new URLSearchParams(location.search), q = sp.get('q') || '';
+  MODE = META.semantic && ['words', 'meaning'].includes(sp.get('mode')) ? sp.get('mode') : 'auto';
+  LEVEL = ['2', '3'].includes(sp.get('level')) ? +sp.get('level') : 1;   // domyślnie 1 (levels.DEFAULT)
+  for (const k in PICK) PICK[k].set((sp.get(k) || '').split(','));
+  for (const k of ['y1', 'y2']) $('#' + k).value = /^\d{4}$/.test(sp.get(k) || '') ? sp.get(k) : '';
+  $('#order').value = ['newest', 'oldest', 'cited'].includes(sp.get('order')) ? sp.get('order') : 'mix';
+  const ys = (sp.get('sys') || '').split(',').filter(y => y in on);
+  for (const y in on) on[y] = !ys.length || ys.includes(y);
+  const f = ['state', 'y1', 'y2', 'src', 'body', 'order'].some(k => sp.get(k));
+  $('#filters').classList.toggle('open', f); $('#refine').setAttribute('aria-expanded', f);
+  $('#q').value = q; page = 1;
+  if (q.trim().length >= 2) return run();
+  home();
+}
+function home() {
+  last = null; document.body.classList.remove('searched'); document.body.classList.add('start'); $('#inside').hidden = false;   // bez zapytania: strona startowa
+  $('#results').innerHTML = $('#pager').innerHTML = $('#status').textContent = ''; $('#match').hidden = true;
+  $('#hidden').hidden = true; drawLevel();
+  if (META) drawSpectrum(META.corpus);
+}
+addEventListener('popstate', () => { if (META) return fromURL(); home(); boot(); });
+
+function drawLevel() {   // drabina trzech poziomów korpusu (PLAN §33c, §34); źródła wybrane w „Refine” przeszukuje się w całości
+  const off = !!(META && PICK.src && PICK.src.get().length);
+  $('#level').classList.toggle('off', off);
+  $('#levelcap').textContent = off ? 'Documents searched: the sources chosen under Refine, in full' : 'Documents searched';
+  document.querySelectorAll('#level .steps button').forEach(b => { const l = +b.dataset.l;
+    b.disabled = off; b.classList.toggle('in', !off && l <= LEVEL); b.setAttribute('aria-checked', !off && l === LEVEL); b.tabIndex = l === LEVEL ? 0 : -1; });
+}
+function levelSizes() {   // liczby akapitów w opisie stopni, jak w makiecie A: · 2.5 M paragraphs · +0.4 M · +0.5 M
+  const by = {1: 0, 2: 0, 3: 0};
+  Object.values((META.levels || {}).paragraphs || {}).forEach(p => Object.entries(p).forEach(([l, n]) => by[l] += n));
+  if (!by[1]) return;
+  const m = n => (n / 1e6).toFixed(1) + ' M';
+  document.querySelectorAll('#level .n').forEach((e, i) => e.textContent = ' · ' + (i ? '+' + m(by[i + 1]) : m(by[1]) + ' paragraphs'));
+}
+function lvOpen(o) { $('#level').classList.toggle('open', o); $('#lvmore').setAttribute('aria-expanded', o); }   // telefon: drabina zwinięta po wyszukaniu
+$('#lvmore').onclick = () => lvOpen(!$('#level').classList.contains('open'));
+function setLevel(l) {
+  lvOpen(false);
+  if (l === LEVEL) return;
+  LEVEL = l; drawLevel(); page = 1;
+  if ($('#q').value.trim().length >= 2) run();
+}
+document.querySelectorAll('#level .steps button').forEach(b => {
+  b.onclick = () => setLevel(+b.dataset.l);
+  b.onkeydown = e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (!d) return;
+    e.preventDefault(); setLevel(Math.min(3, Math.max(1, LEVEL + d))); $(`#level .steps button[data-l="${LEVEL}"]`).focus(); };
+});
+const OPSUI = {btn: $('#opsbtn'), pop: $('#opspop')};   // ikonka „?” w polu: lista operatorów
+const opsShow = on => { OPSUI.pop.hidden = !on; OPSUI.btn.setAttribute('aria-expanded', on); };
+OPSUI.btn.onclick = () => opsShow(OPSUI.pop.hidden);
+document.addEventListener('click', e => { if (!OPSUI.pop.hidden && !e.target.closest('.qbox')) opsShow(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !OPSUI.pop.hidden) { opsShow(false); OPSUI.btn.focus(); } });
+const SCOPE = {1: 'case law and general comments', 2: 'case law, general comments and concluding observations', 3: 'all documents'};
+async function hiddenLine(u) {   // pod paskiem wyników: co leży na poziomach powyżej wybranego (osobne wywołanie)
+  const box = $('#hidden'), my = ++HID; box.hidden = true; box.innerHTML = '';
+  if (LEVEL >= 3 || PICK.src.get().length) return;
+  let d; try { d = await (await api('hidden?' + u)).json(); } catch { return; }
+  const parts = Object.entries(d.hidden || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+  if (my !== HID) return;
+  if (d.teaser && page === 1) {   // karta-zapowiedź: wyraźnie bliższy akapit z dokumentów poza wybranym poziomem
+    const s = d.teaser.source;
+    const at = [...document.querySelectorAll('#results .named')].pop();
+    (at || $('#results')).insertAdjacentHTML(at ? 'afterend' : 'afterbegin', `<li class="tz">Closer match in ${esc(hlabel(s))}, outside the documents searched</li>`
+      + hit(d.teaser).replace('<li class="hit', '<li class="hit tz-hit'));
+  }
+  if (!parts.length) return;
+  const words = d.mode !== 'meaning';
+  box.innerHTML = (words ? 'Also with these words: ' : 'Close matches also in ')
+    + parts.map(([s, n]) => (words ? (n > 10000 ? 'over 10,000' : fmt(n)) + ' in ' : '') + esc(hlabel(s))).join(' · ')
+    + ' <button type="button">Include them</button>';
+  box.querySelector('button').onclick = () => { LEVEL = 3; drawLevel(); page = 1; run(); };
+  box.hidden = false;
+}
+
+const fresh = () => { if (MODE === 'meaning') MODE = 'auto'; page = 1; run(true); };   // nowe zapytanie: cudzysłów znów znaczy słowa
+$('#f').onsubmit = e => { e.preventDefault(); fresh(); };
+document.querySelectorAll('.try button').forEach(b => b.onclick = () => { $('#q').value = b.textContent; fresh(); });
+document.querySelectorAll('#match button').forEach(b => b.onclick = () => {
+  if (b.getAttribute('aria-pressed') === 'true') return;
+  MODE = b.dataset.m === 'auto' && (OPS.test($('#q').value) || last?.mention) ? 'meaning' : b.dataset.m; page = 1; run();
+});
+$('#refine').onclick = () => { const o = $('#filters').classList.toggle('open'); $('#refine').setAttribute('aria-expanded', o); };
+const refilter = () => { if ($('#q').value.trim()) { page = 1; run(); } };
+['#y1', '#y2', '#order'].forEach(id => $(id).onchange = refilter);
+document.querySelectorAll('[data-about]').forEach(b => b.onclick = () => $('#about').showModal());
+document.querySelectorAll('[data-cite]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('citebox').showModal(); });   // bez JS: about.html#cite
+document.querySelectorAll('.howcite').forEach(c => {
+  const now = new Date(), ref = c.querySelector('.ref'), said = c.querySelector('[aria-live]');
+  c.querySelector('[data-today]').textContent = now.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+  const bib = "@dataset{szoszkiewicz_human_rights_law_search_2026,\n  author    = {Szoszkiewicz, {\\L}ukasz},\n  title     = {Human Rights Law Search},\n  version   = {2026.12},\n  year      = {2026},\n  publisher = {Zenodo},\n  doi       = {10.5281/zenodo.25668837},\n  url       = {https://lszoszk.github.io/humanrights/},\n  urldate   = {DATE}\n}".replace('DATE', now.toLocaleDateString('sv-SE'));   // sv-SE: RRRR-MM-DD w strefie użytkownika
+  c.querySelectorAll('[data-copy]').forEach(b => { const label = b.textContent; b.onclick = async () => {
+    const isRef = b.dataset.copy === 'ref', text = isRef ? ref.textContent : bib;
+    try {
+      if (isRef && window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({'text/plain': new Blob([text], {type: 'text/plain'}), 'text/html': new Blob([ref.innerHTML.replace('<wbr>', '')], {type: 'text/html'})})]);   // z kursywą do Worda
+      else await navigator.clipboard.writeText(text);
+    } catch { said.textContent = 'Copying is blocked in this browser'; b.textContent = 'Not copied'; setTimeout(() => { b.textContent = label; said.textContent = ''; }, 2500); return; }
+    b.textContent = 'Copied'; said.textContent = isRef ? 'Reference copied' : 'BibTeX copied';
+    setTimeout(() => { b.textContent = label; said.textContent = ''; }, 1800);
+  }; });
+});
+const DOTS = [...document.querySelectorAll('.dots a')], smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+let pin = null;   // kropka kliknięta albo z adresu: wygrywa, gdy jej plansza jest na ekranie, aż do przewinięcia przez użytkownika (krótka plansza na dole strony nie dojedzie do środka)
+const spy = () => { const y = innerHeight * .47; let cur = null;
+  for (const a of DOTS) { const r = document.querySelector(a.hash).getBoundingClientRect(); if (r.height && r.top <= y) cur = a; }
+  if (pin) { const r = document.querySelector(pin.hash).getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) cur = pin; }
+  DOTS.forEach(a => a === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { pin = null; }, {passive: true}));
+addEventListener('scroll', spy, {passive: true}); addEventListener('resize', spy);
+try { const h = location.hash && document.querySelector(location.hash); pin = h && DOTS.find(a => document.querySelector(a.hash).contains(h)) || null; } catch { pin = null; }
+spy();
+DOTS.forEach(a => { a.onclick = e => { e.preventDefault(); pin = a; document.querySelector(a.hash).scrollIntoView({behavior: smooth()}); spy(); }; });
+$('[data-tools]').onclick = e => {   // płynnie do filmów, także z wyników (wtedy najpierw strona startowa)
+  e.preventDefault();
+  if (!document.body.classList.contains('start')) { history.pushState(null, '', './'); META ? fromURL() : home(); }
+  $('#tools').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+};
+document.querySelectorAll('.play').forEach(b => b.onclick = () => {   // film w miejscu plakatu, z napisami w obrazie
+  const v = Object.assign(document.createElement('video'), {src: b.dataset.src, controls: true, playsInline: true});
+  v.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^Play /, ''));
+  b.parentNode.replaceChildren(v); v.focus(); v.play().catch(() => {});
+});
+$('#about').addEventListener('click', e => {   // klik w tło (poza ramką okna) zamyka; klik w margines okna nie
+  const r = $('#about').getBoundingClientRect();
+  if (e.target === $('#about') && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('#about').close();
+});
+addEventListener('keydown', e => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); } });
+
+// lista wielokrotnego wyboru z polem do wpisywania; wybór działa po zamknięciu listy (Done, Esc albo klik obok)
+const PICK = {};
+let pickOpen = null;
+const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function picker(id, title, all, noun, hint, groups) {
+  const root = $('#' + id), sel = new Set(), names = {}, order = [];
+  groups.forEach(g => g.options.forEach(o => { names[o.key] = o.short || o.label; order.push(o.key); }));
+  root.innerHTML = `<span id="${id}L">${title}</span>
+    <button type="button" class="pbtn" id="${id}B" aria-haspopup="true" aria-expanded="false" aria-labelledby="${id}L ${id}B"></button>
+    <div class="pop" hidden role="group" aria-labelledby="${id}L">${hint ? `<input type="search" class="pf" placeholder="${esc(hint)}" aria-label="${esc(hint)}">` : ''}
+      <div class="plist">${groups.map(g => (g.group ? `<div class="pg">${esc(g.group)}</div>` : '') + g.options.map(o =>
+        `<label data-f="${esc(fold(o.label + ' ' + o.key))}"><input type="checkbox" value="${esc(o.key)}"><span>${esc(o.label)}</span></label>`).join('')).join('')}</div>
+      <div class="pfoot"><button type="button" class="pclear">Clear</button><button type="button" class="pdone">Done</button></div></div>`;
+  const btn = root.querySelector('.pbtn'), pop = root.querySelector('.pop'), pf = root.querySelector('.pf'), list = root.querySelector('.plist');
+  const get = () => order.filter(k => sel.has(k));
+  const show = () => {
+    const n = sel.size;
+    btn.textContent = !n ? all : n === 1 ? names[get()[0]] : `${n} ${noun}`;
+    btn.title = get().map(k => names[k]).join(', '); btn.classList.toggle('on', n > 0);
+  };
+  const sync = () => list.querySelectorAll('input').forEach(c => c.checked = sel.has(c.value));
+  const filter = v => {
+    const f = fold(v.trim());
+    list.querySelectorAll('label').forEach(l => l.hidden = f && !l.dataset.f.includes(f));
+    list.querySelectorAll('.pg').forEach(h => {   // nagłówek grupy znika, gdy w grupie nic nie zostało
+      let e = h.nextElementSibling, any = false;
+      while (e && e.tagName === 'LABEL') { any ||= !e.hidden; e = e.nextElementSibling; }
+      h.hidden = !any;
+    });
+  };
+  let before = '';
+  const close = () => {
+    if (pop.hidden) return;
+    pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); pickOpen = null;
+    if (pf) { pf.value = ''; filter(''); }
+    if (get().join() !== before) refilter();
+  };
+  const open = () => {
+    if (pickOpen) pickOpen();
+    before = get().join(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); pickOpen = close;
+    pop.classList.toggle('right', root.getBoundingClientRect().left + pop.offsetWidth > innerWidth - 12);
+    (pf || list.querySelector('input')).focus();
+  };
+  btn.onclick = () => pop.hidden ? open() : close();
+  list.onchange = e => { e.target.checked ? sel.add(e.target.value) : sel.delete(e.target.value); show(); };
+  if (pf) {
+    pf.oninput = () => filter(pf.value);
+    pf.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const c = [...list.querySelectorAll('label:not([hidden]) input')]; if (c.length === 1) c[0].click(); } };
+  }
+  root.querySelector('.pclear').onclick = () => { sel.clear(); sync(); show(); };
+  root.querySelector('.pdone').onclick = () => { close(); btn.focus(); };
+  pop.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); btn.focus(); } });
+  show();
+  return {get, set: keys => { sel.clear(); keys.forEach(k => names[k] && sel.add(k)); sync(); show(); }};
+}
+document.addEventListener('pointerdown', e => { if (pickOpen && !e.target.closest('.pick')) pickOpen(); });
+
+function params(p) {
+  const sys = Object.keys(on).filter(k => on[k]);
+  const u = new URLSearchParams({q: $('#q').value.trim(), page: p, named: 1});
+  if (sys.length < 4) u.set('sys', sys.join(','));
+  for (const k in PICK) { const v = PICK[k].get(); if (v.length) u.set(k, v.join(',')); }
+  if ($('#y1').value) u.set('y1', $('#y1').value);
+  if ($('#y2').value) u.set('y2', $('#y2').value);
+  if ($('#order').value !== 'mix') u.set('order', $('#order').value);
+  if (MODE !== 'auto') u.set('mode', MODE);
+  u.set('level', LEVEL);   // zawsze w adresie: link pokaże to samo także po zmianie ustawienia domyślnego
+  return u;
+}
+
+let RUN = 0;
+const DOWN = {busy: ['Too many searches in a short time.', 'Please wait a minute and try again.'],
+  off: ['The search is not responding at the moment.', 'Please try again in a few minutes.']};
+function down(e) {   // serwer nie odpowiada albo limit zapytań: komunikat zamiast „Searching…” bez końca (24.12)
+  if (e.message === 'login') return;
+  const m = DOWN[e.message] || DOWN.off;
+  document.body.classList.remove('start'); $('#inside').hidden = true; $('#spec').classList.remove('busy');
+  $('#status').textContent = ''; $('#match').hidden = $('#hidden').hidden = true; $('#refine').hidden = !META; $('#pager').innerHTML = '';
+  $('#results').innerHTML = `<li class="empty" role="alert"><b>${m[0]}</b> ${m[1]}${e.message === 'busy' ? '' : ' Two of the tools do not need its server and should work in the meantime: <a href="https://lszoszk.github.io/african-charter-researcher/">African Charter Researcher</a> and <a href="https://lszoszk.github.io/hrc-voting/">HRC Voting</a>.'}<button class="more" id="retry" type="button">Try again</button></li>`;
+  $('#retry').onclick = () => { $('#results').innerHTML = ''; $('#status').textContent = 'Searching…'; META ? run() : boot(); };
+}
+const sorry = e => { const m = DOWN[e.message] || DOWN.off; toast(m[0], m[1]); };   // „Show more” i „Read around”: wyniki zostają na ekranie
+
+async function run(push) {   // push: nowe zapytanie trafia do historii przeglądarki; zmiana filtra czy trybu tylko podmienia adres
+  const u = params(page); if (u.get('q').length < 2) return;
+  document.body.classList.remove('start'); $('#inside').hidden = true;   // od razu: bez przykładu pod „Searching…”
+  drawLevel(); $('#hidden').hidden = true;
+  const url = new URLSearchParams(u); url.delete('page');
+  if ('?' + url !== location.search) history[push ? 'pushState' : 'replaceState'](null, '', '?' + url);
+  $('#spec').classList.add('busy'); $('#status').textContent = 'Searching…';
+  const t0 = performance.now(), my = ++RUN; let r, d;
+  try {
+    if (!META) return void await load();   // strona wczytana bez serwera: load() kończy się fromURL(), a to wykonuje zapytanie z adresu
+    r = await api('search?' + u); d = await r.json();
+  } catch (e) { if (my === RUN) down(e); return; }
+  if (my !== RUN) return;   // w międzyczasie padło nowsze pytanie: spóźniona odpowiedź go nie nadpisuje (audyt 25.12)
+  $('#refine').hidden = false; $('#spec').classList.remove('busy');
+  if (!r.ok) { $('#status').textContent = typeof d.detail === 'string' ? d.detail : 'The query could not be read. Please keep it under 300 characters.'; return; }
+  last = d; $('#inside').hidden = true; document.body.classList.add('searched');
+  const all = {}; Object.keys(META.corpus).forEach(k => all[k] = 0); Object.assign(all, d.counts);
+  drawSpectrum(all);
+  const sum = c => Object.values(c || {}).reduce((a, b) => a + Math.min(b, 10000), 0), over = c => Object.values(c || {}).some(x => x > 10000);
+  const el = performance.now() - t0, took = el < 1000 ? Math.round(el) + ' ms' : (el / 1000).toFixed(1) + ' s';
+  const n = sum(d.counts), ex = sum(d.exact);
+  const so = SORT[$('#order').value] ? SORT[$('#order').value] + (d.pool ? ` among the best ${fmt(d.pool)} from each source` : '') + ' · ' : '';
+  const scope = (PICK.src.get().length ? '' : ` in <b>${SCOPE[LEVEL]}</b>`)   // z państwem: dokumenty tematyczne nie mają państwa (audyt 22.12)
+    + (PICK.state.get().length && (PICK.src.get().length ? PICK.src.get().some(k => k === 'sp' || k === 'hrcv') : LEVEL === 3) ? ' · thematic reports and resolutions left out (no State)' : '');
+  if (d.mode === 'meaning' && d.weak) $('#status').innerHTML = `No close matches by meaning${scope} · ${took}`;   // próg trafności (audyt 22.12)
+  else if (d.mode === 'meaning') $('#status').innerHTML = `Best ${fmt(n)} match${n === 1 ? '' : 'es'} by meaning${scope} · ${d.plain ? 'quotes and operators ignored · ' : ''}${esc(so)}${took}`;
+  else $('#status').innerHTML = (d.note ? esc(d.note) + ' ' : '') + `${over(d.counts) ? 'Over ' : ''}${fmt(n)} paragraph${n === 1 ? '' : 's'} with these words${scope} · ${esc(so)}${took}`;
+  drawMatch(d, d.mode === 'meaning' ? (ex ? (over(d.exact) ? 'over ' : '') + fmt(ex) : '') : (over(d.counts) ? 'over ' : '') + fmt(n));
+  WHY = false;
+  const rest = d.results.filter(h => !(d.documents || []).some(x => x.id === h.id));   // akapit z karty dokumentu nie wraca w wynikach
+  $('#results').innerHTML = d.results.length ? (rest.length ? rest : d.results).map((h, i, a) => hit(h, a[i - 1])).join('') : d.weak ? `<li class="empty">Nothing here is close in meaning. Try other words${ex ? ' or Exact words' : ''}.</li>` : `<li class="empty">Nothing found. Try fewer words${Object.values(on).every(Boolean) ? '' : ', or switch the other systems back on'}.</li>`;
+  if (page === 1) drawNamed(d);
+  pager(d.more); hiddenLine(u);
+}
+function drawNamed(d) {   // dokument nazwany w pytaniu (sygnatura, numer, nazwa sprawy) stoi nad wynikami (audyt 25.12)
+  const docs = d.documents || [], some = d.results.length > 0;
+  if (!docs.length && !d.unknown) return;
+  if (d.unknown) return $('#results').insertAdjacentHTML('afterbegin', `<li class="tz named">${d.by_name ? `No document under the name \u201c${esc(d.unknown)}\u201d. It may be here under another name, so try its number or UN symbol.` : `No document with the number \u201c${esc(d.unknown)}\u201d in this search.`}${some ? (d.mode === 'meaning' ? ' These paragraphs are only the closest in meaning.' : ' These paragraphs mention it.') : ''}</li>`);
+  $('#results').insertAdjacentHTML('afterbegin', `<li class="tz named">${docs.length === 1 ? 'The document you named' : d.several ? 'The documents you named' : 'Documents with this name or number'}, with ${docs.length === 1 ? 'its' : 'their'} first paragraph${(d.notes || []).map(n => `<span class="warn">${esc(n)}</span>`).join('')}</li>`
+    + docs.map((h, i) => hit(h).replace('<li class="hit', `<li class="hit named${i === docs.length - 1 ? ' tz-hit' : ''}`)).join('')
+    + (d.mention && some ? `<li class="tz named">Paragraphs that mention ${d.several ? 'them' : 'it'}</li>` : ''));
+  if (!some && d.mention) $('#results .empty').textContent = 'No paragraph in the documents searched mentions it.';
+}
+function drawMatch(d, exact) {   // the switch shows what was searched; with quotes, *, -word or OR, By meaning uses the plain words
+  const box = $('#match');
+  box.hidden = !META.semantic;
+  box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === (d.mode === 'meaning' ? 'auto' : 'words')));
+  $('#exn').textContent = exact;
+}
+function pager(more) {
+  $('#pager').innerHTML = more ? '<button class="more" id="next" type="button">Show more</button>' : '';
+  if (more) $('#next').onclick = async () => {
+    const my = RUN; page++; const u = params(page); u.set('counts', 0);
+    let d; try { d = await (await api('search?' + u)).json(); } catch (e) { page--; return sorry(e); }
+    if (my !== RUN) return;
+    const p0 = CARDS.get($('#results .hit:last-child')?.dataset.id);
+    $('#results').insertAdjacentHTML('beforeend', d.results.map((h, i, a) => hit(h, i ? a[i - 1] : p0)).join('')); pager(d.more);
+  };
+}
+
+const fn = t => t.replace(/\[\[fn:(\d+)\]\]/g, '<sup>$1</sup>');
+const CARDS = new Map();
+const ICON = {
+  copy: '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"/><path d="M10.5 3.4V3.2A1.7 1.7 0 0 0 8.8 1.5H3.2A1.7 1.7 0 0 0 1.5 3.2v5.6a1.7 1.7 0 0 0 1.7 1.7h.2"/></svg>',
+  ok: '<svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6"/></svg>'};
+const bare = (s, p) => stripNum(new DOMParser().parseFromString(s || '', 'text/html').body.textContent
+  .replace(/\[\[fn:\d+\]\]/g, '').replace(/\s{2,}/g, ' ').trim(), p);
+const lang = c => LANG[c] || (c || '').toUpperCase();
+// przekład z oryginałem: przy przekładzie kopia ma też oryginał (cytuje się oryginał), przy oryginale – sam oryginał
+const plain = (h, v) => h.original ? (v === 'or' ? bare(h.original.html, h.para)
+    : `\u201c${bare(h.text_html, h.para)}\u201d (unofficial machine translation; ${lang(h.original.lang)} original: \u201c${bare(h.original.html, h.para)}\u201d)`)
+  : bare(h.text_html, h.para) + (h.mt ? '\n[Unofficial machine translation]' : '');
+let WHY = false;   // notka „Shown in French…” tylko przy pierwszej takiej karcie na liście
+const pref = () => { try { return localStorage.getItem('mtPref'); } catch { return null; } };
+const VER = {tr: L => [`Machine translation from ${L}`, `${L} original`, 'machine translation'],
+             or: L => [`${L} original`, 'English machine translation', 'original']};
+function setView(card, v) {   // przełącznik wersji na karcie; .full (rozwinięty akapit) przechodzi na drugą wersję
+  const [what, btn, prov] = VER[v](card.dataset.l), full = card.querySelector('.pane .text:not(.gone)')?.classList.contains('full');
+  card.dataset.v = v;
+  for (const t of card.querySelectorAll('.pane .text')) { t.classList.toggle('gone', !t.classList.contains(v)); t.classList.toggle('full', !!full); }
+  card.querySelector('.ver .what').textContent = what; card.querySelector('[data-flip]').textContent = btn;
+  card.querySelector('.num .prov').textContent = prov; card.querySelector('.why')?.remove();
+}
+async function clip(text, rich) {
+  try {
+    if (rich && window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([text], {type: 'text/plain'}), 'text/html': new Blob([rich], {type: 'text/html'})})]);
+    else await navigator.clipboard.writeText(text);
+    return true;
+  } catch {  // np. strona bez HTTPS
+    const ta = Object.assign(document.createElement('textarea'), {value: text});
+    ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  }
+}
+let toastTimer;
+function toast(title, rich) {
+  const t = $('#toast'); t.innerHTML = `<b>${esc(title)}</b>${rich ? `<span>${rich}</span>` : ''}`;
+  t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 4500);
+}
+// „annex II, 13”: tekst zaczyna się od samego „13.”
+const stripNum = (t, p) => p ? t.replace(new RegExp('^\\s*' + p.replace(/^[a-z][\w ]*, /, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\.?\\s+'), '') : t;
+function hit(h, prev) {   // prev: poprzedni wynik na liście; ten sam dokument → bez powtórki nagłówka
+  const sign = h.source === 'ecthr' ? '§' : h.source === 'hrcv' ? '' : '¶';
+  const [, annex, no] = /^(?:([a-z][\w ]*), )?(.*)$/.exec(h.para || '');   // „annex II, 13” → ¶ 13, pod spodem „annex II”
+  const num = h.para ? `${sign}${sign ? '\u202f' : ''}${esc(no)}` : (h.kind === 'operative' ? 'Op.' : '¶');
+  const unnum = annex ? `<small>${esc(annex)}</small>` : h.para || h.kind !== 'operative' ? '' : '<small>operative part</small>';
+  const states = h.states.map(s => s.name).join(', ');
+  const inTitle = h.source === 'uhri' || h.states.every(s => fold(h.title || '').includes(fold(s.name)));   // „X v. Estonia”: bez powtórki
+  let title = caseName(h.title);
+  if (h.source === 'uhri') title = [states, h.symbol].filter(Boolean).join(' · ');
+  else if (h.symbol && h.symbol !== h.title && h.source !== 'ecsr') title = `${title || ''}${title ? ' · ' : ''}<span style="font-weight:400">${esc(h.symbol)}</span>`;
+  else title = esc(title);
+  if (h.source === 'uhri') title = esc(title);
+  const body = BODY[h.body] || h.body;
+  const type = (h.doctype || '').replace(/ \(type not given\)/, '').replace(/^Recommendations$/, 'Recommendation').replace(/^Concerns\/Observations$/, 'Concern');
+  const tags = (h.kind === 'opinion' ? '<span class="tag">separate opinion</span>' : '')
+    + (h.kind === 'submission' ? '<span class="tag" title="A party\u2019s position, summarised by the body. The body\u2019s own view is in its assessment.">parties\u2019 submissions</span>' : '')
+    + (h.shortened ? '<span class="tag" title="The Universal Human Rights Index shortened many UN recommendations from 2006\u20132011. Quote from the official document.">shortened in UHRI</span>' : '') + (h.mt && !h.original ? '<span class="tag">machine translation</span>' : '') + (h.lang && h.lang !== 'en' ? `<span class="tag">${esc(h.lang.toUpperCase())}</span>` : '');
+  CARDS.set(String(h.id), h);
+  const same = prev && prev.doc === h.doc;
+  // przekład z oryginałem: domyślnie przekład (albo ostatni wybór); oryginał, gdy słowa trafiły tylko w nim
+  const o = h.original, L = o ? lang(o.lang) : '', v = o ? (o.only || pref() === 'or' ? 'or' : 'tr') : '';
+  const para = o ? `<div class="ver"><span class="what">${VER[v](L)[0]}</span><button type="button" data-flip>${VER[v](L)[1]}</button></div>
+      <div class="pane"><p class="text tr${v === 'or' ? ' gone' : ''}" lang="en" data-id="${h.id}">${fn(stripNum(h.text_html || '', h.para))}</p><p class="text or${v === 'tr' ? ' gone' : ''}" lang="${esc(o.lang)}">${fn(stripNum(o.html, h.para))}</p></div>
+      ${o.only && !WHY && (WHY = true) ? `<p class="why">Shown in ${L} because your words matched the original.</p>` : ''}`
+    : `<p class="text" data-id="${h.id}">${fn(stripNum(h.text_html || '', h.para))}</p>`;
+  const tl = h.source_url ? `<a href="${esc(h.source_url)}" target="_blank" rel="noopener" title="${h.orig_url ? 'Official English text' : 'Official document'}, in a new tab">${title}</a>` : title;
+  return `<li class="hit${same ? ' same' : ''}${o ? ' mtrule' : ''}" data-id="${h.id}"${o ? ` data-v="${v}" data-l="${esc(L)}"` : ''} style="--c:var(--${h.system})">
+    <div class="num${no.length > 4 ? ' long' : ''}" aria-hidden="true">${num}${unnum}${o ? `<small class="prov">${VER[v](L)[2]}</small>` : ''}</div>
+    <div>
+      ${same ? `<div class="cont">Same document${tags}</div>` : `<div class="head"><div>
+        <div class="kicker">${esc(body)} <span>· ${esc(type)}</span>${tags}</div>
+        <div class="title" role="heading" aria-level="3">${tl}</div>
+        <div class="meta">${[date(h.date), inTitle ? '' : states].filter(Boolean).map(esc).join(' · ')}</div>
+      </div>${cited(h.cited)}</div>`}
+      ${h.heading ? `<div class="sect">${h.heading}</div>` : ''}
+      ${para}
+      <div class="acts">
+        ${h.tool_url ? `<a href="${esc(h.tool_url)}" target="_blank" rel="noopener">Open in ${esc(h.tool_name)}</a>` : ''}
+        ${h.orig_url ? `<a href="${esc(h.orig_url)}" target="_blank" rel="noopener">${LANG[h.orig_lang] || 'Original'} original</a>` : ''}
+        <button type="button" data-ctx="${h.id}" aria-expanded="false">Read around</button>
+        <span class="clip">
+          <button type="button" class="ic" data-copy="text" title="Copy the paragraph text" aria-label="Copy the paragraph text">${ICON.copy}${ICON.ok}<span class="l">Copy</span></button>
+          <button type="button" class="ic" data-copy="cite" title="Copy the citation (OSCOLA)" aria-label="Copy the citation (OSCOLA)"><span class="i q" aria-hidden="true">“</span>${ICON.ok}<span class="l">Cite</span></button>
+        </span>
+      </div>
+    </div></li>`;
+}
+// powołania w późniejszych dokumentach; „top X%” tylko w czołowych 10% dokumentów tego rodzaju z tego roku
+function cited(c) {
+  if (!c) return '';
+  const top = c.top <= 10 && c.peers ? [1, 2, 5, 10].find(b => c.top <= b) : 0, yrs = ((c.peers.match(/ from (.+)$/) || [])[1] || '').replace(/^(\d\d)(\d\d)–\1(\d\d)$/, '$1$2–$3');   // 1996–97
+  const tip = `${fmt(c.by)} later document${c.by === 1 ? '' : 's'} in this search cite this one`
+    + (top ? `. Among ${c.peers}, it is in the top ${top}% by citations.` : '.');
+  return `<div class="cites" title="${esc(tip)}"><span>Cited by</span> <b>${fmt(c.by)}</b>${top ? `<em>top ${top}%${yrs ? ' · ' + esc(yrs) : ''}</em>` : ''}</div>`;
+}
+const onHits = async e => {
+  const t = e.target.closest('.text'); if (t && !getSelection().toString()) t.classList.toggle('full');
+  const f = e.target.closest('[data-flip]');
+  if (f) {
+    const card = f.closest('.hit'), v = card.dataset.v === 'tr' ? 'or' : 'tr';
+    setView(card, v); try { localStorage.setItem('mtPref', v); } catch {}
+    return;
+  }
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    const card = c.closest('.hit'), h = CARDS.get(card.dataset.id), cite = c.dataset.copy === 'cite', l = c.querySelector('.l');
+    if (!await clip(cite ? h.cite : plain(h, card.dataset.v), cite ? h.cite_html : null)) return toast('This browser blocked copying');
+    if (h.original && !cite) toast(card.dataset.v === 'or' ? `Copied: ${card.dataset.l} original`
+      : `Copied: translation and ${card.dataset.l} original`);
+    c.classList.add('done'); l.textContent = 'Copied';
+    setTimeout(() => { c.classList.remove('done'); l.textContent = cite ? 'Cite' : 'Copy'; }, 1600);
+    if (cite) toast('Citation copied (OSCOLA)', h.cite_html);
+    return;
+  }
+  const b = e.target.closest('[data-ctx]'); if (!b) return;
+  const box = b.closest('.hit').querySelector('.ctx');
+  if (box) { box.remove(); b.setAttribute('aria-expanded', 'false'); b.textContent = 'Read around'; return; }
+  let rows; try { rows = await (await api('context/' + b.dataset.ctx)).json(); } catch (e) { return sorry(e); }
+  const ol = rows.find(r => r.orig)?.orig_lang;
+  b.closest('.acts').insertAdjacentHTML('afterend', ol
+    // przekład i oryginał obok siebie, akapit przy akapicie (na telefonie jedna kolumna: wersja wybrana na karcie)
+    ? `<div class="ctx side"><div></div><div class="h tr">English \u00b7 machine translation</div><div class="h or">${esc(lang(ol))} \u00b7 original</div>` + rows.map(r =>
+      `<div class="n">${r.para ? esc(r.para) : ''}</div><p class="tr${r.self ? ' self' : ''}" lang="en">${fn(stripNum(esc(r.text), r.para))}</p>`
+      + `<p class="or${r.self ? ' self' : ''}" lang="${esc(r.orig_lang || '')}">${r.orig ? fn(stripNum(esc(r.orig), r.para)) : ''}</p>`).join('') + '</div>'
+    : '<div class="ctx">' + rows.map(r =>
+    `<p class="${r.self ? 'self' : ''}">${r.para ? `<b>${esc(r.para)}</b>` : ''}${fn(stripNum(esc(r.text), r.para))}</p>`).join('') + '</div>');
+  b.setAttribute('aria-expanded', 'true'); b.textContent = 'Hide';
+};
+$('#results').addEventListener('click', onHits); $('#exlist').addEventListener('click', onHits);
+boot(); showExample();   // przykład z pliku, także gdy serwer nie odpowiada (24.12)
+}
+</script>
 </body>
 </html>

@@ -3,63 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About the tools · Human Rights Law as Data</title>
-<meta name="description" content="How the six tools work and where they fall short, with their data, code, DOIs, citation, accessibility statement and privacy note.">
+<title>About · Human Rights Law as Data</title>
+<meta name="description" content="Who built the search and the tools, their three principles, how the search works, the data and code, how to cite them, and the statements on accessibility and privacy.">
 <link rel="canonical" href="https://lszoszk.github.io/humanrights/about.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About the tools · Human Rights Law as Data">
-<meta property="og:description" content="How the six tools work and where they fall short, with their data, code, DOIs, citation, accessibility statement and privacy note.">
+<meta property="og:site_name" content="Human Rights Law as Data">
+<meta property="og:title" content="About · Human Rights Law as Data">
+<meta property="og:description" content="Who built the search and the tools, their three principles, how the search works, the data and code, how to cite them, and the statements on accessibility and privacy.">
 <meta property="og:url" content="https://lszoszk.github.io/humanrights/about.html">
-<meta property="og:image" content="https://lszoszk.github.io/humanrights/assets/img/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://lszoszk.github.io/humanrights/about.html",
+   "url": "https://lszoszk.github.io/humanrights/about.html",
+   "name": "About · Human Rights Law as Data",
+   "description": "Who built the search and the tools, their three principles, how the search works, the data and code, how to cite them, and the statements on accessibility and privacy.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   },
+   "isPartOf": {
+    "@id": "https://lszoszk.github.io/humanrights/"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://lszoszk.github.io/humanrights/#lsz",
+   "name": "Łukasz Szoszkiewicz",
+   "url": "https://lszoszk.github.io/",
+   "sameAs": "https://orcid.org/0000-0001-6671-2893",
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Adam Mickiewicz University, Poznań",
+    "url": "https://amu.edu.pl/"
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://lszoszk.github.io/humanrights/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239a2a22'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' text-anchor='middle' fill='%23fff'%3E%C2%B6%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<meta name="twitter:image" content="https://lszoszk.github.io/humanrights/og-image.png">
+<link rel="stylesheet" href="b.css">
+<style>
+.sub .hero h1{max-width:18em}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:600 13.5px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--mute)}
+.btn.copied{border-color:var(--au);color:var(--au)}
+.btn.ghost{background:transparent;font-weight:500}
+main h2{font:600 28px/1.15 var(--serif);margin:0 0 8px;text-wrap:balance}
+main section{margin-top:68px}
+.intro{margin:0 0 24px;color:var(--mute);max-width:44em}
+body>footer.wrap{margin-top:80px}
+
+.citebox{max-width:min(620px,calc(100vw - 32px));border:1px solid var(--line);border-radius:14px;padding:26px 28px 22px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.35)}
+.citebox::backdrop{background:rgba(29,27,24,.35)}
+.citebox h2{font:600 24px/1.2 var(--serif);margin:0 0 14px;outline:none}
+.howcite{max-width:680px}
+.howcite p{margin:0 0 12px;font-size:15.5px;max-width:none}
+.howcite .ref{padding:14px 16px;background:var(--band);border-radius:10px;overflow-wrap:anywhere}
+.howcite .hc-btns{display:flex;gap:8px;margin-bottom:20px}
+.howcite .cbtn{min-height:40px;min-width:92px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 14.5px/1 var(--sans);cursor:pointer}
+.howcite .cbtn:hover{border-color:var(--mute)}
+.howcite details{border-top:1px solid var(--line)}
+.howcite summary{padding:12px 0;font-weight:600;font-size:15.5px;cursor:pointer}
+.howcite .dois{margin:0;padding:0;list-style:none;font-size:14.5px}
+.howcite .dois li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 0;border-top:1px solid var(--line)}
+.howcite .dois a{font-variant-numeric:tabular-nums}
+.howcite small{font-size:inherit;color:var(--mute)}
+.citebox a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.citebox a:hover{text-decoration-color:var(--brand)}
+.citebox .x{position:absolute;top:10px;right:12px;width:40px;height:40px;margin:0;border:0;background:none;font:400 26px/1 var(--sans);color:var(--mute);cursor:pointer;border-radius:8px}
+.citebox .x:hover{color:var(--ink);background:var(--band)}
+.citebox .x:focus-visible{outline-offset:-3px}
+
+
+.sub .hero .lead{max-width:40em}
+.prose p,.fine p{max-width:44em}
+.princ{list-style:none;margin:8px 0 0;padding:0;counter-reset:p}
+.princ li{display:grid;grid-template-columns:64px minmax(0,1fr);padding:22px 0;border-top:1px solid var(--line)}
+.princ li::before{counter-increment:p;content:counter(p);font:600 40px/1 var(--serif);color:var(--brand)}
+.princ h3{font:600 21px/1.3 var(--serif);margin:0 0 6px}
+.princ p{margin:0;max-width:44em}
+.datalist{list-style:none;margin:0;padding:0}
+.datalist li{display:grid;grid-template-columns:270px minmax(0,1fr);gap:4px 28px;padding:14px 0;border-top:1px solid var(--line)}
+.dl-name{font:600 19px/1.3 var(--serif);text-decoration:none}
+a.dl-name:hover{color:var(--brand)}
+.dl-links{font-size:14.5px;color:var(--mute)}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:28px 32px;margin-top:84px;padding-top:30px;border-top:2px solid var(--ink)}
+.fine section{margin:0}
+.fine h2{font-size:21px}
+.fine p{font-size:15px}
+body.sub .dots{display:flex}
+@media (max-width:1180px){body.sub .dots{display:none}}
+@media (max-width:720px){.datalist li{grid-template-columns:1fr}.princ li{grid-template-columns:44px minmax(0,1fr)}.princ li::before{font-size:30px}}
+
+</style>
+<script src="main.js" defer></script>
 <script src="statystyki.js" defer></script>
 </head>
 <body class="sub">
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="bar">
-  <div class="wrap bar-in">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">¶</span> Human Rights Law as Data</a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="index.html#tools">Tools</a></li>
-        <li><a href="index.html#data">Data</a></li>
-        <li><a href="ai.html">Use with AI</a></li>
-        <li><a href="about.html#cite">Cite</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
-      </ul>
-    </nav>
-  </div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+  <a class="home" href="./"><span class="mark" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="translate(0.00 0.00) scale(1.0)"><path d="M21.99 10.15 L21.36 10.13 L20.75 10.09 L20.15 10.03 L19.56 9.97 L18.98 9.93 L18.40 9.92 L17.81 9.95 L17.22 10.04 L16.63 10.18 L16.04 10.40 L15.48 10.69 L14.94 11.06 L14.44 11.48 L13.99 11.97 L13.60 12.51 L13.26 13.08 L12.99 13.69 L12.79 14.32 L12.66 14.97 L12.56 15.64 L12.49 16.33 L12.44 17.03 L12.41 17.75 L12.40 18.49 L12.40 19.50 L12.40 20.50 L12.40 21.50 L12.40 22.50 L12.40 23.50 L12.40 24.50 L12.40 25.50 L12.40 26.48 L12.40 26.74 L12.39 26.95 L12.39 27.15 L12.40 27.34 L12.42 27.51 L12.45 27.68 L12.49 27.84 L12.52 28.01 L12.55 28.17 L12.58 28.34 L12.60 28.52 L12.60 28.71 L12.59 28.90 L12.55 29.11 L12.49 29.33 L12.39 29.55 L12.27 29.77 L12.10 29.99 L11.90 30.20 L11.66 30.39 L11.38 30.57 L11.07 30.72 L10.72 30.83 L9.40 32.00 L10.72 33.17 L11.07 33.28 L11.38 33.43 L11.66 33.61 L11.90 33.80 L12.10 34.01 L12.27 34.23 L12.39 34.45 L12.49 34.67 L12.55 34.89 L12.59 35.10 L12.60 35.29 L12.60 35.48 L12.58 35.66 L12.55 35.83 L12.52 35.99 L12.49 36.16 L12.45 36.32 L12.42 36.49 L12.40 36.66 L12.39 36.85 L12.39 37.05 L12.40 37.26 L12.40 37.52 L12.40 38.50 L12.40 39.50 L12.40 40.50 L12.40 41.50 L12.40 42.50 L12.40 43.50 L12.40 44.50 L12.40 45.51 L12.41 46.25 L12.44 46.97 L12.49 47.67 L12.56 48.36 L12.66 49.03 L12.79 49.68 L12.99 50.31 L13.26 50.92 L13.60 51.49 L13.99 52.03 L14.44 52.52 L14.94 52.94 L15.48 53.31 L16.04 53.60 L16.63 53.82 L17.22 53.96 L17.81 54.05 L18.40 54.08 L18.98 54.07 L19.56 54.03 L20.15 53.97 L20.75 53.91 L21.36 53.87 L21.99 53.85 L22.01 52.15 L21.42 52.11 L20.90 52.00 L20.42 51.84 L20.00 51.63 L19.64 51.39 L19.35 51.13 L19.13 50.86 L18.97 50.59 L18.87 50.34 L18.81 50.10 L18.80 49.88 L18.81 49.68 L18.84 49.49 L18.86 49.29 L18.88 49.09 L18.89 48.86 L18.87 48.60 L18.83 48.30 L18.77 47.97 L18.71 47.57 L18.66 47.13 L18.63 46.64 L18.61 46.09 L18.60 45.49 L18.60 44.50 L18.60 43.50 L18.60 42.50 L18.60 41.50 L18.60 40.50 L18.60 39.50 L18.60 38.50 L18.60 37.48 L18.59 37.00 L18.55 36.49 L18.47 36.00 L18.34 35.51 L18.18 35.03 L17.97 34.57 L17.72 34.13 L17.44 33.71 L17.13 33.32 L16.78 32.96 L16.41 32.63 L16.02 32.33 L15.61 32.07 L15.19 31.85 L14.75 31.66 L14.31 31.51 L13.86 31.38 L13.42 31.28 L12.97 31.20 L12.51 31.14 L12.06 31.08 L11.60 31.03 L11.13 30.97 L11.60 32.00 L11.13 33.03 L11.60 32.97 L12.06 32.92 L12.51 32.86 L12.97 32.80 L13.42 32.72 L13.86 32.62 L14.31 32.49 L14.75 32.34 L15.19 32.15 L15.61 31.93 L16.02 31.67 L16.41 31.37 L16.78 31.04 L17.13 30.68 L17.44 30.29 L17.72 29.87 L17.97 29.43 L18.18 28.97 L18.34 28.49 L18.47 28.00 L18.55 27.51 L18.59 27.00 L18.60 26.52 L18.60 25.50 L18.60 24.50 L18.60 23.50 L18.60 22.50 L18.60 21.50 L18.60 20.50 L18.60 19.50 L18.60 18.51 L18.61 17.91 L18.63 17.36 L18.66 16.87 L18.71 16.43 L18.77 16.03 L18.83 15.70 L18.87 15.40 L18.89 15.14 L18.88 14.91 L18.86 14.71 L18.84 14.51 L18.81 14.32 L18.80 14.12 L18.81 13.90 L18.87 13.66 L18.97 13.41 L19.13 13.14 L19.35 12.87 L19.64 12.61 L20.00 12.37 L20.42 12.16 L20.90 12.00 L21.42 11.89 L22.01 11.85Z" fill="currentColor"/><path d="M41.99 11.85 L42.58 11.89 L43.10 12.00 L43.58 12.16 L44.00 12.37 L44.36 12.61 L44.65 12.87 L44.87 13.14 L45.03 13.41 L45.13 13.66 L45.19 13.90 L45.20 14.12 L45.19 14.32 L45.16 14.51 L45.14 14.71 L45.12 14.91 L45.11 15.14 L45.13 15.40 L45.17 15.70 L45.23 16.03 L45.29 16.43 L45.34 16.87 L45.37 17.36 L45.39 17.91 L45.40 18.51 L45.40 19.50 L45.40 20.50 L45.40 21.50 L45.40 22.50 L45.40 23.50 L45.40 24.50 L45.40 25.50 L45.40 26.52 L45.41 27.00 L45.45 27.51 L45.53 28.00 L45.66 28.49 L45.82 28.97 L46.03 29.43 L46.28 29.87 L46.56 30.29 L46.87 30.68 L47.22 31.04 L47.59 31.37 L47.98 31.67 L48.39 31.93 L48.81 32.15 L49.25 32.34 L49.69 32.49 L50.14 32.62 L50.58 32.72 L51.03 32.80 L51.49 32.86 L51.94 32.92 L52.40 32.97 L52.87 33.03 L52.40 32.00 L52.87 30.97 L52.40 31.03 L51.94 31.08 L51.49 31.14 L51.03 31.20 L50.58 31.28 L50.14 31.38 L49.69 31.51 L49.25 31.66 L48.81 31.85 L48.39 32.07 L47.98 32.33 L47.59 32.63 L47.22 32.96 L46.87 33.32 L46.56 33.71 L46.28 34.13 L46.03 34.57 L45.82 35.03 L45.66 35.51 L45.53 36.00 L45.45 36.49 L45.41 37.00 L45.40 37.48 L45.40 38.50 L45.40 39.50 L45.40 40.50 L45.40 41.50 L45.40 42.50 L45.40 43.50 L45.40 44.50 L45.40 45.49 L45.39 46.09 L45.37 46.64 L45.34 47.13 L45.29 47.57 L45.23 47.97 L45.17 48.30 L45.13 48.60 L45.11 48.86 L45.12 49.09 L45.14 49.29 L45.16 49.49 L45.19 49.68 L45.20 49.88 L45.19 50.10 L45.13 50.34 L45.03 50.59 L44.87 50.86 L44.65 51.13 L44.36 51.39 L44.00 51.63 L43.58 51.84 L43.10 52.00 L42.58 52.11 L41.99 52.15 L42.01 53.85 L42.64 53.87 L43.25 53.91 L43.85 53.97 L44.44 54.03 L45.02 54.07 L45.60 54.08 L46.19 54.05 L46.78 53.96 L47.37 53.82 L47.96 53.60 L48.52 53.31 L49.06 52.94 L49.56 52.52 L50.01 52.03 L50.40 51.49 L50.74 50.92 L51.01 50.31 L51.21 49.68 L51.34 49.03 L51.44 48.36 L51.51 47.67 L51.56 46.97 L51.59 46.25 L51.60 45.51 L51.60 44.50 L51.60 43.50 L51.60 42.50 L51.60 41.50 L51.60 40.50 L51.60 39.50 L51.60 38.50 L51.60 37.52 L51.60 37.26 L51.61 37.05 L51.61 36.85 L51.60 36.66 L51.58 36.49 L51.55 36.32 L51.51 36.16 L51.48 35.99 L51.45 35.83 L51.42 35.66 L51.40 35.48 L51.40 35.29 L51.41 35.10 L51.45 34.89 L51.51 34.67 L51.61 34.45 L51.73 34.23 L51.90 34.01 L52.10 33.80 L52.34 33.61 L52.62 33.43 L52.93 33.28 L53.28 33.17 L54.60 32.00 L53.28 30.83 L52.93 30.72 L52.62 30.57 L52.34 30.39 L52.10 30.20 L51.90 29.99 L51.73 29.77 L51.61 29.55 L51.51 29.33 L51.45 29.11 L51.41 28.90 L51.40 28.71 L51.40 28.52 L51.42 28.34 L51.45 28.17 L51.48 28.01 L51.51 27.84 L51.55 27.68 L51.58 27.51 L51.60 27.34 L51.61 27.15 L51.61 26.95 L51.60 26.74 L51.60 26.48 L51.60 25.50 L51.60 24.50 L51.60 23.50 L51.60 22.50 L51.60 21.50 L51.60 20.50 L51.60 19.50 L51.60 18.49 L51.59 17.75 L51.56 17.03 L51.51 16.33 L51.44 15.64 L51.34 14.97 L51.21 14.32 L51.01 13.69 L50.74 13.08 L50.40 12.51 L50.01 11.97 L49.56 11.48 L49.06 11.06 L48.52 10.69 L47.96 10.40 L47.37 10.18 L46.78 10.04 L46.19 9.95 L45.60 9.92 L45.02 9.93 L44.44 9.97 L43.85 10.03 L43.25 10.09 L42.64 10.13 L42.01 10.15Z" fill="currentColor"/><circle cx="32" cy="21.5" r="6.2" fill="currentColor"/><path d="M22.6 45.5C22.6 35.4 26.6 30.6 32 30.6S41.4 35.4 41.4 45.5Z" fill="currentColor"/></g></svg></span><span class="name">Human Rights Law as Data</span></a>
+  <nav aria-label="Main"><a href="./#tools" data-tools>Tools</a><a href="use-cases.html">Use cases</a><a href="ai.html">Use with AI</a><a href="data.html">Data</a><a href="about.html#cite" data-cite>Cite</a><a href="about.html" aria-current="page">About</a></nav>
 </header>
-
-<main id="main" class="page about">
+<dialog id="citebox" class="citebox" aria-labelledby="cite-h">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2 id="cite-h" tabindex="-1" autofocus>How to cite</h2>
+  <div class="howcite">
+    <p class="ref">Łukasz Szoszkiewicz, <i>Human Rights Law Search</i> (version 2026.12, Adam Mickiewicz University 2026) &lt;https://lszoszk.github.io/<wbr>humanrights/&gt; accessed <span data-today>[date]</span>, DOI: <a href="https://doi.org/10.5281/zenodo.25668837">10.5281/zenodo.25668837</a></p>
+    <p class="hc-btns"><button type="button" class="cbtn" data-copy="ref">Copy</button> <button type="button" class="cbtn" data-copy="bib" aria-label="BibTeX, copy the reference in this format">BibTeX</button><span class="vh" aria-live="polite"></span></p>
+    <p>Cite the document you quote by its own reference (for instance, E/C.12/1999/10, para.&nbsp;13, or <i>Ponomaryovi v. Bulgaria</i>, no.&nbsp;5335/05, §&nbsp;63), as the official record is the source.</p>
+    <details>
+      <summary>If you used one of the tools</summary>
+      <p>Cite the tool by its own DOI, with the version or the date of access. The Zenodo pages of the tools export the reference in BibTeX and other formats.</p>
+      <ul class="dois">
+        <li><span>UN Human Rights Database <small>with Zuzanna Kowalska</small></span> <a href="https://doi.org/10.5281/zenodo.10495719">10.5281/zenodo.10495719</a></li>
+        <li><span>UHRI+</span> <a href="https://doi.org/10.5281/zenodo.21319464">10.5281/zenodo.21319464</a></li>
+        <li><span>HRC Voting</span> <a href="https://doi.org/10.5281/zenodo.21281232">10.5281/zenodo.21281232</a></li>
+        <li><span>HUDOC Researcher <small>with Sebastian Marcisz</small></span> <a href="https://doi.org/10.5281/zenodo.21319703">10.5281/zenodo.21319703</a></li>
+        <li><span>African Charter Researcher</span> <a href="https://doi.org/10.5281/zenodo.24841548">10.5281/zenodo.24841548</a></li>
+        <li><span>UN Travaux Préparatoires</span> <a href="https://doi.org/10.5281/zenodo.23940406">10.5281/zenodo.23940406</a></li>
+        <li><span>MCP server for the UN Human Rights Database and UHRI+</span> <a href="https://doi.org/10.5281/zenodo.21319705">10.5281/zenodo.21319705</a></li>
+      </ul>
+    </details>
+  </div>
+</dialog>
+<div id="content">
+<section class="hero" id="about" aria-labelledby="about-h">
   <div class="wrap">
-  <h1>About the tools</h1>
-
-  <section id="principles" aria-labelledby="principles-h">
+    <h1 id="about-h">About the search and the tools</h1>
+    <p class="lead">Human Rights Law as Data gathers the search (Human Rights Law Search) and the research tools built by <a href="https://lszoszk.github.io/">Łukasz Szoszkiewicz</a> at Adam Mickiewicz University in Poznań (the General Comments in the UN Human Rights Database together with Zuzanna Kowalska, and HUDOC Researcher together with Sebastian Marcisz).</p>
+  </div>
+</section>
+<main class="wrap">
+  <section id="principles" aria-labelledby="principles-h" style="margin-top:56px">
     <h2 id="principles-h">Three principles</h2>
-    <ol class="principles">
-      <li>
-        <h3 id="why-1">No answer is generated</h3>
-        <p>Every result is the verbatim text of the document, with its UN symbol and paragraph (or the case name and §). Search by meaning (Ask in the UN Human Rights Database and in UN Travaux Préparatoires, Semantic Search in HUDOC Researcher) uses a model only to find and order passages, and it writes nothing. This principle covers the tools themselves, while an <a href="ai.html">AI assistant</a> connected to them writes its own answer, which is why that answer should go through <a href="ai.html#check-h">Check</a>. AI helped to write the software and to prepare the data (see the <a href="#colophon">colophon</a>), and some of the data is read or tagged by machine (e.g., the scans of 1946–66 and the article tags in UN Travaux Préparatoires). In such cases the tool says so (UN Travaux Préparatoires links every passage to its scan and gives the measured error on its About page), and a machine translation (e.g., of the judgments HUDOC publishes only in French) is labelled as such.</p>
-      </li>
-      <li>
-        <h3 id="why-2">The paragraph is the unit</h3>
-        <p>The tools search and show the smallest citable unit (a paragraph, a speech, a vote or a recommendation), and one click copies it with its full citation. Paragraph numbers are the ones the source itself uses, so a citation taken from a tool can be found in the original document.</p>
-      </li>
-      <li>
-        <h3 id="why-3">One click from the source</h3>
-        <p>Each result links to the authoritative record: the Official Document System and the UN Digital Library, the databases of the Office of the High Commissioner for Human Rights (OHCHR) or, for the European Court, HUDOC. A legal argument should cite that record, since the tools are independent research resources, not affiliated with the United Nations or the Council of Europe, and they are not legal advice. Moreover, the code is on GitHub, the curated datasets are on Hugging Face and Zenodo with DOIs, and each tool gives the date or the version of its data on its own pages (e.g., in its About page or in the citation it suggests).</p>
-      </li>
+    <ol class="princ">
+      <li><div><h3 id="why-1">No answer is generated</h3><p>Every result is the verbatim text of the document, with its UN symbol and paragraph (or the case name and §). The exception is about 24,500 UN recommendations from 2006–2011, which the Universal Human Rights Index holds in a shortened form (marked as such). Search by meaning (By meaning in the search on this site, Ask in the UN Human Rights Database and in UN Travaux Préparatoires, Semantic Search in HUDOC Researcher) uses a model only to find and order passages, and it writes nothing. This principle covers the tools themselves, while an <a href="ai.html">AI assistant</a> connected to them writes its own answer, which is why that answer should go through <a href="ai.html#check">Check</a>. AI helped to write the software and to prepare the data (see the <a href="#colophon">colophon</a>), and some of the data is read or tagged by machine (e.g., the scans of 1946–66 and the article tags in UN Travaux Préparatoires). In such cases the tool says so (UN Travaux Préparatoires links the passages to their scans and gives the measured error on its About page), and a machine translation (e.g., of the judgments HUDOC publishes only in French) is labelled as such.</p></div></li>
+      <li><div><h3 id="why-2">The paragraph is the unit</h3><p>The tools search and show the smallest citable unit (a paragraph, a speech, a vote or a recommendation), and one click copies it with its full citation. Paragraph numbers are the ones the source itself uses, so a citation taken from a tool can be found in the original document.</p></div></li>
+      <li><div><h3 id="why-3">One click from the source</h3><p>Each result links to the authoritative record: the Official Document System and the UN Digital Library, the databases of the Office of the High Commissioner for Human Rights (OHCHR), HUDOC for the European Court and the European Committee of Social Rights, the databases of the African bodies or, for the Inter-American system, SUMMA. A legal argument should cite that record, since the tools are independent research resources, not affiliated with the United Nations, the Council of Europe, the African Union or the Organization of American States, and they are not legal advice. Moreover, the code is on GitHub and on Zenodo with DOIs, the curated datasets are on Hugging Face, and the tools give the date or the version of their data on their own pages (e.g., on the About page or in the suggested citation).</p></div></li>
     </ol>
   </section>
-
+  <section id="search" class="prose" aria-labelledby="search-h">
+    <h2 id="search-h">How the search works</h2>
+    <p>By meaning, the default for plain words, compares the query and the paragraphs as vectors made by Voyage AI (voyage-4-large), and a second Voyage AI model (rerank-3) puts the closest paragraphs in order. The query can be in any language, as the paragraphs are matched by meaning, and the results keep the wording of the documents. For this reason, the query is sent to Voyage AI. Exact words finds the paragraphs that contain the plain words close together, and the number next to it gives how many there are. However, quotes, <code>*</code>, <code>-word</code> and <code>OR</code> switch the search to Exact words, and such a query stays on the server of the search at Adam Mickiewicz University. If you switch it back to By meaning, its plain words are sent to Voyage AI.</p>
+  <p>Results are mixed across sources (By meaning, as well as the order by date or by citations, shows at most three paragraphs from one document). A click on a system in the coloured bar limits the search to it, and Refine adds one or more States, sources and bodies, the years and the order by date or by citations.</p>
+  <p>Most cited first relies on the citations between the documents in this search, extracted automatically from their text. The note next to the title gives how many later documents cite a given document and, for the top 10%, its rank among documents of the same type from the same system and year (e.g., top 1% of ECtHR judgments from 2023). If there are only a few such documents, the group covers several years (e.g., all general comments of the UN treaty bodies form one group). Documents from different systems are never compared. Since a judgment from 2023 had less time to be cited than a judgment from 2005, the order divides the number of citations by the share of citations that documents of this age usually collect (estimated from documents older than 15 years). Recommendations from concluding observations and the UPR have no such number, as citations point to the whole report. The numbers are approximate and follow the updates of the citation data.</p>
+  </section>
   <section id="data" aria-labelledby="data-h">
     <h2 id="data-h">Data and code</h2>
-    <p>All datasets are on <a href="https://huggingface.co/lszoszk">Hugging Face</a>.</p>
+    <p class="intro">All datasets are on <a href="https://huggingface.co/lszoszk">Hugging Face</a>, and their downloads are on the <a href="data.html">Data</a> page.</p>
     <ul class="datalist">
       <li><a class="dl-name" href="https://lszoszk.github.io/generalcomments/">UN Human Rights Database</a> <span class="dl-links"><a href="https://huggingface.co/datasets/lszoszk/treaty-bodies-general-comments">Dataset of General Comments</a> · <a href="https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence">Dataset of jurisprudence</a> · <a href="https://huggingface.co/datasets/lszoszk/un-special-procedures-reports">Dataset of Special Procedures reports</a> · <a href="https://github.com/lszoszk/generalcomments">Source code<span class="vh"> of UN Human Rights Database</span></a> · <a href="https://github.com/lszoszk/mcp-unhrdb">MCP server<span class="vh"> of UN Human Rights Database</span></a></span></li>
       <li><a class="dl-name" href="https://lszoszk.github.io/UnitedNations_recommendations/">UHRI+</a> <span class="dl-links"><a href="https://huggingface.co/datasets/lszoszk/uhri-recommendations">Dataset<span class="vh"> of UHRI+</span></a> · <a href="https://github.com/lszoszk/UnitedNations_recommendations">Source code<span class="vh"> of UHRI+</span></a> · <a href="https://github.com/lszoszk/mcp-unhrdb">MCP server<span class="vh"> of UHRI+</span></a></span></li>
@@ -71,55 +171,69 @@
       <li><a class="dl-name" href="https://lszoszk.github.io/travaux-preparatoires/">UN Travaux Préparatoires</a> <span class="dl-links"><a href="https://github.com/lszoszk/travaux-preparatoires">Source code<span class="vh"> of UN Travaux Préparatoires</span></a> · <a href="https://lszoszk.github.io/travaux-preparatoires/#view=about&amp;part=mcp">MCP server<span class="vh"> of UN Travaux Préparatoires</span></a></span></li>
     </ul>
   </section>
-
-  <section id="cite" aria-labelledby="cite-h">
-    <h2 id="cite-h">How to cite</h2>
-    <p>Cite the document you quote by its own reference (for instance, E/C.12/1999/10, para.&nbsp;13, or <i>Ponomaryovi v. Bulgaria</i>, no.&nbsp;5335/05, §&nbsp;63), and the tool you used by its Zenodo DOI, with the version or the date of access. The Zenodo page of each tool exports the reference in BibTeX and other formats.</p>
-    <ul class="dois">
-      <li>UN Human Rights Database: <a href="https://doi.org/10.5281/zenodo.10495719">10.5281/zenodo.10495719</a></li>
-      <li>UHRI+: <a href="https://doi.org/10.5281/zenodo.21319464">10.5281/zenodo.21319464</a></li>
-      <li>HRC Voting: <a href="https://doi.org/10.5281/zenodo.21281232">10.5281/zenodo.21281232</a></li>
-      <li>HUDOC Researcher: <a href="https://doi.org/10.5281/zenodo.21319703">10.5281/zenodo.21319703</a></li>
-      <li>African Charter Researcher: <a href="https://doi.org/10.5281/zenodo.24841548">10.5281/zenodo.24841548</a></li>
-      <li>UN Travaux Préparatoires: <a href="https://doi.org/10.5281/zenodo.23940406">10.5281/zenodo.23940406</a></li>
-      <li>MCP server for the UN Human Rights Database and UHRI+: <a href="https://doi.org/10.5281/zenodo.21319705">10.5281/zenodo.21319705</a></li>
-    </ul>
+  <section id="cite" class="prose" aria-labelledby="cite-h2">
+    <h2 id="cite-h2">How to cite</h2>
+    <div class="howcite">
+    <p class="ref">Łukasz Szoszkiewicz, <i>Human Rights Law Search</i> (version 2026.12, Adam Mickiewicz University 2026) &lt;https://lszoszk.github.io/<wbr>humanrights/&gt; accessed <span data-today>[date]</span>, DOI: <a href="https://doi.org/10.5281/zenodo.25668837">10.5281/zenodo.25668837</a></p>
+    <p class="hc-btns"><button type="button" class="cbtn" data-copy="ref">Copy</button> <button type="button" class="cbtn" data-copy="bib" aria-label="BibTeX, copy the reference in this format">BibTeX</button><span class="vh" aria-live="polite"></span></p>
+    <p>Cite the document you quote by its own reference (for instance, E/C.12/1999/10, para.&nbsp;13, or <i>Ponomaryovi v. Bulgaria</i>, no.&nbsp;5335/05, §&nbsp;63), as the official record is the source.</p>
+    <details>
+      <summary>If you used one of the tools</summary>
+      <p>Cite the tool by its own DOI, with the version or the date of access. The Zenodo pages of the tools export the reference in BibTeX and other formats.</p>
+      <ul class="dois">
+        <li><span>UN Human Rights Database <small>with Zuzanna Kowalska</small></span> <a href="https://doi.org/10.5281/zenodo.10495719">10.5281/zenodo.10495719</a></li>
+        <li><span>UHRI+</span> <a href="https://doi.org/10.5281/zenodo.21319464">10.5281/zenodo.21319464</a></li>
+        <li><span>HRC Voting</span> <a href="https://doi.org/10.5281/zenodo.21281232">10.5281/zenodo.21281232</a></li>
+        <li><span>HUDOC Researcher <small>with Sebastian Marcisz</small></span> <a href="https://doi.org/10.5281/zenodo.21319703">10.5281/zenodo.21319703</a></li>
+        <li><span>African Charter Researcher</span> <a href="https://doi.org/10.5281/zenodo.24841548">10.5281/zenodo.24841548</a></li>
+        <li><span>UN Travaux Préparatoires</span> <a href="https://doi.org/10.5281/zenodo.23940406">10.5281/zenodo.23940406</a></li>
+        <li><span>MCP server for the UN Human Rights Database and UHRI+</span> <a href="https://doi.org/10.5281/zenodo.21319705">10.5281/zenodo.21319705</a></li>
+      </ul>
+    </details>
+  </div>
   </section>
-
-  <section id="about" aria-labelledby="about-h">
-    <h2 id="about-h">Who built it</h2>
-    <p>Human Rights Law as Data gathers the research tools built by <a href="https://lszoszk.github.io/">Łukasz Szoszkiewicz</a> at Adam Mickiewicz University in Poznań (the General Comments in the UN Human Rights Database together with Zuzanna Kowalska, and HUDOC Researcher together with Sebastian Marcisz).</p>
-  </section>
-
-  <section id="colophon" aria-labelledby="colophon-h">
-    <h2 id="colophon-h">Colophon</h2>
-    <p>The site is plain HTML, CSS and a little JavaScript, without a framework or external fonts, hosted on GitHub Pages. The tools and this site were built by Łukasz Szoszkiewicz with the help of AI coding assistants (mainly Claude Code), while the choice of sources, the way they are divided and cited and the checks of the data are his. The films were made in the same way, from real screenshots of the tools, with a synthetic voice (ElevenLabs) and burned-in subtitles.</p>
-  </section>
-
-  <section id="accessibility" aria-labelledby="a11y-h">
-    <h2 id="a11y-h">Accessibility</h2>
-    <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. Its three pages were checked on 8 November 2026 with the keyboard alone, at phone and desktop widths, for colour contrast and with an automated test. The films have burned-in English subtitles and a transcript, and the narration describes what is shown on the screen. However, some parts are not ready yet (the films on three tools, on the connectors and in the hero), and the six tools are separate applications with their own level of accessibility. If something on this site does not work for you, please write to <a href="mailto:l.szoszkiewicz@amu.edu.pl">l.szoszkiewicz@amu.edu.pl</a>.</p>
-  </section>
-
-  <section id="privacy" aria-labelledby="privacy-h">
-    <h2 id="privacy-h">Privacy</h2>
-    <p>The site counts visits with <a href="https://www.goatcounter.com/">GoatCounter</a>, an open-source counter that sets no cookies and stores nothing in your browser, which is why there is no cookie banner. It sends the address of the page (without any query), the site you came from, the size of your screen, the label of a button or the domain of a link you click and how long the page stays open (1, 5, 15 or 45 minutes). Moreover, it does not run when your browser sends Do Not Track or Global Privacy Control.</p>
-  </section>
+  <div id="site" class="fine">
+    <section id="colophon" aria-labelledby="colophon-h"><h2 id="colophon-h">Colophon</h2><p>The site is plain HTML, CSS and a little JavaScript, without a framework or external fonts, hosted on GitHub Pages. The search runs on a server of Adam Mickiewicz University, and By meaning uses the models of Voyage AI. The tools and this site were built by Łukasz Szoszkiewicz with the help of AI coding assistants (mainly Claude Code), while the choice of sources, the way they are divided and cited and the checks of the data are his. The films were made in the same way, from real screenshots of the tools, with a synthetic voice (ElevenLabs) and burned-in subtitles.</p><p>We gratefully acknowledge Polish high-performance computing infrastructure PLGrid (HPC Centers: ACK Cyfronet AGH) for providing computer facilities and support within computational grant no. PLG/2026/020181. The grant’s GPUs (the Athena cluster) read the scans of the UN drafting records for UN Travaux Préparatoires and of the scanned documents of the African system, which the search and African Charter Researcher use.</p></section>
+    <section id="accessibility" aria-labelledby="a11y-h"><h2 id="a11y-h">Accessibility</h2><p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. Its five pages were checked on 24 December 2026 with the keyboard alone, at phone and desktop widths, for colour contrast and with an automated test. The films have burned-in English subtitles and a transcript, and the narration describes what is shown on the screen. However, the six tools are separate applications with their own level of accessibility. If something on this site does not work for you, please write to <a href="mailto:l.szoszkiewicz@amu.edu.pl">l.szoszkiewicz@amu.edu.pl</a>.</p></section>
+    <section id="privacy" aria-labelledby="privacy-h"><h2 id="privacy-h">Privacy</h2><p>The site counts visits with <a href="https://www.goatcounter.com/">GoatCounter</a>, an open-source counter that sets no cookies and stores nothing in your browser, which is why there is no cookie banner. It sends the address of the page (without any query), the site you came from, the size of your screen, the label of a button or the domain of a link you click and how long the page stays open (1, 5, 15 or 45 minutes). Moreover, it does not run when your browser sends Do Not Track or Global Privacy Control. After a while, the search page asks once who you are (e.g., a researcher or a practitioner). The answer is optional and counted only as a number, and your browser stores it with the date (or the fact that you closed the question), so that the question is not asked again.</p><p>A search sends the query to the server of the search at Adam Mickiewicz University and, when it searches by meaning, also to Voyage AI (see <a href="#search">How the search works</a>). The log of this server keeps the queries with the IP address and the time for about two weeks.</p></section>
   </div>
 </main>
-
-<footer class="foot">
-  <div class="wrap foot-short">
-    <ul class="foot-links">
-      <li><a href="about.html">About and data</a></li>
-      <li><a href="https://huggingface.co/lszoszk">Datasets on Hugging Face</a></li>
-      <li><a href="about.html#cite">How to cite</a></li>
-      <li><a href="about.html#accessibility">Accessibility</a></li>
-      <li><a href="about.html#privacy">Privacy</a></li>
-    </ul>
-    <p>© 2026 <a href="https://lszoszk.github.io/">Łukasz Szoszkiewicz</a> · Adam Mickiewicz University, Poznań</p>
-  </div>
+<nav class="dots" aria-label="On this page">
+  <a href="#about"><span>Who built it</span></a><a href="#principles"><span>Three principles</span></a><a href="#search"><span>How the search works</span></a><a href="#data"><span>Data and code</span></a><a href="#cite"><span>How to cite</span></a><a href="#site"><span>Colophon, accessibility, privacy</span></a>
+</nav>
+</div>
+<p id="live" class="vh" aria-live="polite"></p>
+<footer class="wrap">
+  <ul class="foot-links"><li><a href="about.html">About and data</a></li><li><a href="about.html#cite" data-cite>How to cite</a></li><li><a href="about.html#accessibility">Accessibility</a></li><li><a href="about.html#privacy">Privacy</a></li></ul>
+  <p>© 2026 <a href="https://lszoszk.github.io/">Łukasz Szoszkiewicz</a> · Adam Mickiewicz University, Poznań</p>
 </footer>
-
+<script>
+document.querySelectorAll('[data-cite]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('citebox').showModal(); });   // bez JS: about.html#cite
+document.querySelectorAll('.howcite').forEach(c => {
+  const now = new Date(), ref = c.querySelector('.ref'), said = c.querySelector('[aria-live]');
+  c.querySelector('[data-today]').textContent = now.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+  const bib = "@dataset{szoszkiewicz_human_rights_law_search_2026,\n  author    = {Szoszkiewicz, {\\L}ukasz},\n  title     = {Human Rights Law Search},\n  version   = {2026.12},\n  year      = {2026},\n  publisher = {Zenodo},\n  doi       = {10.5281/zenodo.25668837},\n  url       = {https://lszoszk.github.io/humanrights/},\n  urldate   = {DATE}\n}".replace('DATE', now.toLocaleDateString('sv-SE'));   // sv-SE: RRRR-MM-DD w strefie użytkownika
+  c.querySelectorAll('[data-copy]').forEach(b => { const label = b.textContent; b.onclick = async () => {
+    const isRef = b.dataset.copy === 'ref', text = isRef ? ref.textContent : bib;
+    try {
+      if (isRef && window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({'text/plain': new Blob([text], {type: 'text/plain'}), 'text/html': new Blob([ref.innerHTML.replace('<wbr>', '')], {type: 'text/html'})})]);   // z kursywą do Worda
+      else await navigator.clipboard.writeText(text);
+    } catch { said.textContent = 'Copying is blocked in this browser'; b.textContent = 'Not copied'; setTimeout(() => { b.textContent = label; said.textContent = ''; }, 2500); return; }
+    b.textContent = 'Copied'; said.textContent = isRef ? 'Reference copied' : 'BibTeX copied';
+    setTimeout(() => { b.textContent = label; said.textContent = ''; }, 1800);
+  }; });
+});
+const DOTS = [...document.querySelectorAll('.dots a')], smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+let pin = null;   // kropka kliknięta albo z adresu: wygrywa, gdy jej plansza jest na ekranie, aż do przewinięcia przez użytkownika (krótka plansza na dole strony nie dojedzie do środka)
+const spy = () => { const y = innerHeight * .47; let cur = null;
+  for (const a of DOTS) { const r = document.querySelector(a.hash).getBoundingClientRect(); if (r.height && r.top <= y) cur = a; }
+  if (pin) { const r = document.querySelector(pin.hash).getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) cur = pin; }
+  DOTS.forEach(a => a === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { pin = null; }, {passive: true}));
+addEventListener('scroll', spy, {passive: true}); addEventListener('resize', spy);
+try { const h = location.hash && document.querySelector(location.hash); pin = h && DOTS.find(a => document.querySelector(a.hash).contains(h)) || null; } catch { pin = null; }
+spy();
+DOTS.forEach(a => { a.onclick = e => { e.preventDefault(); pin = a; document.querySelector(a.hash).scrollIntoView({behavior: smooth()}); spy(); }; });
+</script>
 </body>
 </html>
