@@ -590,7 +590,7 @@ const load = () => loading ||= api('meta', 10).then(r => r.json()).then(m => {
     $('#mcpline').hidden = false; $('#aboutMcp').hidden = false; $('#mcpAddr').textContent = addr;
     $('#mcp').onclick = copy; $('#mcpCopy').onclick = copy;
   }
-  fromURL();
+  const typed = $('#q').value; fromURL(); if (!$('#q').value) $('#q').value = typed;   // tekst wpisany, zanim przyszło META, zostaje (28.12)
 }).catch(e => { loading = null; throw e; });
 async function showExample() {   // jeden z kilku zapisanych przykładów (landing_b/make_examples.py), losowany przy każdym wejściu, bez zapytania do API
   try {
@@ -806,7 +806,7 @@ function params(p) {
 
 let RUN = 0;
 const DOWN = {busy: ['Too many searches in a short time.', 'Please wait a minute and try again.'],
-  off: ['The search is not responding at the moment.', 'Please try again in a few minutes.']};
+  off: ['The search is not responding at the moment.', 'It may be busy, so please try again in a minute.']};
 function down(e) {   // serwer nie odpowiada albo limit zapytań: komunikat zamiast „Searching…” bez końca (24.12)
   if (e.message === 'login') return;
   const m = DOWN[e.message] || DOWN.off;
