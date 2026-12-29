@@ -24,8 +24,13 @@
 
 ## Open data (Hugging Face)
 
+<<<<<<< Updated upstream
 - [UN treaty bodies: General Comments](https://huggingface.co/datasets/lszoszk/treaty-bodies-general-comments): 195 documents, 7,859 paragraphs
 - [UN treaty bodies: jurisprudence](https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence): 4,472 decisions, 50,804 citation links
+=======
+- [UN treaty bodies: General Comments](https://huggingface.co/datasets/lszoszk/treaty-bodies-general-comments): 195 documents, 7,869 paragraphs
+- [UN treaty bodies: jurisprudence](https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence): 4,486 decisions, 50,971 citation links
+>>>>>>> Stashed changes
 - [UN Special Procedures](https://huggingface.co/datasets/lszoszk/un-special-procedures-reports): 1,631 reports, 166,413 paragraphs
 - [UHRI+](https://huggingface.co/datasets/lszoszk/uhri-recommendations): 321,232 recommendations and observations, incl. 40,743 of the treaty bodies before 2007
 - [HRC Voting](https://huggingface.co/datasets/lszoszk/hrc-voting): 81,240 votes of States since 1947, as well as the General Assembly’s Third Committee
