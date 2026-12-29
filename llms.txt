@@ -26,7 +26,7 @@
 
 - [UN treaty bodies: General Comments](https://huggingface.co/datasets/lszoszk/treaty-bodies-general-comments): 195 documents, 7,876 paragraphs
 - [UN treaty bodies: jurisprudence](https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence): 4,472 decisions, 50,804 citation links
-- [UN Special Procedures](https://huggingface.co/datasets/lszoszk/un-special-procedures-reports): 1,631 reports, 166,384 paragraphs
+- [UN Special Procedures](https://huggingface.co/datasets/lszoszk/un-special-procedures-reports): 1,631 reports, 166,378 paragraphs
 - [UHRI+](https://huggingface.co/datasets/lszoszk/uhri-recommendations): 321,232 recommendations and observations, incl. 40,743 of the treaty bodies before 2007
 - [HRC Voting](https://huggingface.co/datasets/lszoszk/hrc-voting): 81,240 votes of States since 1947, as well as the General Assembly’s Third Committee
 - [European Court of Human Rights](https://huggingface.co/datasets/lszoszk/ecthr-judgments): 29,519 judgments, incl. 9,306 only in French with an English machine translation, 354,985 citation links
