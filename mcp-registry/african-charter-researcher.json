@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lszoszk/african-charter-researcher",
+  "title": "African Charter Researcher",
+  "description": "Search decisions of the African Commission and the African Court on Human and Peoples' Rights",
+  "version": "1.0.0",
+  "websiteUrl": "https://lszoszk.github.io/african-charter-researcher/",
+  "icons": [
+    {
+      "src": "https://lszoszk.github.io/humanrights/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/lszoszk/mcp-banjul",
+    "source": "github",
+    "id": "1465104353"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://150.254.115.204/banjul-mcp/mcp"
+    }
+  ]
+}

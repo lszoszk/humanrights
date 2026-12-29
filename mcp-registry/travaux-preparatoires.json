@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lszoszk/travaux-preparatoires",
+  "title": "UN Travaux Préparatoires",
+  "description": "Search the drafting records of the UDHR, the ICCPR and the ICESCR (1946–1966), speech by speech",
+  "version": "0.9.0",
+  "websiteUrl": "https://lszoszk.github.io/travaux-preparatoires/",
+  "icons": [
+    {
+      "src": "https://lszoszk.github.io/humanrights/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/lszoszk/travaux-preparatoires",
+    "source": "github",
+    "id": "1445305843"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://150.254.115.204/travaux-api/mcp"
+    }
+  ]
+}

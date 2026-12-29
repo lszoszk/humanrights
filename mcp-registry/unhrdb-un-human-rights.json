@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lszoszk/unhrdb-un-human-rights",
+  "title": "UNHRDB and UHRI+",
+  "description": "Search UN treaty body documents, Special Procedures reports and recommendations to States",
+  "version": "0.3.0",
+  "websiteUrl": "https://lszoszk.github.io/generalcomments/",
+  "icons": [
+    {
+      "src": "https://lszoszk.github.io/humanrights/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/lszoszk/mcp-unhrdb",
+    "source": "github",
+    "id": "1249055240"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://150.254.115.204/unhrdb-mcp-rpc/mcp"
+    }
+  ]
+}
