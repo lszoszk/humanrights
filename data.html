@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open data · Human Rights Law as Data</title>
-<meta name="description" content="Nine datasets of human rights documents on Hugging Face, split into paragraphs or pages, with metadata and citation links, and their downloads in the last 30 days.">
+<meta name="description" content="Ten datasets of human rights documents on Hugging Face, split into paragraphs or pages, with metadata and citation links, and their downloads in the last 30 days.">
 <link rel="canonical" href="https://lszoszk.github.io/humanrights/data.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Human Rights Law as Data">
 <meta property="og:title" content="Open data · Human Rights Law as Data">
-<meta property="og:description" content="Nine datasets of human rights documents on Hugging Face, split into paragraphs or pages, with metadata and citation links, and their downloads in the last 30 days.">
+<meta property="og:description" content="Ten datasets of human rights documents on Hugging Face, split into paragraphs or pages, with metadata and citation links, and their downloads in the last 30 days.">
 <meta property="og:url" content="https://lszoszk.github.io/humanrights/data.html">
 <script type="application/ld+json">
 {
@@ -20,7 +20,7 @@
    "@id": "https://lszoszk.github.io/humanrights/data.html",
    "url": "https://lszoszk.github.io/humanrights/data.html",
    "name": "Open data · Human Rights Law as Data",
-   "description": "Nine datasets of human rights documents on Hugging Face, split into paragraphs or pages, with metadata and citation links, and their downloads in the last 30 days.",
+   "description": "Ten datasets of human rights documents on Hugging Face, split into paragraphs or pages, with metadata and citation links, and their downloads in the last 30 days.",
    "inLanguage": "en",
    "author": {
     "@id": "https://lszoszk.github.io/humanrights/#lsz"
@@ -110,9 +110,20 @@
   },
   {
    "@type": "Dataset",
+   "name": "UN human rights treaties (Human Rights Law as Data)",
+   "url": "https://huggingface.co/datasets/lszoszk/un-human-rights-treaties",
+   "description": "UN human rights treaties: 18 treaties (the nine core treaties and nine optional protocols), 1,389 provisions. Parquet files with metadata, free for non-commercial use.",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "creator": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   },
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "Dataset",
    "name": "European Court of Human Rights (Human Rights Law as Data)",
    "url": "https://huggingface.co/datasets/lszoszk/ecthr-judgments",
-   "description": "European Court of Human Rights: 29,519 judgments, incl. 9,306 only in French with an English machine translation, 354,985 citation links. Parquet files with metadata, free for non-commercial use.",
+   "description": "European Court of Human Rights: 29,519 judgments, incl. 9,306 only in French with an English machine translation, 354,985 citation links, as well as 15,227 decisions. Parquet files with metadata, free for non-commercial use.",
    "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
    "creator": [
     {
@@ -261,34 +272,35 @@ body>footer.wrap{margin-top:80px}
 <section class="hero" aria-labelledby="top-h">
   <div class="wrap">
     <h1 id="top-h">The documents as open data</h1>
-    <p class="lead">The documents behind the search and the tools, in nine datasets on Hugging Face. They are split into paragraphs or pages, with metadata and, where possible, the citation links between them, as Parquet files under non-commercial licences.</p>
+    <p class="lead">The documents behind the search and the tools, in ten datasets on Hugging Face. They are split into paragraphs or pages, with metadata and, where possible, the citation links between them, as Parquet files under non-commercial licences.</p>
     <div class="stats">
-      <div><b>1,857</b><span>downloads in the last 30 days</span></div>
-      <div><b>5,281</b><span>downloads since publication</span></div>
-      <div><b>9</b><span>datasets</span></div>
+      <div><b>2,334</b><span>downloads in the last 30 days</span></div>
+      <div><b>5,813</b><span>downloads since publication</span></div>
+      <div><b>10</b><span>datasets</span></div>
     </div>
-    <p class="note">Hugging Face’s own count on 28 Dec 2026, which also includes downloads by scripts (<a target="_blank" rel="noopener" href="https://huggingface.co/docs/hub/datasets-download-stats">how it counts<span class="vh"> (opens in a new tab)</span></a>).</p>
+    <p class="note">Hugging Face’s own count on 31 Dec 2026, which also includes downloads by scripts (<a target="_blank" rel="noopener" href="https://huggingface.co/docs/hub/datasets-download-stats">how it counts<span class="vh"> (opens in a new tab)</span></a>).</p>
   </div>
 </section>
 <main class="wrap">
   <section aria-labelledby="sets-h" style="margin-top:44px">
-    <h2 id="sets-h" class="vh">The nine datasets</h2>
+    <h2 id="sets-h" class="vh">The ten datasets</h2>
       <div class="grp" style="--c:var(--un)"><h3>United Nations</h3><ul>
-        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/treaty-bodies-general-comments">UN treaty bodies: General Comments<span class="vh"> (opens in a new tab)</span></a><p>195 documents, 7,876 paragraphs · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.578"></span><b>234</b><small>1,202 since publication</small></div></li>
-        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence">UN treaty bodies: jurisprudence<span class="vh"> (opens in a new tab)</span></a><p>4,472 decisions, 50,804 citation links · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.331"></span><b>134</b><small>134 since publication</small></div></li>
-        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/un-special-procedures-reports">UN Special Procedures<span class="vh"> (opens in a new tab)</span></a><p>1,631 reports, 166,378 paragraphs · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.264"></span><b>107</b><small>107 since publication</small></div></li>
-        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/uhri-recommendations">UHRI+<span class="vh"> (opens in a new tab)</span></a><p>321,232 recommendations and observations, incl. 40,743 of the treaty bodies before 2007 · CC BY-NC 4.0</p></div><div class="dl"><span class="bar" style="--w:0.496"></span><b>201</b><small>672 since publication</small></div></li>
-        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/hrc-voting">HRC Voting<span class="vh"> (opens in a new tab)</span></a><p>81,240 votes of States since 1947, as well as the General Assembly’s Third Committee · PolyForm Noncommercial 1.0.0</p></div><div class="dl"><span class="bar" style="--w:0.654"></span><b>265</b><small>926 since publication</small></div></li>
+        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/treaty-bodies-general-comments">UN treaty bodies: General Comments<span class="vh"> (opens in a new tab)</span></a><p>195 documents, 7,876 paragraphs · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.757"></span><b>345</b><small>1,317 since publication</small></div></li>
+        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence">UN treaty bodies: jurisprudence<span class="vh"> (opens in a new tab)</span></a><p>4,472 decisions, 50,804 citation links · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.627"></span><b>286</b><small>286 since publication</small></div></li>
+        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/un-special-procedures-reports">UN Special Procedures<span class="vh"> (opens in a new tab)</span></a><p>1,631 reports, 166,378 paragraphs · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.410"></span><b>187</b><small>187 since publication</small></div></li>
+        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/uhri-recommendations">UHRI+<span class="vh"> (opens in a new tab)</span></a><p>321,232 recommendations and observations, incl. 40,743 of the treaty bodies before 2007 · CC BY-NC 4.0</p></div><div class="dl"><span class="bar" style="--w:0.476"></span><b>217</b><small>692 since publication</small></div></li>
+        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/hrc-voting">HRC Voting<span class="vh"> (opens in a new tab)</span></a><p>81,240 votes of States since 1947, as well as the General Assembly’s Third Committee · PolyForm Noncommercial 1.0.0</p></div><div class="dl"><span class="bar" style="--w:0.658"></span><b>300</b><small>990 since publication</small></div></li>
+        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/un-human-rights-treaties">UN human rights treaties<span class="vh"> (opens in a new tab)</span></a><p>18 treaties (the nine core treaties and nine optional protocols), 1,389 provisions · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.000"></span><b>0</b><small>published 31 Dec 2026</small></div></li>
       </ul></div>
       <div class="grp" style="--c:var(--coe)"><h3>Council of Europe</h3><ul>
-        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/ecthr-judgments">European Court of Human Rights<span class="vh"> (opens in a new tab)</span></a><p>29,519 judgments, incl. 9,306 only in French with an English machine translation, 354,985 citation links · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:1.000"></span><b>405</b><small>1,729 since publication</small></div></li>
-        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/ecsr-documents">European Committee of Social Rights<span class="vh"> (opens in a new tab)</span></a><p>57,670 documents in English and French · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.170"></span><b>69</b><small>69 since publication</small></div></li>
+        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/ecthr-judgments">European Court of Human Rights<span class="vh"> (opens in a new tab)</span></a><p>29,519 judgments, incl. 9,306 only in French with an English machine translation, 354,985 citation links, as well as 15,227 decisions · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:1.000"></span><b>456</b><small>1,798 since publication</small></div></li>
+        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/ecsr-documents">European Committee of Social Rights<span class="vh"> (opens in a new tab)</span></a><p>57,670 documents in English and French · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.158"></span><b>72</b><small>72 since publication</small></div></li>
       </ul></div>
       <div class="grp" style="--c:var(--au)"><h3>African system</h3><ul>
-        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/african-charter-researcher">African Commission, African Court and ACERWC<span class="vh"> (opens in a new tab)</span></a><p>1,863 documents, 98,985 paragraphs · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.830"></span><b>336</b><small>336 since publication</small></div></li>
+        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/african-charter-researcher">African Commission, African Court and ACERWC<span class="vh"> (opens in a new tab)</span></a><p>1,863 documents, 98,985 paragraphs · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.757"></span><b>345</b><small>345 since publication</small></div></li>
       </ul></div>
       <div class="grp" style="--c:var(--ia)"><h3>Inter-American system</h3><ul>
-        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/inter-american-documents">Inter-American Court and Commission<span class="vh"> (opens in a new tab)</span></a><p>3,448 documents, split into pages, mostly in Spanish, with English metadata · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.262"></span><b>106</b><small>106 since publication</small></div></li>
+        <li><div><a target="_blank" rel="noopener" href="https://huggingface.co/datasets/lszoszk/inter-american-documents">Inter-American Court and Commission<span class="vh"> (opens in a new tab)</span></a><p>3,448 documents, split into pages, mostly in Spanish, with English metadata · CC BY-NC-SA 4.0</p></div><div class="dl"><span class="bar" style="--w:0.276"></span><b>126</b><small>126 since publication</small></div></li>
       </ul></div>
   </section>
   <section aria-labelledby="use-h">

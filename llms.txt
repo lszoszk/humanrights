@@ -1,6 +1,6 @@
 # Human Rights Law as Data
 
-> Human Rights Law Search goes through over 96,000 documents of UN human rights bodies and of the European, African and Inter-American systems paragraph by paragraph. The site also has six tools for work with a single system, nine open datasets and a connector (MCP) for AI assistants. Built by Łukasz Szoszkiewicz at Adam Mickiewicz University, Poznań. The tools are independent of the UN and of the regional bodies, and the official document, linked from the results, remains the authority.
+> Human Rights Law Search goes through over 96,000 documents of UN human rights bodies and of the European, African and Inter-American systems paragraph by paragraph. The site also has six tools for work with a single system, ten open datasets and a connector (MCP) for AI assistants. Built by Łukasz Szoszkiewicz at Adam Mickiewicz University, Poznań. The tools are independent of the UN and of the regional bodies, and the official document, linked from the results, remains the authority.
 
 ## Search
 
@@ -29,7 +29,8 @@
 - [UN Special Procedures](https://huggingface.co/datasets/lszoszk/un-special-procedures-reports): 1,631 reports, 166,378 paragraphs
 - [UHRI+](https://huggingface.co/datasets/lszoszk/uhri-recommendations): 321,232 recommendations and observations, incl. 40,743 of the treaty bodies before 2007
 - [HRC Voting](https://huggingface.co/datasets/lszoszk/hrc-voting): 81,240 votes of States since 1947, as well as the General Assembly’s Third Committee
-- [European Court of Human Rights](https://huggingface.co/datasets/lszoszk/ecthr-judgments): 29,519 judgments, incl. 9,306 only in French with an English machine translation, 354,985 citation links
+- [UN human rights treaties](https://huggingface.co/datasets/lszoszk/un-human-rights-treaties): 18 treaties (the nine core treaties and nine optional protocols), 1,389 provisions
+- [European Court of Human Rights](https://huggingface.co/datasets/lszoszk/ecthr-judgments): 29,519 judgments, incl. 9,306 only in French with an English machine translation, 354,985 citation links, as well as 15,227 decisions
 - [European Committee of Social Rights](https://huggingface.co/datasets/lszoszk/ecsr-documents): 57,670 documents in English and French
 - [African Commission, African Court and ACERWC](https://huggingface.co/datasets/lszoszk/african-charter-researcher): 1,863 documents, 98,985 paragraphs
 - [Inter-American Court and Commission](https://huggingface.co/datasets/lszoszk/inter-american-documents): 3,448 documents, split into pages, mostly in Spanish, with English metadata

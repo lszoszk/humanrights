@@ -411,8 +411,8 @@
       </div>
       <div id="data">
         <h2>As open data</h2>
-        <p>The documents behind the search are on Hugging Face in nine datasets, split into paragraphs or pages, with metadata and, where possible, the citation links between them, as Parquet files under non-commercial licences.</p>
-        <a href="data.html">The nine datasets, with downloads</a>
+        <p>The documents behind the search are on Hugging Face in ten datasets, split into paragraphs or pages, with metadata and, where possible, the citation links between them, as Parquet files under non-commercial licences.</p>
+        <a href="data.html">The ten datasets, with downloads</a>
       </div>
     </section>
 
@@ -460,7 +460,7 @@
     <div class="addr"><code id="mcpAddr"></code><button type="button" id="mcpCopy">Copy</button></div>
   </div>
   <h3>Data and licences</h3>
-  <p>The texts and metadata come from nine public datasets on Hugging Face: <span id="hfList"></span>. They are published under CC BY-NC-SA 4.0, except UHRI (CC BY-NC 4.0) and HRC voting (PolyForm Noncommercial 1.0.0). The code of this search is under the PolyForm Noncommercial License 1.0.0. The official record remains the source, so check the linked document before you quote it.</p>
+  <p>The texts and metadata come from ten public datasets on Hugging Face: <span id="hfList"></span>. They are published under CC BY-NC-SA 4.0, except UHRI (CC BY-NC 4.0) and HRC voting (PolyForm Noncommercial 1.0.0). The code of this search is under the PolyForm Noncommercial License 1.0.0. The official record remains the source, so check the linked document before you quote it.</p>
 </dialog>
 
 <script>
@@ -551,8 +551,8 @@ const HLABEL = {uhri: 'UPR and Special Procedures recommendations', ecsr: 'other
 const hlabel = s => s === 'uhri' && LEVEL === 1 ? 'concluding observations, UPR and Special Procedures recommendations' : HLABEL[s] || LABEL[s];   // na poziomie 1 UHRI zawiera też uwagi końcowe
 const NIGHTLY = new Set(['ecthr', 'uhri']);
 const HF = [['treaty-bodies-general-comments', 'general comments'], ['treaty-bodies-jurisprudence', 'treaty body jurisprudence'],
-  ['un-special-procedures-reports', 'Special Procedures reports'], ['uhri-recommendations', 'UHRI recommendations'], ['hrc-voting', 'HRC voting'],
-  ['ecthr-judgments', 'ECtHR judgments'], ['ecsr-documents', 'ECSR documents'], ['african-charter-researcher', 'African Charter Researcher'],
+  ['un-special-procedures-reports', 'Special Procedures reports'], ['uhri-recommendations', 'UHRI recommendations'], ['hrc-voting', 'HRC voting'], ['un-human-rights-treaties', 'UN treaties'],
+  ['ecthr-judgments', 'ECtHR judgments and decisions'], ['ecsr-documents', 'ECSR documents'], ['african-charter-researcher', 'African Charter Researcher'],
   ['inter-american-documents', 'Inter-American documents']];
 function about() {
   const groups = {un: [], coe: [], au: [], ia: []};
