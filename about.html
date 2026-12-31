@@ -85,6 +85,8 @@ body>footer.wrap{margin-top:80px}
 
 .sub .hero .lead{max-width:40em}
 .prose p,.fine p{max-width:44em}
+.prose ul{max-width:42.6em;margin:0 0 14px;padding-left:1.4em}
+.prose li{margin:0 0 6px}
 .princ{list-style:none;margin:8px 0 0;padding:0;counter-reset:p}
 .princ li{display:grid;grid-template-columns:64px minmax(0,1fr);padding:22px 0;border-top:1px solid var(--line)}
 .princ li::before{counter-increment:p;content:counter(p);font:600 40px/1 var(--serif);color:var(--brand)}
@@ -157,6 +159,24 @@ body.sub .dots{display:flex}
   <p>Results are mixed across sources (By meaning, as well as the order by date or by citations, shows at most three paragraphs from one document). A click on a system in the coloured bar limits the search to it, and Refine adds one or more States, sources and bodies, the years and the order by date or by citations.</p>
   <p>Most cited first relies on the citations between the documents in this search, extracted automatically from their text. The note next to the title gives how many later documents cite a given document and, for the top 10%, its rank among documents of the same type from the same system and year (e.g., top 1% of ECtHR judgments from 2023). If there are only a few such documents, the group covers several years (e.g., all general comments of the UN treaty bodies form one group). Documents from different systems are never compared. Since a judgment from 2023 had less time to be cited than a judgment from 2005, the order divides the number of citations by the share of citations that documents of this age usually collect (estimated from documents older than 15 years). Recommendations from concluding observations and the UPR have no such number, as citations point to the whole report. The numbers are approximate and follow the updates of the citation data.</p>
   </section>
+  <section id="coverage" class="prose" aria-labelledby="coverage-h">
+    <h2 id="coverage-h">What the search does not cover yet</h2>
+    <p>Although the search brings together about 4.25 million paragraphs from the United Nations, the Council of Europe, the African Union and the Inter-American system, the collection has gaps. An empty result therefore means that the passage was not found in this collection, and the official databases of the bodies in question should be consulted as well. As of 31 December 2026, the main gaps are the following.</p>
+    <p><b>Inter-American system.</b> The search holds only official English texts, and the latest one dates from October 2023. For many judgments of the Inter-American Court and reports of the Inter-American Commission, only the Spanish (or, less frequently, the Portuguese) text has been collected. English machine translations of these documents, labelled as such, are in preparation. The thematic and country reports of the Commission are also missing.</p>
+    <p><b>European Court of Human Rights.</b> The search covers judgments as well as 15,235 of the 28,429 decisions (e.g., <i>Banković and Others v. Belgium</i>). The remaining ones, available in HUDOC, are uncited decisions of the lowest importance level that strike applications out of the list.</p>
+    <p><b>Treaties.</b> The search provides the texts of 18 UN human rights treaties and optional protocols. The Universal Declaration of Human Rights, the 1951 Refugee Convention and the regional treaties (e.g., the European Convention on Human Rights) are not included yet.</p>
+    <p><b>Concluding observations.</b> Older concluding observations of the UN treaty bodies are included as separate recommendations and observations (as in the Universal Human Rights Index) and not as full documents. For this reason, the introductory paragraphs of a report may be missing.</p>
+    <p><b>UN resolutions.</b> Resolutions of the Human Rights Council, the Commission on Human Rights and the General Assembly start in 1993.</p>
+    <p><b>Bodies outside the collection.</b> At the moment, the search does not include:</p>
+    <ul>
+      <li>the supervisory bodies of the International Labour Organization (ILO);</li>
+      <li>the International Court of Justice;</li>
+      <li>other bodies of the Council of Europe, in particular the European Committee for the Prevention of Torture (CPT), the Venice Commission, the European Commission against Racism and Intolerance (ECRI), the Group of Experts on Action against Trafficking in Human Beings (GRETA) and the Advisory Committee on the Framework Convention for the Protection of National Minorities;</li>
+      <li>the Court of Justice of the European Union;</li>
+      <li>the courts of the African regional economic communities (e.g., the ECOWAS Court of Justice).</li>
+    </ul>
+    <p>The ILO supervisory bodies, the International Court of Justice and the bodies of the Council of Europe are the next to be considered, depending on the conditions for the reuse of their documents.</p>
+  </section>
   <section id="data" aria-labelledby="data-h">
     <h2 id="data-h">Data and code</h2>
     <p class="intro">All datasets are on <a href="https://huggingface.co/lszoszk">Hugging Face</a>, and their downloads are on the <a href="data.html">Data</a> page.</p>
@@ -199,7 +219,7 @@ body.sub .dots{display:flex}
   </div>
 </main>
 <nav class="dots" aria-label="On this page">
-  <a href="#about"><span>Who built it</span></a><a href="#principles"><span>Three principles</span></a><a href="#search"><span>How the search works</span></a><a href="#data"><span>Data and code</span></a><a href="#cite"><span>How to cite</span></a><a href="#site"><span>Colophon, accessibility, privacy</span></a>
+  <a href="#about"><span>Who built it</span></a><a href="#principles"><span>Three principles</span></a><a href="#search"><span>How the search works</span></a><a href="#coverage"><span>What it does not cover yet</span></a><a href="#data"><span>Data and code</span></a><a href="#cite"><span>How to cite</span></a><a href="#site"><span>Colophon, accessibility, privacy</span></a>
 </nav>
 </div>
 <p id="live" class="vh" aria-live="polite"></p>
