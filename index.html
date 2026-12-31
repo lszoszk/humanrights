@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Human Rights Law Search: UN, European, African and Inter-American documents</title>
-<meta name="description" content="Search over 80,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.">
+<meta name="description" content="Search over 96,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.">
 <link rel="canonical" href="https://lszoszk.github.io/humanrights/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Human Rights Law as Data">
 <meta property="og:title" content="Human Rights Law Search: UN, European, African and Inter-American documents">
-<meta property="og:description" content="Search over 80,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.">
+<meta property="og:description" content="Search over 96,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.">
 <meta property="og:url" content="https://lszoszk.github.io/humanrights/">
 <script type="application/ld+json">
 {
@@ -20,7 +20,7 @@
    "@id": "https://lszoszk.github.io/humanrights/",
    "url": "https://lszoszk.github.io/humanrights/",
    "name": "Human Rights Law Search: UN, European, African and Inter-American documents",
-   "description": "Search over 80,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.",
+   "description": "Search over 96,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.",
    "inLanguage": "en",
    "author": {
     "@id": "https://lszoszk.github.io/humanrights/#lsz"
@@ -42,7 +42,7 @@
    "@type": "SoftwareApplication",
    "name": "Human Rights Law Search",
    "url": "https://lszoszk.github.io/humanrights/",
-   "description": "Search over 80,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.",
+   "description": "Search over 96,000 documents of UN human rights bodies and of the European, African and Inter-American systems, paragraph by paragraph, with a ready citation and the official text one click away.",
    "applicationCategory": "Research",
    "operatingSystem": "Web",
    "isAccessibleForFree": true,
@@ -270,7 +270,7 @@
 
 <section class="hero" id="search" aria-label="Search">
   <div class="wrap">
-    <h1>Search over 80,000 documents of international human rights law</h1>
+    <h1>Search over 96,000 documents of international human rights law</h1>
     <p class="lead">The search goes through the documents of UN bodies and of the European, African and Inter-American systems paragraph by paragraph, and shows the passage with a ready citation and a link to the official text.</p>
     <form id="f" role="search">
       <span class="qbox">
@@ -290,7 +290,7 @@
     <div class="ladder" id="level">
       <div class="caprow"><span class="cap" id="levelcap">Documents searched</span><button type="button" class="lvmore" id="lvmore" aria-expanded="false">Change</button></div>
       <div class="steps" role="radiogroup" aria-labelledby="levelcap">
-        <button type="button" role="radio" data-l="1"><i></i><b>Case law &amp; general comments<span class="def">default</span></b><small>Judgments, decisions on cases, general comments<span class="n"></span></small></button>
+        <button type="button" role="radio" data-l="1"><i></i><b>Case law &amp; general comments<span class="def">default</span></b><small>Treaties, general comments, judgments, decisions on cases<span class="n"></span></small></button>
         <button type="button" role="radio" data-l="2"><i></i><b>+ Concluding observations</b><small>Reviews of State reports<span class="n"></span></small></button>
         <button type="button" role="radio" data-l="3"><i></i><b>+ Special Procedures, UPR, resolutions</b><small>Thematic reports and country visits, UPR, resolutions, commissions of inquiry<span class="n"></span></small></button>
       </div>
@@ -467,7 +467,7 @@
 {
 const $ = s => document.querySelector(s);
 const SYS = {un: 'United Nations', coe: 'Council of Europe', au: 'African system', ia: 'Inter-American system'};
-const LABEL = {gc: 'General comments', tbj: 'Treaty body views & decisions', uhri: 'Concluding observations & UPR (UHRI)',
+const LABEL = {treaty: 'Human rights treaties', gc: 'General comments', tbj: 'Treaty body views & decisions', uhri: 'Concluding observations & UPR (UHRI)',
   sp: 'Special Procedures reports', hrcv: 'HRC & General Assembly resolutions', ecthr: 'European Court of Human Rights',
   ecsr: 'European Committee of Social Rights', acr: 'African Commission, Court & ACERWC',
   iacthr: 'Inter-American Court of Human Rights', iachr: 'Inter-American Commission on Human Rights',
@@ -527,13 +527,14 @@ function toggle(y) {   // pierwszy klik: tylko ten system; potem klik dodaje alb
 }
 
 const DESC = {
+  treaty: 'Text of the nine core human rights treaties of the United Nations and of their optional protocols, by article and paragraph.',
   gc: 'Issued by the UN treaty bodies, including the general recommendations of CEDAW and CERD and the joint general comments.',
   tbj: 'Views and decisions of the UN treaty bodies on individual communications.',
   sp: 'Reports of the Special Procedures of the Human Rights Council and of the former Commission on Human Rights, mostly thematic.',
   uhri: 'Recommendations and concerns from the concluding observations of the treaty bodies and from the Universal Periodic Review (Universal Human Rights Index), with concluding observations before 2007 added from bayefsky.com.',
   hrcv: 'Resolutions and decisions of the Human Rights Council, the former Commission on Human Rights and the General Assembly, with amendments, split into their paragraphs.',
   ecsr: 'Conclusions, decisions on collective complaints and statements of interpretation of the European Committee of Social Rights. A few documents exist only in French.',
-  ecthr: 'Judgments of the European Court of Human Rights, with separate opinions. Judgments available only in French are machine-translated into English and shown with the French original.',
+  ecthr: 'Judgments of the European Court of Human Rights, with separate opinions, and its decisions on admissibility, apart from most of those that only strike an application out of the list. Judgments available only in French are machine-translated into English and shown with the French original.',
   acr: 'Decisions, judgments and resolutions of the African Commission, the African Court and the African Committee of Experts on the Rights and Welfare of the Child. Documents available only in French, Portuguese or Arabic are machine-translated and marked as such.',
   iacthr: 'Judgments, advisory opinions and orders of the Inter-American Court that have an official English version.',
   iachr: 'Admissibility and merits reports of the Inter-American Commission that have an official English version.',
@@ -542,7 +543,7 @@ const DESC = {
   spv: 'Reports of the Special Procedures on their country visits.',
   coi: 'Reports and conference room papers of the commissions of inquiry and fact-finding missions of the Human Rights Council.'};
 const LEVELS_ABOUT = `<div><h4>Documents searched</h4>
-  <p><b>Case law &amp; general comments</b> (the default) General comments, views and decisions on individual cases, judgments, decisions and advisory opinions, and their equivalents in the regional systems.</p>
+  <p><b>Case law &amp; general comments</b> (the default) UN human rights treaties, general comments, views and decisions on individual cases, judgments, decisions and advisory opinions, and their equivalents in the regional systems.</p>
   <p><b>+ Concluding observations</b> Adds the concluding observations of the treaty bodies, the conclusions of the European Committee of Social Rights and the concluding observations of the African Commission.</p>
   <p><b>+ Special Procedures, UPR, resolutions</b> Adds thematic reports and country visits of the Special Procedures, the Universal Periodic Review, resolutions, Committee of Ministers acts and commissions of inquiry. Sources chosen under Refine are searched in full.</p></div>`;
 const HLABEL = {uhri: 'UPR and Special Procedures recommendations', ecsr: 'other ECSR documents', acr: 'other African system documents',
@@ -855,8 +856,8 @@ function drawNamed(d) {   // dokument nazwany w pytaniu (sygnatura, numer, nazwa
   const docs = d.documents || [], some = d.results.length > 0;
   if (!docs.length && !d.unknown) return;
   if (d.unknown) return $('#results').insertAdjacentHTML('afterbegin', `<li class="tz named">${d.by_name ? `No document under the name \u201c${esc(d.unknown)}\u201d. It may be here under another name, so try its number or UN symbol.` : `No document with the number \u201c${esc(d.unknown)}\u201d in this search.`}${some ? (d.mode === 'meaning' ? ' These paragraphs are only the closest in meaning.' : ' These paragraphs mention it.') : ''}</li>`);
-  const pin = docs.filter(h => h.pinned), no = docs.filter(h => h.no_para).map(h => `There is no paragraph ${h.no_para} in ${h.symbol} here, so the first one is shown.`);   // „CRC/C/GC/12, para. 70” (28.12)
-  const at = !pin.length ? `, with ${docs.length === 1 ? 'its' : 'their'} first paragraph` : pin.length < docs.length ? '' : docs.length === 1 ? `, at paragraph ${esc(pin[0].para)}` : ', at the paragraphs you named';
+  const pin = docs.filter(h => h.pinned), no = docs.filter(h => h.no_para).map(h => `There is no ${h.source === 'treaty' ? '' : 'paragraph '}${h.no_para} in ${h.symbol} here, so the first one is shown.`);   // „CRC/C/GC/12, para. 70” (28.12)
+  const at = !pin.length ? `, with ${docs.length === 1 ? 'its' : 'their'} first paragraph` : pin.length < docs.length ? '' : docs.length === 1 ? `, at ${pin[0].source === 'treaty' ? '' : 'paragraph '}${esc(pin[0].para)}` : ', at the paragraphs you named';
   $('#results').insertAdjacentHTML('afterbegin', `<li class="tz named">${docs.length === 1 ? 'The document you named' : d.several ? 'The documents you named' : 'Documents with this name or number'}${at}${[...no, ...(d.notes || [])].map(n => `<span class="warn">${esc(n)}</span>`).join('')}</li>`
     + docs.map((h, i) => hit(h).replace('<li class="hit', `<li class="hit named${i === docs.length - 1 ? ' tz-hit' : ''}`)).join('')
     + (d.mention && some ? `<li class="tz named">Paragraphs that mention ${d.several ? 'them' : 'it'}</li>` : ''));
@@ -922,8 +923,8 @@ function toast(title, rich) {
 // „annex II, 13”: tekst zaczyna się od samego „13.”
 const stripNum = (t, p) => p ? t.replace(new RegExp('^\\s*' + p.replace(/^[a-z][\w ]*, /, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\.?\\s+'), '') : t;
 function hit(h, prev) {   // prev: poprzedni wynik na liście; ten sam dokument → bez powtórki nagłówka
-  const sign = h.source === 'ecthr' ? '§' : h.source === 'hrcv' ? '' : '¶';
-  const [, annex, no] = /^(?:([a-z][\w ]*), )?(.*)$/.exec(h.para || '');   // „annex II, 13” → ¶ 13, pod spodem „annex II”
+  const sign = h.source === 'ecthr' ? '§' : ['hrcv', 'treaty'].includes(h.source) ? '' : '¶';
+  const [, annex, no] = /^(?:([a-z][\w ]*), )?(.*)$/.exec((h.para || '').replace(/^Article /, 'Art. '));   // „annex II, 13” → ¶ 13, pod spodem „annex II”
   const num = h.para ? `${sign}${sign ? '\u202f' : ''}${esc(no)}` : (h.kind === 'operative' ? 'Op.' : '¶');
   const unnum = annex ? `<small>${esc(annex)}</small>` : h.para || h.kind !== 'operative' ? '' : '<small>operative part</small>';
   const states = h.states.map(s => s.name).join(', ');
@@ -933,7 +934,7 @@ function hit(h, prev) {   // prev: poprzedni wynik na liście; ten sam dokument 
   else if (h.symbol && h.symbol !== h.title && h.source !== 'ecsr') title = `${title || ''}${title ? ' · ' : ''}<span style="font-weight:400">${esc(h.symbol)}</span>`;
   else title = esc(title);
   if (h.source === 'uhri') title = esc(title);
-  const body = BODY[h.body] || h.body;
+  const body = h.source === 'treaty' ? SYS.un : BODY[h.body] || h.body;
   const type = (h.doctype || '').replace(/ \(type not given\)/, '').replace(/^Recommendations$/, 'Recommendation').replace(/^Concerns\/Observations$/, 'Concern');
   const tags = (h.kind === 'opinion' ? '<span class="tag">separate opinion</span>' : '')
     + (h.kind === 'submission' ? '<span class="tag" title="A party\u2019s position, summarised by the body. The body\u2019s own view is in its assessment.">parties\u2019 submissions</span>' : '')

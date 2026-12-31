@@ -1,6 +1,6 @@
 # Human Rights Law as Data
 
-> Human Rights Law Search goes through over 80,000 documents of UN human rights bodies and of the European, African and Inter-American systems paragraph by paragraph. The site also has six tools for work with a single system, nine open datasets and a connector (MCP) for AI assistants. Built by Łukasz Szoszkiewicz at Adam Mickiewicz University, Poznań. The tools are independent of the UN and of the regional bodies, and the official document, linked from the results, remains the authority.
+> Human Rights Law Search goes through over 96,000 documents of UN human rights bodies and of the European, African and Inter-American systems paragraph by paragraph. The site also has six tools for work with a single system, nine open datasets and a connector (MCP) for AI assistants. Built by Łukasz Szoszkiewicz at Adam Mickiewicz University, Poznań. The tools are independent of the UN and of the regional bodies, and the official document, linked from the results, remains the authority.
 
 ## Search
 
