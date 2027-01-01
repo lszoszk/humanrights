@@ -1,15 +1,15 @@
 ---
 name: human-rights-law-search
-description: Search international human rights law across the UN, the Council of Europe, the African and the Inter-American systems at once with Human Rights Law Search (official English texts, by paragraph) – human rights treaties article by article, general comments, treaty-body views, concluding observations, UPR recommendations, reports of Special Procedures and commissions of inquiry, UN resolutions, judgments and decisions of the European Court of Human Rights, the European Committee of Social Rights, the African Commission, Court and ACERWC, the Inter-American Court and Commission. Quote paragraphs verbatim with a full citation and keep the weight of each source apart. Use whenever the user asks which treaties protect a right, how human rights bodies or regional systems treat an issue, wants a comparative overview, or needs the text of an article or the paragraph where a body said something. Works with the Human Rights Law Search MCP connector, or without it through a bundled script that needs network access.
+description: Search international human rights law across the UN, the Council of Europe, the African and the Inter-American systems at once with Human Rights Law Search (English texts, by paragraph) – human rights treaties article by article, general comments, treaty-body views, concluding observations, UPR recommendations, reports of Special Procedures and commissions of inquiry, UN resolutions, judgments and decisions of the European Court of Human Rights, the European Committee of Social Rights, the African Commission, Court and ACERWC, the Inter-American Court and Commission. Quote paragraphs verbatim with a full citation and keep the weight of each source apart. Use whenever the user asks which treaties protect a right, how human rights bodies or regional systems treat an issue, wants a comparative overview, or needs the text of an article or the paragraph where a body said something. Works with the Human Rights Law Search MCP connector, or without it through a bundled script that needs network access.
 ---
 
 # Human Rights Law Search: one search across four systems
 
 Human Rights Law Search is one paragraph-level search over the documents of the United Nations human rights
 bodies, the Council of Europe (European Court of Human Rights, European Committee of Social Rights), the
-African system and the Inter-American system (official English texts), together with the texts of the main human
-rights treaties of the four systems. Every result is a paragraph with a full citation and links to the official
-document. The tools:
+African system and the Inter-American system (official English texts, or machine translations given with the
+original), together with the texts of the main human rights treaties of the four systems. Every result is a
+paragraph with a full citation and links to the official document. The tools:
 
 | Tool | Use it to |
 |---|---|
@@ -72,8 +72,8 @@ document. The tools:
    the result; `links` also holds the link to the specialized tool) and ask the user to
    check a passage there before relying on it. This is a research aid, not legal advice.
 6. **A search that finds nothing does not prove that nothing exists.** Check the `level` first (see "Searching
-   well"), then the coverage with `list_sources` (the Inter-American documents, for instance, end earlier than
-   the others), and try other words. Two known gaps:
+   well"), then the coverage with `list_sources` (the reports of the Inter-American Commission, for instance,
+   end in 2023), and try other words. Two known gaps:
    - treaties: the UN human rights treaties with their optional protocols, the Universal Declaration, the 1951
      Refugee Convention, the European Convention with Protocols Nos 1, 4, 6, 7, 12, 13 and 16, the revised
      European Social Charter, the American Convention, the African Charter and the Maputo Protocol. Others (e.g.,

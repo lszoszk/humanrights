@@ -1,6 +1,6 @@
 # Human Rights Law as Data
 
-The website of [Human Rights Law Search](https://lszoszk.github.io/humanrights/), one search over more than 96,000 documents of UN human rights bodies and of the European, African and Inter-American systems. The results are paragraphs with their citations and links to the official documents.
+The website of [Human Rights Law Search](https://lszoszk.github.io/humanrights/), one search over more than 97,000 documents of UN human rights bodies and of the European, African and Inter-American systems. The results are paragraphs with their citations and links to the official documents.
 
 - **Search:** https://lszoszk.github.io/humanrights/
 - **Use with AI assistants (MCP):** https://lszoszk.github.io/humanrights/ai.html
