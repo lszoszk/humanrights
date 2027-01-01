@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en" data-api="https://150.254.115.204/ihrl-search/api/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check citations · Human Rights Law as Data</title>
+<meta name="description" content="Paste a text to compare its citations and quotations with the documents of the UN, European, African and Inter-American human rights systems.">
+<link rel="canonical" href="https://lszoszk.github.io/humanrights/check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Human Rights Law as Data">
+<meta property="og:title" content="Check citations · Human Rights Law as Data">
+<meta property="og:description" content="Paste a text to compare its citations and quotations with the documents of the UN, European, African and Inter-American human rights systems.">
+<meta property="og:url" content="https://lszoszk.github.io/humanrights/check.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://lszoszk.github.io/humanrights/check.html",
+   "url": "https://lszoszk.github.io/humanrights/check.html",
+   "name": "Check citations · Human Rights Law as Data",
+   "description": "Paste a text to compare its citations and quotations with the documents of the UN, European, African and Inter-American human rights systems.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://lszoszk.github.io/humanrights/#lsz"
+   },
+   "isPartOf": {
+    "@id": "https://lszoszk.github.io/humanrights/"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://lszoszk.github.io/humanrights/#lsz",
+   "name": "Łukasz Szoszkiewicz",
+   "url": "https://lszoszk.github.io/",
+   "sameAs": "https://orcid.org/0000-0001-6671-2893",
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Adam Mickiewicz University, Poznań",
+    "url": "https://amu.edu.pl/"
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://lszoszk.github.io/humanrights/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lszoszk.github.io/humanrights/og-image.png">
+<link rel="stylesheet" href="b.css">
+<style>
+.sub .hero h1{max-width:18em}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:600 13.5px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--mute)}
+.btn.copied{border-color:var(--au);color:var(--au)}
+.btn.ghost{background:transparent;font-weight:500}
+main h2{font:600 28px/1.15 var(--serif);margin:0 0 8px;text-wrap:balance}
+main section{margin-top:68px}
+.intro{margin:0 0 24px;color:var(--mute);max-width:44em}
+body>footer.wrap{margin-top:80px}
+
+.citebox{max-width:min(620px,calc(100vw - 32px));border:1px solid var(--line);border-radius:14px;padding:26px 28px 22px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.35)}
+.citebox::backdrop{background:rgba(29,27,24,.35)}
+.citebox h2{font:600 24px/1.2 var(--serif);margin:0 0 14px;outline:none}
+.howcite{max-width:680px}
+.howcite p{margin:0 0 12px;font-size:15.5px;max-width:none}
+.howcite .ref{padding:14px 16px;background:var(--band);border-radius:10px;overflow-wrap:anywhere}
+.howcite .hc-btns{display:flex;gap:8px;margin-bottom:20px}
+.howcite .cbtn{min-height:40px;min-width:92px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 14.5px/1 var(--sans);cursor:pointer}
+.howcite .cbtn:hover{border-color:var(--mute)}
+.howcite details{border-top:1px solid var(--line)}
+.howcite summary{padding:12px 0;font-weight:600;font-size:15.5px;cursor:pointer}
+.howcite .dois{margin:0;padding:0;list-style:none;font-size:14.5px}
+.howcite .dois li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 0;border-top:1px solid var(--line)}
+.howcite .dois a{font-variant-numeric:tabular-nums}
+.howcite small{font-size:inherit;color:var(--mute)}
+.citebox a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.citebox a:hover{text-decoration-color:var(--brand)}
+.citebox .x{position:absolute;top:10px;right:12px;width:40px;height:40px;margin:0;border:0;background:none;font:400 26px/1 var(--sans);color:var(--mute);cursor:pointer;border-radius:8px}
+.citebox .x:hover{color:var(--ink);background:var(--band)}
+.citebox .x:focus-visible{outline-offset:-3px}
+
+
+.sub .hero{padding-bottom:clamp(28px,4vw,44px)}
+#ck-form{display:block;max-width:none}
+#ck-text{display:block;width:100%;height:240px;min-height:140px;resize:vertical;font:17px/1.55 var(--serif);padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.03),0 10px 30px -18px rgba(60,40,20,.35)}
+#ck-text::placeholder{color:var(--mute);opacity:1}
+#ck-text:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 16%,transparent)}
+.ck-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:14px}
+.ck-acts .go{min-height:50px}.go:disabled{opacity:.6;cursor:default}
+.ck-acts .linkish{min-height:44px}
+.sent{margin:14px 0 0;font-size:14px;color:var(--mute);max-width:46em}
+main.ckm{margin-top:32px}
+#ck-status{margin:0;font:600 21px/1.35 var(--serif);text-wrap:balance}#ck-status:empty,#ck-more:empty{display:none}
+main .grp{margin-top:36px}
+.grp h2{display:inline;font-size:24px}.grp h2 span{margin-left:6px;font:500 16px var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
+.hint{margin:6px 0 0;font-size:14.5px;color:var(--mute);max-width:46em}
+.grp del,.grp ins{border-radius:3px;padding:0 2px}
+.grp del{color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent);text-decoration:line-through}
+.grp ins{color:color-mix(in srgb,var(--au) 80%,#000);background:color-mix(in srgb,var(--au) 12%,transparent);text-decoration:underline;text-underline-offset:3px}
+.cks{list-style:none;margin:14px 0 0;padding:0}
+.ck{padding:18px 0 20px;border-top:1px solid var(--line)}
+.ck p{margin:0}
+.ck .asin{font:600 17.5px/1.45 var(--serif);overflow-wrap:anywhere}
+.asin .linkish{font:400 14px var(--sans);color:var(--mute);margin-left:6px;padding:4px 0;white-space:nowrap}
+.times{font:400 14px var(--sans);color:var(--mute)}
+.ck .note{margin-top:8px;padding-left:14px;border-left:3px solid var(--brand);max-width:46em}
+.grp.ok .note,.grp.absent .note{border-color:var(--line)}
+.ck blockquote{margin:10px 0 0;padding:12px 16px;background:var(--band);border-radius:10px;font:16.5px/1.6 var(--serif);max-width:48em;overflow-wrap:anywhere}
+.ck .doc{margin-top:12px;font-size:15px;color:var(--mute);max-width:52em;overflow-wrap:anywhere}
+.ck .links{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14px}
+.ck .links a,.ck .links .linkish{display:inline-flex;align-items:center;min-height:36px;font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.ck .links a:hover{text-decoration-color:var(--brand)}
+.opts{margin:12px 0 0;padding:0;list-style:none;font-size:15px}.opts li{padding:8px 0;border-top:1px dotted var(--line)}
+.ck details{margin-top:2px;font-size:14px}.ck summary{cursor:pointer;min-height:36px;line-height:36px;width:max-content;max-width:100%}
+.ck details p{font:16px/1.6 var(--serif);max-width:46em;padding:4px 0 6px;white-space:pre-line}
+.all>summary{cursor:pointer;padding:6px 0}
+.end{margin:28px 0 0}.btn{min-height:44px}
+.what{margin-top:56px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}.what>*{max-width:48em}
+.what summary{cursor:pointer;font-weight:600;padding:10px 0}
+.what ul{margin:4px 0 14px;padding-left:20px}.what li{margin:0 0 4px}
+@media (pointer:coarse){.asin .linkish{min-height:44px}}
+@media (max-width:640px){#ck-text{height:200px;font-size:16px}.ck .links a,.ck .links .linkish,.ck summary{min-height:44px;line-height:44px}.ck .links .linkish{line-height:1}.asin .linkish{display:block;margin:0;min-height:44px}}
+
+</style>
+<script src="main.js" defer></script>
+<script src="statystyki.js" defer></script>
+</head>
+<body class="sub">
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+  <a class="home" href="./"><span class="mark" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="translate(0.00 0.00) scale(1.0)"><path d="M21.99 10.15 L21.36 10.13 L20.75 10.09 L20.15 10.03 L19.56 9.97 L18.98 9.93 L18.40 9.92 L17.81 9.95 L17.22 10.04 L16.63 10.18 L16.04 10.40 L15.48 10.69 L14.94 11.06 L14.44 11.48 L13.99 11.97 L13.60 12.51 L13.26 13.08 L12.99 13.69 L12.79 14.32 L12.66 14.97 L12.56 15.64 L12.49 16.33 L12.44 17.03 L12.41 17.75 L12.40 18.49 L12.40 19.50 L12.40 20.50 L12.40 21.50 L12.40 22.50 L12.40 23.50 L12.40 24.50 L12.40 25.50 L12.40 26.48 L12.40 26.74 L12.39 26.95 L12.39 27.15 L12.40 27.34 L12.42 27.51 L12.45 27.68 L12.49 27.84 L12.52 28.01 L12.55 28.17 L12.58 28.34 L12.60 28.52 L12.60 28.71 L12.59 28.90 L12.55 29.11 L12.49 29.33 L12.39 29.55 L12.27 29.77 L12.10 29.99 L11.90 30.20 L11.66 30.39 L11.38 30.57 L11.07 30.72 L10.72 30.83 L9.40 32.00 L10.72 33.17 L11.07 33.28 L11.38 33.43 L11.66 33.61 L11.90 33.80 L12.10 34.01 L12.27 34.23 L12.39 34.45 L12.49 34.67 L12.55 34.89 L12.59 35.10 L12.60 35.29 L12.60 35.48 L12.58 35.66 L12.55 35.83 L12.52 35.99 L12.49 36.16 L12.45 36.32 L12.42 36.49 L12.40 36.66 L12.39 36.85 L12.39 37.05 L12.40 37.26 L12.40 37.52 L12.40 38.50 L12.40 39.50 L12.40 40.50 L12.40 41.50 L12.40 42.50 L12.40 43.50 L12.40 44.50 L12.40 45.51 L12.41 46.25 L12.44 46.97 L12.49 47.67 L12.56 48.36 L12.66 49.03 L12.79 49.68 L12.99 50.31 L13.26 50.92 L13.60 51.49 L13.99 52.03 L14.44 52.52 L14.94 52.94 L15.48 53.31 L16.04 53.60 L16.63 53.82 L17.22 53.96 L17.81 54.05 L18.40 54.08 L18.98 54.07 L19.56 54.03 L20.15 53.97 L20.75 53.91 L21.36 53.87 L21.99 53.85 L22.01 52.15 L21.42 52.11 L20.90 52.00 L20.42 51.84 L20.00 51.63 L19.64 51.39 L19.35 51.13 L19.13 50.86 L18.97 50.59 L18.87 50.34 L18.81 50.10 L18.80 49.88 L18.81 49.68 L18.84 49.49 L18.86 49.29 L18.88 49.09 L18.89 48.86 L18.87 48.60 L18.83 48.30 L18.77 47.97 L18.71 47.57 L18.66 47.13 L18.63 46.64 L18.61 46.09 L18.60 45.49 L18.60 44.50 L18.60 43.50 L18.60 42.50 L18.60 41.50 L18.60 40.50 L18.60 39.50 L18.60 38.50 L18.60 37.48 L18.59 37.00 L18.55 36.49 L18.47 36.00 L18.34 35.51 L18.18 35.03 L17.97 34.57 L17.72 34.13 L17.44 33.71 L17.13 33.32 L16.78 32.96 L16.41 32.63 L16.02 32.33 L15.61 32.07 L15.19 31.85 L14.75 31.66 L14.31 31.51 L13.86 31.38 L13.42 31.28 L12.97 31.20 L12.51 31.14 L12.06 31.08 L11.60 31.03 L11.13 30.97 L11.60 32.00 L11.13 33.03 L11.60 32.97 L12.06 32.92 L12.51 32.86 L12.97 32.80 L13.42 32.72 L13.86 32.62 L14.31 32.49 L14.75 32.34 L15.19 32.15 L15.61 31.93 L16.02 31.67 L16.41 31.37 L16.78 31.04 L17.13 30.68 L17.44 30.29 L17.72 29.87 L17.97 29.43 L18.18 28.97 L18.34 28.49 L18.47 28.00 L18.55 27.51 L18.59 27.00 L18.60 26.52 L18.60 25.50 L18.60 24.50 L18.60 23.50 L18.60 22.50 L18.60 21.50 L18.60 20.50 L18.60 19.50 L18.60 18.51 L18.61 17.91 L18.63 17.36 L18.66 16.87 L18.71 16.43 L18.77 16.03 L18.83 15.70 L18.87 15.40 L18.89 15.14 L18.88 14.91 L18.86 14.71 L18.84 14.51 L18.81 14.32 L18.80 14.12 L18.81 13.90 L18.87 13.66 L18.97 13.41 L19.13 13.14 L19.35 12.87 L19.64 12.61 L20.00 12.37 L20.42 12.16 L20.90 12.00 L21.42 11.89 L22.01 11.85Z" fill="currentColor"/><path d="M41.99 11.85 L42.58 11.89 L43.10 12.00 L43.58 12.16 L44.00 12.37 L44.36 12.61 L44.65 12.87 L44.87 13.14 L45.03 13.41 L45.13 13.66 L45.19 13.90 L45.20 14.12 L45.19 14.32 L45.16 14.51 L45.14 14.71 L45.12 14.91 L45.11 15.14 L45.13 15.40 L45.17 15.70 L45.23 16.03 L45.29 16.43 L45.34 16.87 L45.37 17.36 L45.39 17.91 L45.40 18.51 L45.40 19.50 L45.40 20.50 L45.40 21.50 L45.40 22.50 L45.40 23.50 L45.40 24.50 L45.40 25.50 L45.40 26.52 L45.41 27.00 L45.45 27.51 L45.53 28.00 L45.66 28.49 L45.82 28.97 L46.03 29.43 L46.28 29.87 L46.56 30.29 L46.87 30.68 L47.22 31.04 L47.59 31.37 L47.98 31.67 L48.39 31.93 L48.81 32.15 L49.25 32.34 L49.69 32.49 L50.14 32.62 L50.58 32.72 L51.03 32.80 L51.49 32.86 L51.94 32.92 L52.40 32.97 L52.87 33.03 L52.40 32.00 L52.87 30.97 L52.40 31.03 L51.94 31.08 L51.49 31.14 L51.03 31.20 L50.58 31.28 L50.14 31.38 L49.69 31.51 L49.25 31.66 L48.81 31.85 L48.39 32.07 L47.98 32.33 L47.59 32.63 L47.22 32.96 L46.87 33.32 L46.56 33.71 L46.28 34.13 L46.03 34.57 L45.82 35.03 L45.66 35.51 L45.53 36.00 L45.45 36.49 L45.41 37.00 L45.40 37.48 L45.40 38.50 L45.40 39.50 L45.40 40.50 L45.40 41.50 L45.40 42.50 L45.40 43.50 L45.40 44.50 L45.40 45.49 L45.39 46.09 L45.37 46.64 L45.34 47.13 L45.29 47.57 L45.23 47.97 L45.17 48.30 L45.13 48.60 L45.11 48.86 L45.12 49.09 L45.14 49.29 L45.16 49.49 L45.19 49.68 L45.20 49.88 L45.19 50.10 L45.13 50.34 L45.03 50.59 L44.87 50.86 L44.65 51.13 L44.36 51.39 L44.00 51.63 L43.58 51.84 L43.10 52.00 L42.58 52.11 L41.99 52.15 L42.01 53.85 L42.64 53.87 L43.25 53.91 L43.85 53.97 L44.44 54.03 L45.02 54.07 L45.60 54.08 L46.19 54.05 L46.78 53.96 L47.37 53.82 L47.96 53.60 L48.52 53.31 L49.06 52.94 L49.56 52.52 L50.01 52.03 L50.40 51.49 L50.74 50.92 L51.01 50.31 L51.21 49.68 L51.34 49.03 L51.44 48.36 L51.51 47.67 L51.56 46.97 L51.59 46.25 L51.60 45.51 L51.60 44.50 L51.60 43.50 L51.60 42.50 L51.60 41.50 L51.60 40.50 L51.60 39.50 L51.60 38.50 L51.60 37.52 L51.60 37.26 L51.61 37.05 L51.61 36.85 L51.60 36.66 L51.58 36.49 L51.55 36.32 L51.51 36.16 L51.48 35.99 L51.45 35.83 L51.42 35.66 L51.40 35.48 L51.40 35.29 L51.41 35.10 L51.45 34.89 L51.51 34.67 L51.61 34.45 L51.73 34.23 L51.90 34.01 L52.10 33.80 L52.34 33.61 L52.62 33.43 L52.93 33.28 L53.28 33.17 L54.60 32.00 L53.28 30.83 L52.93 30.72 L52.62 30.57 L52.34 30.39 L52.10 30.20 L51.90 29.99 L51.73 29.77 L51.61 29.55 L51.51 29.33 L51.45 29.11 L51.41 28.90 L51.40 28.71 L51.40 28.52 L51.42 28.34 L51.45 28.17 L51.48 28.01 L51.51 27.84 L51.55 27.68 L51.58 27.51 L51.60 27.34 L51.61 27.15 L51.61 26.95 L51.60 26.74 L51.60 26.48 L51.60 25.50 L51.60 24.50 L51.60 23.50 L51.60 22.50 L51.60 21.50 L51.60 20.50 L51.60 19.50 L51.60 18.49 L51.59 17.75 L51.56 17.03 L51.51 16.33 L51.44 15.64 L51.34 14.97 L51.21 14.32 L51.01 13.69 L50.74 13.08 L50.40 12.51 L50.01 11.97 L49.56 11.48 L49.06 11.06 L48.52 10.69 L47.96 10.40 L47.37 10.18 L46.78 10.04 L46.19 9.95 L45.60 9.92 L45.02 9.93 L44.44 9.97 L43.85 10.03 L43.25 10.09 L42.64 10.13 L42.01 10.15Z" fill="currentColor"/><circle cx="32" cy="21.5" r="6.2" fill="currentColor"/><path d="M22.6 45.5C22.6 35.4 26.6 30.6 32 30.6S41.4 35.4 41.4 45.5Z" fill="currentColor"/></g></svg></span><span class="name">Human Rights Law as Data</span></a>
+  <nav aria-label="Main"><a href="check.html" aria-current="page">Check<span class="long">&nbsp;citations</span></a><a href="./#tools" data-tools>Tools</a><a href="ai.html">Use with AI</a><a href="data.html">Data</a><a href="about.html">About</a></nav>
+</header>
+<dialog id="citebox" class="citebox" aria-labelledby="cite-h">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2 id="cite-h" tabindex="-1" autofocus>How to cite</h2>
+  <div class="howcite">
+    <p class="ref">Łukasz Szoszkiewicz, <i>Human Rights Law Search</i> (version 2026.12, Adam Mickiewicz University 2026) &lt;https://lszoszk.github.io/<wbr>humanrights/&gt; accessed <span data-today>[date]</span>, DOI: <a href="https://doi.org/10.5281/zenodo.25668837">10.5281/zenodo.25668837</a></p>
+    <p class="hc-btns"><button type="button" class="cbtn" data-copy="ref">Copy</button> <button type="button" class="cbtn" data-copy="bib" aria-label="BibTeX, copy the reference in this format">BibTeX</button><span class="vh" aria-live="polite"></span></p>
+    <p>Cite the document you quote by its own reference (for instance, E/C.12/1999/10, para.&nbsp;13, or <i>Ponomaryovi v. Bulgaria</i>, no.&nbsp;5335/05, §&nbsp;63), as the official record is the source.</p>
+    <details>
+      <summary>If you used one of the tools</summary>
+      <p>Cite the tool by its own DOI, with the version or the date of access. The Zenodo pages of the tools export the reference in BibTeX and other formats.</p>
+      <ul class="dois">
+        <li><span>UN Human Rights Database <small>with Zuzanna Kowalska</small></span> <a href="https://doi.org/10.5281/zenodo.10495719">10.5281/zenodo.10495719</a></li>
+        <li><span>UHRI+</span> <a href="https://doi.org/10.5281/zenodo.21319464">10.5281/zenodo.21319464</a></li>
+        <li><span>HRC Voting</span> <a href="https://doi.org/10.5281/zenodo.21281232">10.5281/zenodo.21281232</a></li>
+        <li><span>HUDOC Researcher <small>with Sebastian Marcisz</small></span> <a href="https://doi.org/10.5281/zenodo.21319703">10.5281/zenodo.21319703</a></li>
+        <li><span>African Charter Researcher</span> <a href="https://doi.org/10.5281/zenodo.24841548">10.5281/zenodo.24841548</a></li>
+        <li><span>UN Travaux Préparatoires</span> <a href="https://doi.org/10.5281/zenodo.23940406">10.5281/zenodo.23940406</a></li>
+        <li><span>MCP server for the UN Human Rights Database and UHRI+</span> <a href="https://doi.org/10.5281/zenodo.21319705">10.5281/zenodo.21319705</a></li>
+      </ul>
+    </details>
+  </div>
+</dialog>
+<div id="content">
+<section class="hero" aria-labelledby="top-h">
+  <div class="wrap">
+    <h1 id="top-h">Check citations</h1>
+    <p class="lead">Paste a text to compare its citations and quotations with the documents in the search.</p>
+    <form id="ck-form" autocomplete="off">
+      <label for="ck-text" class="vh">Your text</label>
+      <textarea id="ck-text" spellcheck="false" placeholder="A paragraph, footnotes or a whole article"></textarea>
+      <div class="ck-acts"><button class="go" id="ck-run">Check</button><button type="button" class="linkish" id="ck-sample">Try a sample</button><button type="button" class="linkish" id="ck-clear">Clear</button></div>
+    </form>
+    <p class="sent">Your text stays in this browser. Only the citations and the quotations next to them are sent to the search, which does not store them.</p>
+  </div>
+</section>
+<main class="wrap ckm">
+  <p id="ck-status" role="status"></p>
+  <p id="ck-more" class="hint"></p>
+  <div id="ck-out"></div>
+  <details class="what" id="ck-what">
+    <summary data-stat="check what is recognized">What is recognized</summary>
+    <ul>
+      <li>symbols of UN documents, for instance CCPR/C/GC/36 or A/HRC/44/49;</li>
+      <li>general comments and recommendations with a number and the name of the committee;</li>
+      <li>names of cases with “v.” or “v”, and numbers of applications, communications, complaints and opinions;</li>
+      <li>Series C numbers and advisory opinions of the Inter-American Court;</li>
+      <li>resolutions of the Human Rights Council;</li>
+      <li>articles of the UN, European, African and Inter-American human rights treaties;</li>
+      <li>short forms that refer to a full citation in the same text (e.g., “ibid.”, “Soering, § 91” or “(n 4) para 12”).</li>
+    </ul>
+    <p>Quotations are compared when they have at least six words and stand next to a citation or have a footnote with one. Differences in punctuation and capital letters are ignored, as well as omissions marked with an ellipsis and words in square brackets. The quotations have to be in English, although citations are also recognized in French, German, Polish and Spanish texts (to a limited extent). Judgments of domestic courts and of the Court of Justice of the European Union are not checked.</p>
+  </details>
+</main>
+</div>
+<p id="live" class="vh" aria-live="polite"></p>
+<footer class="wrap">
+  <ul class="foot-links"><li><a href="about.html">About and data</a></li><li><a href="use-cases.html">Use cases</a></li><li><a href="about.html#cite" data-cite>How to cite</a></li><li><a href="about.html#accessibility">Accessibility</a></li><li><a href="about.html#privacy">Privacy</a></li></ul>
+  <p>© 2026 <a href="https://lszoszk.github.io/">Łukasz Szoszkiewicz</a> · Adam Mickiewicz University, Poznań</p>
+</footer>
+<script>
+document.querySelectorAll('[data-cite]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('citebox').showModal(); });   // bez JS: about.html#cite
+document.querySelectorAll('.howcite').forEach(c => {
+  const now = new Date(), ref = c.querySelector('.ref'), said = c.querySelector('[aria-live]');
+  c.querySelector('[data-today]').textContent = now.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+  const bib = "@dataset{szoszkiewicz_human_rights_law_search_2026,\n  author    = {Szoszkiewicz, {\\L}ukasz},\n  title     = {Human Rights Law Search},\n  version   = {2026.12},\n  year      = {2026},\n  publisher = {Zenodo},\n  doi       = {10.5281/zenodo.25668837},\n  url       = {https://lszoszk.github.io/humanrights/},\n  urldate   = {DATE}\n}".replace('DATE', now.toLocaleDateString('sv-SE'));   // sv-SE: RRRR-MM-DD w strefie użytkownika
+  c.querySelectorAll('[data-copy]').forEach(b => { const label = b.textContent; b.onclick = async () => {
+    const isRef = b.dataset.copy === 'ref', text = isRef ? ref.textContent : bib;
+    try {
+      if (isRef && window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({'text/plain': new Blob([text], {type: 'text/plain'}), 'text/html': new Blob([ref.innerHTML.replace('<wbr>', '')], {type: 'text/html'})})]);   // z kursywą do Worda
+      else await navigator.clipboard.writeText(text);
+    } catch { said.textContent = 'Copying is blocked in this browser'; b.textContent = 'Not copied'; setTimeout(() => { b.textContent = label; said.textContent = ''; }, 2500); return; }
+    b.textContent = 'Copied'; said.textContent = isRef ? 'Reference copied' : 'BibTeX copied';
+    setTimeout(() => { b.textContent = label; said.textContent = ''; }, 1800);
+  }; });
+});
+const SAMPLE = "[A sample with some mistakes made on purpose.]\n\nEducation is “both a human right in itself and an indispensable means of realizing other human rights” (CESCR, General Comment No. 13, para. 1), and primary education “shall be compulsory and available free to all” (Article 13(2)(a) ICESCR). Under the Convention on the Rights of the Child, “[i]n all actions concerning children … the best interests of the child shall be the paramount consideration” (Article 3(1) CRC).\n\nThe European Court of Human Rights found a violation in Ponomaryovi v. Bulgaria, no. 5335/05, § 63, 21 June 2010, where secondary-school pupils had to pay fees on account of their nationality. In D.H. and Others v. the Czech Republic [GC], no. 57325/00, § 175, 13 November 2007, it held that discrimination means “treating differently, without an objective and reasonable justification, persons in relevantly similar situations”. The African Commission dealt with the closure of universities and secondary schools in Free Legal Assistance Group and Others v Zaire, Communications 25/89, 47/90, 56/91 and 100/93, para. 48, and the Inter-American Court with access to school in Yean and Bosico Children v. Dominican Republic, Series C No. 130, para. 185. See also Human Rights Committee, General Comment No. 36, para. 84, and Advisory Opinion OC-23/17.";
+/* „Check” (prototyp, 31.12.2026): cytowania i cytaty wycinane z tekstu w przeglądarce. Do serwera idą tylko one (POST api/check), nigdy cały tekst.
+   read(text) → {refs: [{start, end, c: cytowanie do wysłania, kind, q: [cytaty]}], loose}. Kolejność: czysty tekst (Clean) → cytaty zasłonięte → cytowania → krótkie formy → cytaty przypięte.
+   Bez DOM, więc da się testować w node. */
+const STATES = ["Federal Republic of Yugoslavia (Serbia and Montenegro)", "United Kingdom of Great Britain and Northern Ireland", "Hong Kong Special Administrative Region of China", "Commonwealth of the Northern Mariana Islands", "Democratic Republic of Sao Tome and Principe", "Macao Special Administrative Region of China", "Saint Helena, Ascension and Tristan da Cunha", "Democratic Socialist Republic of Sri Lanka", "Socialist People's Libyan Arab Jamahiriya", "Federal Democratic Republic of Ethiopia", "People's Democratic Republic of Algeria", "Democratic People's Republic of Korea", "Former Yugoslav Republic of Macedonia", "Independent State of Papua New Guinea", "Federal Democratic Republic of Nepal", "Union of Soviet Socialist Republics", "Virgin Islands of the United States", "Democratic Republic of Timor-Leste", "Republic of Bosnia and Herzegovina", "Venezuela (Bolivarian Republic Of)", "Bolivarian Republic of Venezuela", "Bolivia (Plurinational State Of)", "Bonaire, Sint Eustatius and Saba", "Democratic Republic of the Congo", "Lao People's Democratic Republic", "Micronesia (Federated States Of)", "Republic of the Marshall Islands", "Sahrawi Arab Democratic Republic", "Saint Vincent and the Grenadines", "Islamic Republic of Afghanistan", "People's Republic of Bangladesh", "Republic of Trinidad and Tobago", "Federated States of Micronesia", "Islamic Republic of Mauritania", "Plurinational State of Bolivia", "Socialist Republic of Viet Nam", "Federative Republic of Brazil", "Holy See (Vatican City State)", "Principality of Liechtenstein", "Republic of Equatorial Guinea", "Islamic Republic of Pakistan", "Commonwealth of the Bahamas", "Eastern Republic of Uruguay", "Falkland Islands (Malvinas)", "Federal Republic of Germany", "Federal Republic of Nigeria", "Federal Republic of Somalia", "Hashemite Kingdom of Jordan", "Republic of North Macedonia", "Republic of the Philippines", "United Republic of Tanzania", "Independent State of Samoa", "Iran (Islamic Republic Of)", "Kingdom of the Netherlands", "People's Republic of China", "Saint Martin (French part)", "Grand Duchy of Luxembourg", "Republic of Côte d'Ivoire", "Republic of Guinea-Bissau", "Saint Pierre and Miquelon", "Sint Maarten (Dutch part)", "Central African Republic", "Commonwealth of Dominica", "Islamic Republic of Iran", "Northern Mariana Islands", "Republic of Sierra Leone", "Republic of South Africa", "Turks and Caicos Islands", "United States of America", "Kingdom of Saudi Arabia", "Principality of Andorra", "Republic of El Salvador", "Republic of South Sudan", "Virgin Islands, British", "Arab Republic of Egypt", "Bosnia and Herzegovina", "British Virgin Islands", "Libyan Arab Jamahiriya", "Principality of Monaco", "Republic of Azerbaijan", "Republic of Cabo Verde", "Republic of Costa Rica", "Republic of Kazakhstan", "Republic of Madagascar", "Republic of Mozambique", "Republic of San Marino", "Republic of Seychelles", "Republic of Tajikistan", "Republic of Uzbekistan", "Republic of the Gambia", "Occupied Syrian Golan", "Republic of Guatemala", "Republic of Indonesia", "Republic of Lithuania", "Republic of Mauritius", "Republic of Nicaragua", "Republic of Singapore", "Republic of the Congo", "Republic of the Niger", "Republic of the Sudan", "Saint Kitts and Nevis", "Sao Tome and Principe", "Serbia and Montenegro", "United Mexican States", "Republic of Botswana", "Republic of Bulgaria", "Republic of Cameroon", "Republic of Colombia", "Republic of Djibouti", "Republic of Honduras", "Republic of Kiribati", "Republic of Maldives", "Republic of Paraguay", "Republic of Slovenia", "Republic of Suriname", "Republic of Zimbabwe", "Syrian Arab Republic", "Union of the Comoros", "United Arab Emirates", "Virgin Islands, U.S.", "Antigua and Barbuda", "Kingdom of Cambodia", "Kingdom of Eswatini", "Kingdom of Thailand", "Portuguese Republic", "Republic of Albania", "Republic of Armenia", "Republic of Austria", "Republic of Belarus", "Republic of Burundi", "Republic of Croatia", "Republic of Ecuador", "Republic of Estonia", "Republic of Finland", "Republic of Iceland", "Republic of Liberia", "Republic of Moldova", "Republic of Myanmar", "Republic of Namibia", "Republic of Senegal", "Republic of Tunisia", "Republic of Türkiye", "Republic of Vanuatu", "Swiss Confederation", "Trinidad and Tobago", "Argentine Republic", "Dominican Republic", "Kingdom of Bahrain", "Kingdom of Belgium", "Kingdom of Denmark", "Kingdom of Lesotho", "Kingdom of Morocco", "Republic of Angola", "Republic of Cyprus", "Republic of Guinea", "Republic of Guyana", "Republic of Latvia", "Republic of Malawi", "Republic of Panama", "Republic of Poland", "Republic of Serbia", "Republic of Uganda", "Republic of Zambia", "Russian Federation", "State of Palestine", "Brunei Darussalam", "Equatorial Guinea", "Gabonese Republic", "Hellenic Republic", "Kingdom of Bhutan", "Kingdom of Norway", "Kingdom of Sweden", "Lebanese Republic", "Republic of Benin", "Republic of Chile", "Republic of Ghana", "Republic of Haiti", "Republic of India", "Republic of Kenya", "Republic of Korea", "Republic of Malta", "Republic of Nauru", "Republic of Palau", "Republic of Yemen", "Rwandese Republic", "Sultanate of Oman", "Togolese Republic", "Trinidad & Tobago", "Wallis and Futuna", "French Polynesia", "Italian Republic", "Kingdom of Spain", "Kingdom of Tonga", "Marshall Islands", "Papua New Guinea", "Republic of Chad", "Republic of Cuba", "Republic of Fiji", "Republic of Iraq", "Republic of Mali", "Republic of Peru", "Sahrawi Republic", "Saint Barthélemy", "State of Eritrea", "French Republic", "Kyrgyz Republic", "North Macedonia", "Slovak Republic", "Solomon Islands", "State of Israel", "State of Kuwait", "American Samoa", "Cayman Islands", "Congo Republic", "Czech Republic", "Czechoslovakia", "State of Qatar", "United Kingdom", "Western Sahara", "Cote d'Ivoire", "Côte d'Ivoire", "Faroe Islands", "French Guiana", "Golan Heights", "Great Britain", "Guinea-Bissau", "Liechtenstein", "New Caledonia", "United States", "Åland Islands", "Burkina Faso", "Cook Islands", "Palestinians", "Saudi Arabia", "Sierra Leone", "South Africa", "Turkmenistan", "Afghanistan", "El Salvador", "Ivory Coast", "Netherlands", "New Zealand", "North Korea", "Philippines", "Puerto Rico", "Saint Lucia", "South Korea", "South Sudan", "Switzerland", "Timor-Leste", "Azerbaijan", "Bangladesh", "Cabo Verde", "Costa Rica", "Guadeloupe", "Kazakhstan", "Kyrgyzstan", "Luxembourg", "Madagascar", "Martinique", "Mauritania", "Micronesia", "Montenegro", "Montserrat", "Mozambique", "San Marino", "Seychelles", "Tajikistan", "Uzbekistan", "Yugoslavia", "Argentina", "Australia", "DPR Korea", "Gibraltar", "Greenland", "Guatemala", "Hong Kong", "Indonesia", "Lithuania", "Macedonia", "Mauritius", "Nicaragua", "Palestine", "Singapore", "Sri Lanka", "Swaziland", "Venezuela", "Anguilla", "Barbados", "Botswana", "Bulgaria", "Cambodia", "Cameroon", "Colombia", "DR Congo", "Djibouti", "Dominica", "Dr Congo", "Eswatini", "Ethiopia", "Holy See", "Honduras", "Kiribati", "Malaysia", "Maldives", "Mongolia", "Pakistan", "Paraguay", "Portugal", "Slovakia", "Slovenia", "Suriname", "Tanzania", "Thailand", "Viet Nam", "Zimbabwe", "Albania", "Algeria", "Andorra", "Armenia", "Austria", "Bahamas", "Bahrain", "Belarus", "Belgium", "Bermuda", "Bolivia", "Burundi", "Comoros", "Croatia", "Curaçao", "Czechia", "Denmark", "Ecuador", "Eritrea", "Estonia", "Finland", "Georgia", "Germany", "Grenada", "Hungary", "Iceland", "Ireland", "Jamaica", "Lao PDR", "Lebanon", "Lesotho", "Liberia", "Mayotte", "Moldova", "Morocco", "Myanmar", "Namibia", "Nigeria", "Romania", "Senegal", "Somalia", "Tokelau", "Tunisia", "Turkiye", "Türkiye", "Ukraine", "Uruguay", "Vanuatu", "Vietnam", "Angola", "Belize", "Bhutan", "Brazil", "Canada", "Cyprus", "France", "Gambia", "Greece", "Guinea", "Guyana", "Israel", "Jordan", "Kosovo", "Kuwait", "Latvia", "Malawi", "Mexico", "Monaco", "Norway", "Panama", "Poland", "Russia", "Rwanda", "Serbia", "Sweden", "Taiwan", "Turkey", "Tuvalu", "Uganda", "Zambia", "Aruba", "Benin", "Chile", "China", "Congo", "Egypt", "Gabon", "Ghana", "Haiti", "India", "Italy", "Japan", "Kenya", "Libya", "Macao", "Malta", "Nauru", "Nepal", "Niger", "Palau", "Qatar", "Samoa", "Spain", "Sudan", "Syria", "Tonga", "Yemen", "Chad", "Cuba", "Fiji", "Guam", "Iran", "Iraq", "Laos", "Mali", "Niue", "Oman", "Peru", "Togo", "U.K.", "U.S.", "USSR", "Ussr", "DRC", "UAE", "USA", "UK", "US"];   // z build_pages.py (zrodla/check_states.json)
+const LU = '\\p{Lu}', L = "\\p{L}", QUOTED = '\uE000', TITLE = '\uE001';                                                          // zasłonięty cytat, zasłonięty tytuł
+const rx = (s, f = 'giu') => new RegExp(s, f), esc_ = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, "['’]").replace(/\s+/g, '\\s+');
+const COMMITTEES = [['Human Rights Committee', 'CCPR'], ['Committee on Economic, Social and Cultural Rights', 'CESCR'], ['Committee on the Elimination of Racial Discrimination', 'CERD'],
+  ['Committee on the Elimination of Discrimination against Women', 'CEDAW'], ['Committee against Torture', 'CAT'], ['Subcommittee on Prevention of Torture', 'SPT'], ['Committee on the Rights of the Child', 'CRC'],
+  ['Committee on the Protection of the Rights of All Migrant Workers', 'CMW'], ['Committee on Migrant Workers', 'CMW'], ['Committee on the Rights of Persons with Disabilities', 'CRPD'], ['Committee on Enforced Disappearances', 'CED'],
+  ['African Commission', 'ACHPR'], ['African Committee of Experts', 'ACERWC']];
+const CODES = 'CCPR|CESCR|CERD|CEDAW|CAT|CRC|CMW|CRPD|CED|SPT|ACHPR|ACERWC';
+const COMMITTEE = new RegExp(`(${COMMITTEES.map(c => c[0].replace(/,? /g, ',?\\s+')).join('|')})|\\b(${CODES}|HRC(?!\\s+[Rr]es))\\b(?!\\/|\\s+(?:art|§))`, 'g');
+const bodyOf = m => m[1] ? COMMITTEES.find(c => rx(`^${c[0].replace(/,? /g, ',?\\s+')}$`, 'i').test(m[1]))[0] : COMMITTEES.find(c => c[1] === (m[2] === 'HRC' ? 'CCPR' : m[2]))[0];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], MONTH = `(?:${MONTHS.join('|')})`;
+const DATE = `(?:\\d{1,2}(?:st|nd|rd|th)?\\s+${MONTH},?\\s+\\d{4}|${MONTH}\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4})`;
+const N = '\\d{1,4}(?:\\.\\d{1,3})*(?:\\s*\\([a-z]{1,4}\\))*(?![\\d/])';
+const PIN = `(?:(?:preambular|operative)\\s+)?(?:paras?\\b\\.?|paragraphs?\\b|§§?|¶¶?)\\s*${N}(?:\\s*(?:[-–—,&]|,?\\s*and\\b|to\\b)\\s*${N}(?!\\s*${MONTH}))*`;
+const SYMBOL = /(?<![\w])(?:CCPR|CESCR|CERD|CEDAW|CAT|CRC|CMW|CRPD|CED|HRI|E\/C\.12|E\/CN\.4|A\/HRC|A\/RES|A\/C\.3|ACHPR|A|E)\/[A-Za-z0-9./()\-]*[A-Za-z0-9)](?:(?<=\b(?:Rev|Add|Corr))\.\s?\d+| (?:Rev|Add|Corr)\.\s?\d+)?/g;
+const NOS = '\\d{1,6}\\/\\d{2,4}(?![\\d/])', NOL = `${NOS}(?:\\s*(?:,\\s*and|,|and|&)\\s*${NOS})*`;
+const ORGAN = '(?:UN\\s+)?(?:Human Rights Council|General Assembly|Commission on Human Rights|HRC|UNHRC|UNGA|G\\.?\\s?A\\.?|UNCHR)';
+let STATE = '(?!)', TAIL, CASE;                                                                                                   // wzorce z nazwami państw, które są w tekście (setStates)
+
+// Traktaty: [skrót wysyłany do serwera, rodzaj (do „the Convention” z kontekstu), nazwy]. Protokół stoi przed traktatem, do którego należy.
+const CP = '(?:ICCPR|(?:International )?Covenant on Civil and Political Rights)', ESC = '(?:ICESCR|(?:International )?Covenant on Economic,? Social,? and Cultural Rights)',
+  OP = '(?:First )?Optional Protocol to (?:the )?(?:UN )?', TO = '(?: (?:to|of) the (?:European )?(?:ECHR|Convention(?: on Human Rights| for the Protection of Human Rights(?: and Fundamental Freedoms)?)?))?(?: ECHR)?(?! (?:\\(\\w+\\) )?(?:to|of) the (?:\\d{4} )?Geneva)';
+const TREATY = [
+  ['ICCPR-OP2', '', `Second Optional Protocol to (?:the )?${CP}(?:,? aiming at the abolition of the death penalty)?|ICCPR-OP ?2`], ['ICCPR-OP1', '', `${OP}${CP}|ICCPR-OP ?1?`], ['ICESCR-OP', '', `${OP}${ESC}|OP-ICESCR|ICESCR-OP`],
+  ['CEDAW-OP', '', `${OP}(?:CEDAW|Convention on the Elimination of (?:All Forms of )?Discrimination against Women)|OP-CEDAW|CEDAW-OP`],
+  ['OPCAT', '', `OP-?CAT|CAT-OP|${OP}(?:CAT|Convention against Torture(?: and Other Cruel,? Inhuman or Degrading Treatment or Punishment)?)`], ['CRPD-OP', '', `${OP}(?:CRPD|Convention on the Rights of Persons with Disabilities)|OP-CRPD|CRPD-OP`],
+  ...[['AC', ' on the involvement of children in armed conflicts?'], ['SC', ' on the sale of children(?:, child prostitution and child pornography)?'], ['IC', ' on a communications procedure']].map(([k, of]) => [`CRC-OP${k}`, '', `(?:CRC[- ])?OP-?${k}|${OP}(?:CRC|Convention on the Rights of the Child)${of}`]),
+  ...['1', '4', '6', '7', '12', '13', '16'].map(n => [`ECHR-P${n}`, '', `ECHR-P${n}(?!\\d)|(?:Additional )?Prot(?:ocol|\\.)? (?:No\\.? ?)?${n}(?!\\d)${TO}|P${n}(?!\\d)-?(?: ECHR)?` + (n === '1' ? `|First (?:Additional )?Protocol${TO}|Protocol to the (?:European )?Convention(?: on Human Rights| for the Protection of Human Rights(?: and Fundamental Freedoms)?)` : '')]),
+  ['Maputo Protocol', '', "Maputo Protocol|Protocol to the African Charter(?: on Human and Peoples['’]? Rights)?,? on the Rights of Women(?: in Africa)?|African Women['’]s Protocol"],
+  ['ICCPR', 'Covenant', `${CP}|CCPR`], ['ICESCR', 'Covenant', ESC],
+  ['CERD', 'Convention', 'I?CERD|(?:International )?Convention on the Elimination of (?:All Forms of )?Racial Discrimination'],
+  ['CEDAW', 'Convention', 'CEDAW|Convention on the Elimination of (?:All Forms of )?Discrimination against Women'],
+  ['CRC', 'Convention', '(?:UN)?CRC|Convention on the Rights of the Child'], ['CRPD', 'Convention', '(?:UN)?CRPD|Convention on the Rights of Persons with Disabilities'],
+  ['CAT', 'Convention', '(?:UN)?CAT|Convention against Torture(?: and Other Cruel,? Inhuman or Degrading Treatment or Punishment)?'],
+  ['CMW', 'Convention', 'ICRMW|ICMW|(?:International )?Convention on the (?:Protection of the )?Rights of (?:All )?Migrant Workers(?: and Members of Their Families)?'],
+  ['ICPPED', 'Convention', 'ICPPED|Convention for the Protection of (?:All )?Persons from Enforced Disappearances?'],
+  ['ACHR', 'Convention', 'ACHR|IACHR|American Convention(?: on Human Rights)?|Pact of San José'],
+  ['ECHR', 'Convention', 'ECHR(?! (?:19|20)\\d\\d)|European Convention(?: on Human Rights)?|(?:European )?Convention for the Protection of Human Rights(?: and Fundamental Freedoms)?'],
+  ['Refugee Convention', 'Convention', '(?:1951 )?(?:UN )?Refugee Convention|(?:1951 )?(?:Geneva )?Convention relating to the Status of Refugees|1951 (?:Geneva )?Convention'],
+  ['Revised European Social Charter', 'Charter', '(?:Revised )?European Social Charter(?: \\(revised\\))?|RESC|(?:[Rr]evised|[Ee]uropean) ESC'],
+  ['African Charter', 'Charter', "African Charter(?: on Human and Peoples['’]? Rights)?(?! on the Rights and Welfare)|Banjul Charter|ACHPR|AfCHPR"],
+  ['UDHR', 'Declaration', 'UDHR|Universal Declaration(?: of Human Rights)?']].map(([k, kind, re]) => [k, kind, re.replace(/ \?/g, '\\s?').replace(/ /g, '\\s+')]);
+const TREATIES = `(?:${TREATY.map(t => t[2]).join('|')})(?![\\w/])`, GENERIC = '(?:Convention|Covenant|(?:Revised\\s+)?Charter|Universal\\s+Declaration)(?![\\w-])(?!\\s+(?:on|of|against|for|relating)\\b)';
+const treatyOf = t => (TREATY.find(x => rx(`^(?:${x[2]})$`, 'i').test(t)) || [t])[0];
+const POINT = '(?:\\s*\\((?:\\d{1,2}|[a-z]{1,4})\\))*';
+const ART = `\\d{1,2}(?!\\s+${MONTH})(?:\\s?[A-F](?![\\p{L}\\d]))?(?:\\.\\d{1,2}(?!\\d))?${POINT}(?:\\s*,?\\s*(?:§§?|para(?:graph|\\.)?)\\s*\\d{1,2}${POINT})?`;
+const ARTS = `${ART}(?:\\s*(?:,\\s*and|,|and|&|or|[-–])\\s*(?:${ART}|\\(\\w{1,3}\\)${POINT}))*(?!\\d|\\/)`, ARTICLE = '(?:articles?|arts?\\.?)';
+
+// „Articles 6 §§ 1 and 3 (d)”, „8(1) and (2)”, „2 and 26” → pojedyncze przepisy w zapisie „6(1)”.
+function provisions(s) {
+  const out = [];
+  for (let p of s.replace(/(\d+)\s*§§\s*(\d+)\s*(?:,|and|&)\s*(\d+)/g, '$1 § $2 and $1 § $3').split(/\s*(?:,\s*and\b|,(?!\s*(?:§|para))|\b(?:and|or)\b|&|[-–])\s*/)) {
+    p = p.replace(/\s*,?\s*(?:§§?|para(?:graph|\.)?)\s*(\d{1,2})/i, '($1)').replace(/^(\d+)\.(\d+)/, '$1($2)').replace(/\s+/g, '');
+    if (/^\(/.test(p) && out.length) p = /^\(\d/.test(p) ? out[out.length - 1].replace(/\(.*/, '') + p : out[out.length - 1].replace(/\([a-z]+\)$/i, '') + p;   // „8(1) and (2)”, „13(2)(a) and (b)”
+    if (/^\d/.test(p)) out.push(p);
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ czysty tekst: zamiany z mapą pozycji, żeby „Show in text” trafiało w tekst użytkownika
+class Clean {
+  constructor(text) { this.t = text; this.a = Uint32Array.from({length: text.length}, (_, i) => i); this.b = this.a.map(i => i + 1); }
+  swap(re, by) {
+    const cut = [];
+    for (const m of this.t.matchAll(re)) {
+      const r = typeof by === 'function' ? by(m) : by.replace(/\$(\d)/g, (_, n) => m[n] ?? '');
+      if (r !== null && r !== m[0]) cut.push([m.index, m.index + m[0].length, r]);
+    }
+    if (!cut.length) return this;
+    const n = this.t.length + cut.reduce((s, [x, y, r]) => s + r.length - (y - x), 0), a = new Uint32Array(n), b = new Uint32Array(n), t = [];
+    let from = 0, at = 0;
+    const keep = to => { t.push(this.t.slice(from, to)); a.set(this.a.subarray(from, to), at); b.set(this.b.subarray(from, to), at); at += to - from; };
+    for (const [x, y, r] of cut) { keep(x); t.push(r); a.fill(this.a[x], at, at + r.length); b.fill(this.b[y - 1], at, at + r.length); at += r.length; from = y; }
+    keep(this.t.length);
+    [this.t, this.a, this.b] = [t.join(''), a, b];
+    return this;
+  }
+  span(x, y) { return [this.a[x], this.b[y - 1]]; }
+}
+
+const tidyText = c => c.swap(/[\u00ad\u200b-\u200d\ufeff]/g, '').swap(/[\u00a0\u2000-\u200a\u202f]/g, ' ')
+  .swap(/\[(?=[^[\]\n]{1,300}\]\((?:https?:|\/|#|www\.)[^)\s]*\))/g, '').swap(/\]\((?:https?:|\/|#|www\.)[^)\s]*\)/g, '')                      // [tekst](adres)
+  .swap(/\*{1,3}|(?<![\w/])_{1,2}(?=[^\s_])|(?<=[^\s_])_{1,2}(?![\w/])|`|^[ \t]*(?:#{1,6}|>)[ \t]+/gm, '');
+
+// Słowa prawniczych przypisów po francusku, hiszpańsku, niemiecku i polsku → angielski zapis, który znają wzorce niżej i serwer.
+const ABROAD = {
+  months: [['jan(?:v(?:ier)?|uary|uar)?|enero|stycznia', 1], ['f[ée]v(?:r(?:ier)?)?|feb(?:r(?:uar(?:y)?|ero))?|lutego', 2], ['mar(?:s|ch|zo|ca)?|märz', 3], ['apr(?:il)?|avr(?:il)?|abr(?:il)?|kwietnia', 4], ['mai|may(?:o)?|maja', 5],
+    ['juin|june?|juni[o]?|czerwca', 6], ['juil(?:let)?|july?|juli[o]?|lipca', 7], ['ao[uû]t|aug(?:ust)?|agosto|sierpnia', 8], ['sept?(?:embre|ember|iembre)?|setiembre|września', 9], ['o[ck]t(?:obre|ober|ubre)?|października', 10],
+    ['nov(?:embre|ember|iembre)?|listopada', 11], ['d[ée][cz](?:embre|ember|iembre)?|dic(?:iembre)?|grudnia', 12]],
+  treaty: [['ICCPR', 'MPPOiP|PIDCP|IPbpR|Pacte international relatif aux droits civils et politiques|Pacto Internacional de Derechos Civiles y Políticos|(?:Internationalen?s? )?Pakte?s? über bürgerliche und politische Rechte|Międzynarodow\\w+ Pak\\w+ Praw Obywatelskich i Politycznych'],
+    ['ICESCR', 'MPPGSiK|PIDESC|IPwskR|Pacte international relatif aux droits économiques, sociaux et culturels|Pacto Internacional de Derechos Económicos, Sociales y Culturales|(?:Internationalen?s? )?Pakte?s? über wirtschaftliche, soziale und kulturelle Rechte|Międzynarodow\\w+ Pak\\w+ Praw Gospodarczych, Społecznych i Kulturalnych'],
+    ['CRC', 'KPD|CDN|UN-KRK|KRK|CIDE|Convention (?:internationale )?(?:relative aux|des) droits de l[\'’]enfant|Convención sobre los Derechos del Niño|(?:UN-)?Kinderrechtskonvention|Konwencj\\w+ o prawach dziecka'],
+    ['CRPD', 'KPON|CDPD|CDPH|UN-BRK|BRK|Convention relative aux droits des personnes handicapées|Convención sobre los Derechos de las Personas con Discapacidad|(?:UN-)?Behindertenrechtskonvention|Konwencj\\w+ o prawach osób niepełnosprawnych'],
+    ['CAT', 'Convention contre la torture|Convención contra la Tortura|(?:UN-)?Antifolterkonvention|Konwencj\\w+ w sprawie zakazu stosowania tortur'],
+    ['CEDAW', 'Convention sur l[\'’]élimination de toutes les formes de discrimination à l[\'’]égard des femmes|Convención sobre la eliminación de todas las formas de discriminación contra la mujer|(?:UN-)?Frauenrechtskonvention|Konwencj\\w+ w sprawie likwidacji wszelkich form dyskryminacji kobiet'],
+    ['CERD', 'Convention internationale sur l[\'’]élimination de toutes les formes de discrimination raciale|Convención Internacional sobre la Eliminación de todas las Formas de Discriminación Racial|(?:UN-)?(?:Anti)?[Rr]assendiskriminierungskonvention'],
+    ['ACHR', 'CADH|AMRK|Convention américaine(?: relative aux droits de l[\'’]homme)?|Convención Americana(?: sobre Derechos Humanos)?|Amerikanischen? Menschenrechtskonvention|(?:Konwencj\\w+ Amerykańsk\\w+|Amerykańsk\\w+ Konwencj\\w+)(?: (?:o )?Praw(?:ach)? Człowieka)?'],
+    ['Protocol No. 1 to the ECHR', 'Protocolo Adicional al Convenio Europeo(?: de Derechos Humanos)?|Premier Protocole additionnel à la Convention|(?:1\\. )?Zusatzprotokolls? (?:Nr\\. 1 )?zur EMRK|Protokoł\\w+ (?:nr|Nr) 1 do EKPC'],
+    ['ECHR', 'EKPC|EMRK|CEDH(?=\\W)|CEDU|Convention européenne(?: de sauvegarde)?(?: des droits de l[\'’]homme)?(?: et des libertés fondamentales)?|Conve(?:nio|nción) Europe[oa](?: de Derechos Humanos)?|Europäischen? Menschenrechtskonvention|(?:Europejsk\\w+ Konwencj\\w+|Konwencj\\w+ Europejsk\\w+)(?: (?:o )?(?:Ochronie )?Praw(?:ach)? Człowieka)?(?: i Podstawowych Wolności)?|Konwencj\\w+ o ochronie praw człowieka(?: i podstawowych wolności)?'],
+    ['Refugee Convention', 'Convention de Genève de 1951|Convención de Ginebra de 1951|Genfer Flüchtlingskonvention|GFK|Konwencj\\w+ genewsk\\w+|Konwencj\\w+ dotycząc\\w+ statusu uchodźców'],
+    ['Maputo Protocol', 'Protocole de Maputo|Protocolo de Maputo|Maputo-Protokolls?|Protok\\w+ z Maputo'],
+    ['Revised European Social Charter', 'Charte sociale européenne(?: \\(?révisée\\)?)?|Carta Social Europea(?: \\(?revisada\\)?)?|(?:Revidierten? )?Europäischen? Sozialcharta|(?:Zrewidowan\\w+ )?Europejsk\\w+ Kar\\w+ Społeczn\\w+'],
+    ['African Charter', 'Charte africaine(?: des droits de l[\'’]homme et des peuples)?|Carta Africana(?: de Derechos Humanos y de los Pueblos)?|Afrikanischen? (?:Menschenrechts)?charta|Afrykańsk\\w+ Kar\\w+(?: Praw Człowieka i Ludów)?'],
+    ['UDHR', 'DUDH|AEMR|PDPC|Déclaration universelle(?: des droits de l[\'’]homme)?|Declaración Universal(?: de (?:los )?Derechos Humanos)?|Allgemeinen? Erklärung der Menschenrechte|Powszechn\\w+ Deklaracj\\w+(?: Praw Człowieka)?']],
+  body: [['Committee on Economic, Social and Cultural Rights', 'Comm\\. on Econ\\.,? Soc\\.,? (?:&|and) Cultural R(?:igh)?ts\\.?'], ['Committee against Torture', 'Comm\\. [Aa]gainst Torture'], ['Committee on the Rights of the Child', 'Comm\\. on the Rights of the Child'],
+    ['Committee on the Elimination of Racial Discrimination', 'Comm\\. on the Elimination of Racial Discrimination|anti-racism committee'], ['Committee on the Elimination of Discrimination against Women', 'Comm\\. on the Elimination of Discrimination [Aa]gainst Women'],
+    ['Human Rights Committee', 'Human R(?:igh)?ts\\.? Comm\\.|Comité des droits de l[\'’]homme|Comité de Derechos Humanos|(?:UN-)?Menschenrechtsausschuss(?:es)?|(?:UN-)?Menschenrechtskomitees?|Komitet\\w* Praw Człowieka'],
+    ['Committee on Economic, Social and Cultural Rights', 'Comité des droits économiques, sociaux et culturels|Comité de Derechos Económicos, Sociales y Culturales|(?:UN-)?Sozialausschuss(?:es)?|WSK-Ausschuss(?:es)?|Komitet\\w* Praw Gospodarczych, Społecznych i Kulturalnych'],
+    ['Committee on the Rights of the Child', 'Comité des droits de l[\'’]enfant|Comité de los Derechos del Niño|(?:UN-)?Kinderrechtsausschuss(?:es)?|Komitet\\w* Praw Dziecka'],
+    ['Committee on the Elimination of Discrimination against Women', 'Comité pour l[\'’]élimination de la discrimination à l[\'’]égard des femmes|Comité para la Eliminación de la Discriminación contra la Mujer|CEDAW-Ausschuss(?:es)?|(?:UN-)?Frauenrechtsausschuss(?:es)?|Komitet\\w* (?:ds\\.|do spraw) Likwidacji Dyskryminacji Kobiet'],
+    ['Committee on the Elimination of Racial Discrimination', 'Comité pour l[\'’]élimination de la discrimination raciale|Comité para la Eliminación de la Discriminación Racial|CERD-Ausschuss(?:es)?|Komitet\\w* (?:ds\\.|do spraw) Likwidacji Dyskryminacji Rasowej'],
+    ['Committee against Torture', 'Comité contre la torture|Comité contra la Tortura|(?:UN-)?Ausschuss(?:es)? gegen Folter|(?:UN-)?Antifolterausschuss(?:es)?|Komitet\\w* Przeciwko Torturom'],
+    ['Committee on the Rights of Persons with Disabilities', 'Comité des droits des personnes handicapées|Comité sobre los Derechos de las Personas con Discapacidad|CRPD-Ausschuss(?:es)?|Komitet\\w* Praw Osób (?:Niepełnosprawnych|z Niepełnosprawnościami)'],
+    ['Committee on Enforced Disappearances', 'Comité des disparitions forcées|Comité contra la Desaparición Forzada|Ausschuss(?:es)? über das Verschwindenlassen|Komitet\\w* (?:ds\\.|do spraw) Wymuszonych Zaginięć'],
+    ['ECtHR', 'EGMR|ETPCz|ETPC|Cour EDH|CourEDH|TEDH|CtEDH|Cour européenne des droits de l[\'’]homme|Tribunal Europeo de Derechos Humanos|Europäischer Gerichtshof für Menschenrechte|Europejsk\\w+ Trybunał\\w* Praw Człowieka'],
+    ['IACtHR', 'Corte IDH|CIDH|CorteIDH|Cour IDH|IAGMR|MTPC|Corte Interamericana(?: de Derechos Humanos)?']],
+  dative: {Albanii: 'Albania', Andorze: 'Andorra', Armenii: 'Armenia', Austrii: 'Austria', 'Azerbejdżanowi': 'Azerbaijan', Belgii: 'Belgium', 'Bośni i Hercegowinie': 'Bosnia and Herzegovina', 'Bułgarii': 'Bulgaria', Chorwacji: 'Croatia', Cyprowi: 'Cyprus', 'Czarnogórze': 'Montenegro',
+    Czechom: 'Czech Republic', 'Republice Czeskiej': 'Czech Republic', Danii: 'Denmark', Estonii: 'Estonia', Finlandii: 'Finland', Francji: 'France', Grecji: 'Greece', Gruzji: 'Georgia', Hiszpanii: 'Spain', Holandii: 'Netherlands', Niderlandom: 'Netherlands', Irlandii: 'Ireland', Islandii: 'Iceland',
+    Liechtensteinowi: 'Liechtenstein', Litwie: 'Lithuania', Luksemburgowi: 'Luxembourg', 'Łotwie': 'Latvia', Macedonii: 'North Macedonia', 'Macedonii Północnej': 'North Macedonia', Malcie: 'Malta', 'Mołdawii': 'Moldova', Monako: 'Monaco', Niemcom: 'Germany', Norwegii: 'Norway', Polsce: 'Poland',
+    Portugalii: 'Portugal', Rosji: 'Russia', Rumunii: 'Romania', 'San Marino': 'San Marino', Serbii: 'Serbia', 'Słowacji': 'Slovakia', 'Słowenii': 'Slovenia', Szwajcarii: 'Switzerland', Szwecji: 'Sweden', Turcji: 'Turkey', Ukrainie: 'Ukraine', 'Węgrom': 'Hungary', 'Włochom': 'Italy',
+    'Wielkiej Brytanii': 'United Kingdom', 'Zjednoczonemu Królestwu': 'United Kingdom', Australii: 'Australia', Kanadzie: 'Canada', Meksykowi: 'Mexico', Brazylii: 'Brazil', Peru: 'Peru', Chile: 'Chile', Argentynie: 'Argentina', Hondurasowi: 'Honduras', Gwatemali: 'Guatemala', Kolumbii: 'Colombia',
+    Kenii: 'Kenya', Tanzanii: 'Tanzania', Nigerii: 'Nigeria', 'Białorusi': 'Belarus', Kazachstanowi: 'Kazakhstan', Uzbekistanowi: 'Uzbekistan', Algierii: 'Algeria', Libii: 'Libya', Maroku: 'Morocco', Angoli: 'Angola', Beninowi: 'Benin', Botswanie: 'Botswana', 'Burkina Faso': 'Burkina Faso', Burundi: 'Burundi', Czadowi: 'Chad', Dżibuti: 'Djibouti', Egiptowi: 'Egypt', Erytrei: 'Eritrea', Eswatini: 'Eswatini', Suazi: 'Eswatini', Etiopii: 'Ethiopia',
+    Gabonowi: 'Gabon', Gambii: 'Gambia', Ghanie: 'Ghana', Gwinei: 'Guinea', 'Gwinei Równikowej': 'Equatorial Guinea', 'Gwinei Bissau': 'Guinea-Bissau', Kamerunowi: 'Cameroon', Kongu: 'Congo', 'Demokratycznej Republice Konga': 'Democratic Republic of the Congo', 'DR Konga': 'Democratic Republic of the Congo',
+    Lesotho: 'Lesotho', Liberii: 'Liberia', Madagaskarowi: 'Madagascar', Malawi: 'Malawi', Mali: 'Mali', Mauretanii: 'Mauritania', Mozambikowi: 'Mozambique', Namibii: 'Namibia', Nigrowi: 'Niger', 'Republice Południowej Afryki': 'South Africa', RPA: 'South Africa', Rwandzie: 'Rwanda', Senegalowi: 'Senegal', 'Sierra Leone': 'Sierra Leone',
+    Sudanowi: 'Sudan', Togo: 'Togo', Tunezji: 'Tunisia', Ugandzie: 'Uganda', 'Wybrzeżu Kości Słoniowej': "Côte d'Ivoire", Zambii: 'Zambia', Zimbabwe: 'Zimbabwe', Boliwii: 'Bolivia', Ekwadorowi: 'Ecuador', Gujanie: 'Guyana', Haiti: 'Haiti', Jamajce: 'Jamaica', Kostaryce: 'Costa Rica', Nikaragui: 'Nicaragua', Panamie: 'Panama',
+    Paragwajowi: 'Paraguay', Salwadorowi: 'El Salvador', Surinamowi: 'Suriname', Urugwajowi: 'Uruguay', Wenezueli: 'Venezuela', 'Dominikanie': 'Dominican Republic', 'Trynidadowi i Tobago': 'Trinidad and Tobago', Barbadosowi: 'Barbados', Kirgistanowi: 'Kyrgyzstan', Tadżykistanowi: 'Tajikistan', Turkmenistanowi: 'Turkmenistan', 'Stanom Zjednoczonym': 'United States'}};
+
+let _abroad;                                                                                                                       // nazwy państw w innych językach daje sama przeglądarka
+function stateNames() {                                                                                                            // → Map: „Niemcom”, „Allemagne” → „Germany”
+  if (_abroad) return _abroad;
+  const map = new Map(Object.entries(ABROAD.dative)), name = lang => new Intl.DisplayNames([lang], {type: 'region', fallback: 'none'}), en = name('en');
+  const fix = {'Bosnia & Herzegovina': 'Bosnia and Herzegovina', 'Trinidad & Tobago': 'Trinidad and Tobago', 'Congo - Kinshasa': 'Democratic Republic of the Congo', 'Congo - Brazzaville': 'Congo', 'Myanmar (Burma)': 'Myanmar', 'Cape Verde': 'Cabo Verde'};
+  const codes = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].flatMap(a => [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(b => a + b)).filter(c => { try { return en.of(c); } catch { return false; } });
+  for (const lang of ['fr', 'es', 'de', 'it', 'pt', 'pl']) { const n = name(lang); for (const c of codes) { const w = n.of(c); if (w && w.length > 3) map.set(w.replace(/’/g, "'"), fix[en.of(c)] || en.of(c)); } }
+  for (const [w, e] of [['Zaire', 'Democratic Republic of the Congo'], ['Zaïre', 'Democratic Republic of the Congo'], ['Moldavie', 'Moldova'], ['République de Moldova', 'Moldova'], ['République tchèque', 'Czech Republic'], ['Pays Bas', 'Netherlands'], ['República Checa', 'Czech Republic'],
+    ['Tschechische Republik', 'Czech Republic'], ['Burma', 'Myanmar'], ['FYROM', 'North Macedonia']]) map.set(w, e);
+  return _abroad = map;
+}
+function statesIn(text) {                                                                                                          // wzorzec tylko z nazw, które są w tekście (ze wszystkich budowałby się kilka sekund)
+  const t = text.replace(/’/g, "'");
+  return [...stateNames().keys()].filter(w => t.includes(w)).sort((a, b) => b.length - a.length).map(esc_).join('|') || '(?!)';
+}
+
+const ROMAN = r => [...r.toUpperCase()].map(c => ({I: 1, V: 5, X: 10, L: 50})[c]).reduce((s, v, i, a) => s + (v < (a[i + 1] || 0) ? -v : v), 0);
+function english(c) {
+  const mon = ABROAD.months.map(m => m[0]).join('|'), monthOf = w => MONTHS[ABROAD.months.find(m => rx(`^(?:${m[0]})$`, 'iu').test(w))[1] - 1];
+  c.swap(/(?<!\p{L})([Nn])\.\s?([º°])/gu, '$1$2').swap(/(?<![\w/])((?:CCPR|CESCR|CERD|CEDAW|CAT|CRC|CMW|CRPD|CED|HRI|A|E)\/(?:[\w.]+\/)*)\n[ \t]*(?=[A-Z0-9][\w.]*(?:\/|\d))/g, '$1')      // „N.º 110/2014”, „CRPD/⏎C/GC/5”
+    .swap(/(\p{Ll})[-‐]\n[ \t]*(?=\p{Ll})/gu, '$1')                                                                                  // „communi-⏎cation”
+    .swap(rx(`(?<![\\p{L}\\d/.])(\\d{1,2})(?:\\.|er|º|st|nd|rd|th)?\\s*(?:de\\s+|of\\s+)?(${mon})\\.?,?\\s*(?:de\\s+|del\\s+)?((?:19|20)\\d\\d)(?!\\d)(?:\\s*r\\.(?=[\\s),;]))?`), m => `${m[1]} ${monthOf(m[2])} ${m[3]}`)
+    .swap(rx(`(?<![\\p{L}\\d])(${mon})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+((?:19|20)\\d\\d)(?!\\d)`), m => `${m[2]} ${monthOf(m[1])} ${m[3]}`)
+    .swap(/(?<![\d./])(\d{1,2})\.\s?(\d{1,2})\.\s?((?:19|20)\d\d)(?!\d)/g, m => +m[2] && +m[2] < 13 ? `${+m[1]} ${MONTHS[m[2] - 1]} ${m[3]}` : null)
+    .swap(/(?<![\d/-])((?:19|20)\d\d)-(\d\d)-(\d\d)(?![\d/-])/g, m => +m[2] && +m[2] < 13 ? `${+m[3]} ${MONTHS[m[2] - 1]} ${m[1]}` : null)
+    .swap(/\b(?:Urt|Entsch|Beschl)(?:\.|eil|eidung|uss)?(?:\s+über\s+die\s+Zulässigkeit)?\s+v(?:om|\.)\s+/g, m => m[0][0] === 'U' ? 'judgment of ' : 'decision of ')
+    .swap(/\b(?:sentencia|arrêt|wyrok(?:u|iem)?|Urteil)\s+(?:de\s+|du\s+|z\s+(?:dnia\s+)?|vom\s+)?(?=\d)/giu, 'judgment of ').swap(/\b(?:décision|decisión|decyzj\p{L}+|resolución)\s+(?:(?:sobre|sur|de|au)\s+(?:la\s+|le\s+|el\s+)?\p{L}+(?:\s+(?:y|et)\s+(?:de\s+|sur\s+|le\s+)*\p{L}+)?\s+)??(?:de\s+|du\s+|del\s+|z\s+(?:dnia\s+)?)(?=\d)/giu, 'decision of ');
+  // strony: „przeciwko Polsce”, „c. Moldova et Russie”, „./. Vereinigtes Königreich”, „regarding Venezuela, Order …”
+  if (/\s(?:przeciwko|p\.|gegen|contre|contra|c\.|\.\/\.|vs?\.?)\s/i.test(c.t)) {
+    const map = stateNames(), list = statesIn(c.t), one = `(?:(?:the|la|le|les|los|die|der|den|dem)\\s+|l['’])?(?:(?:${STATE})|(?:${list}))(?!\\p{L})`, find = new RegExp(`(?:${STATE})(?!\\p{L})|(${list})(?!\\p{L})`, 'gu');
+    c.swap(new RegExp(`\\s(?:przeciwko|p\\.|gegen|contre|contra|c\\.|\\.\\/\\.|[Vv][Ss]?\\.?)\\s+(${one}(?:(?:\\s*,\\s*|\\s+(?:et|y|und|i|oraz|and|&)\\s+)${one})*)`, 'gu'),
+      m => ' v. ' + m[1].replace(/\s+(?:et|y|und|i|oraz)\s+(?=\S)/g, ' and ').replace(find, (w, x) => x ? map.get(x.replace(/’/g, "'")) || w : w).replace(/(^|and )(?:la|le|les|los|die|der|den|dem) |(^|and )l['’]/g, '$1$2'));
+  }
+  if (/\b(?:EGMR|IAGMR|EKMR|Urt|Beschl|Rn)\b|judgment of|decision of/.test(c.t) && /\p{L}\.?\/\p{Lu}/u.test(c.t)) {
+    const map = stateNames(), list = statesIn(c.t);
+    c.swap(new RegExp(`(?<=(?<!\\p{L})(?!(?:${STATE}|${list})(?!\\p{L}))\\p{Lu}[\\p{L}'’-]+(?:\\s+(?:u\\.\\s?a\\.|et\\s+al\\.|and\\s+Others))?)\\/(${STATE}|${list})(?!\\p{L})`, 'gu'), m => ' v. ' + (map.get(m[1].replace(/’/g, "'")) || m[1]));      // „Timishev/Russland”
+  }
+  c.swap(rx(`(?<=Matter\\s+of\\s[^.;\\n]{2,120})\\s+regarding\\s+(?=(?:the\\s+)?(?:${STATE})(?!\\p{L}))|\\s+regarding\\s+(?=(?:the\\s+)?(?:${STATE})\\s*[,(]\\s*(?:I\\/A|IACtHR|Order|Provisional))`), ' v. ')
+    .swap(/,?\s+(?:et\s+autres|et\s+a\.|y\s+otr[oa]s|und\s+andere[r]?|u\.\s?a\.|i\s+inni(?:ch)?|i\s+in\.|(?:&|and)\s+Ors?\.?(?=\s))/gu, ' and Others')
+    .swap(/(\d\/\d\d(?:\d\d)?)\s*(?:et|y|und|i|oraz)\s*(?=\d{1,6}\/\d\d)/g, '$1 and ')
+    .swap(/(?<!\p{L})(?:réclamation|reclamación)(?:\s+collective|\s+colectiva)?\s+(?:n[°ºo]s?\.?|núms?\.?)\s*(?=\d)/giu, 'Complaint No. ')
+    .swap(/(?<!\p{L})(?:opini\p{Ll}*|avis|opinión|Stellungnahme)\s+(?:nr|n[°ºo]|núm|Nr)\.?\s*(?=\d+\/\d{4})/gu, 'Opinion No. ')
+    .swap(/(?<!\p{L})(?:requêtes?|req|demandas?|Beschwerden?|Individualbeschwerden?|skarg\p{L}*|communications?|comunicaci(?:ón|ones)|Mitteilung(?:en)?|zawiadomieni\p{L}*|Appl)\.?\s*(?:n[°ºo]s?\.?|núms?\.?|Nrn?\.?|nr\.?|nos?\.?)?\s*(?=\d{1,6}\/\d\d)/giu,
+      m => /^com|^mitt|^zaw/i.test(m[0]) ? 'Communication No. ' : 'no. ')
+    .swap(/(?<!\p{L})(?:n[°º]s?|núms?\.|Nrn?\.|nr\.?)\s*(?=\d{1,6}\/\d\d)/gu, 'no. ').swap(/\bSeri[ea]\s+([AC])\s*(?:No\.?|N[°º]|Nr\.?|núm\.)?\s*(?=\d)/g, 'Series $1 No. ')
+    .swap(/(?<!\p{L})(?:ebd\.?|ebenda|ib[íi]d(?:em)?\.?|tamże|idem)(?!\p{L})/giu, 'ibid.').swap(/(\bibid\.?,?\s+)(?:at\s+)?\[(\d{1,3})\]|\b(?:at|in)\s+\[(\d{1,3}(?:\.\d{1,2})?)\](?!\()|\bsee\s+\[(\d{1,2}\.\d{1,2})\](?:\s*[–-]\s*\[\d{1,2}\.\d{1,2}\])?/gi, m => (m[1] || '') + 'para ' + (m[2] || m[3] || m[4]))
+    .swap(/(?<!\p{L})(?:op\.?\s*para\.?|operative\s+paragraphs?|párr(?:afo|\.)?\s+(?:operativo|resolutivo)|OP\s?(?=\d{1,2}\b))\s*(?=\d)/gu, 'operative para ');
+  c.swap(/\bI\/A\s+(?:Court|Ct\.?)\s+H\.?\s?R\.?|\bInter-Am\.\s+(?:Court|Ct\.?)\s+H\.\s?R\.?/g, 'IACtHR').swap(/,?\s*\(ser\.\s*([AC])\)\s*(?:No\.?\s*)?(?=\d)/gi, m => ` Series ${m[1].toUpperCase()} No. `).swap(/\bG\.\s?A\.\s+Res\.?(?=\s*(?:No\.?\s*)?\d)/g, 'General Assembly resolution');
+  // artykuły i traktaty
+  for (const [code, re] of ABROAD.treaty) c.swap(new RegExp(`(?<![\\p{L}\\d/-])(?:${re.replace(/ /g, '\\s+')})(?![\\p{L}/])`, 'gu'), code);
+  for (const [name, re] of ABROAD.body) c.swap(new RegExp(`(?<![\\p{L}/-])(?:${re.replace(/ /g, '\\s+')})(?![\\p{L}/])`, 'gu'), name);
+  c.swap(/(?<!\p{L})(?:artículos?|artyku[łl]\p{Ll}*|Artikels?n?|art[íi]c)(?=\s*(?:\d|[A-N](?:\(\d\))?\s))/giu, 'Article').swap(/\bA(\d)P(\d{1,2})\b/g, 'Article $1 of Protocol No. $2').swap(/\bP(\d{1,2})[,\s-]+Art(?:icle|\.)?\s*(\d)\b/g, 'Article $2 of Protocol No. $1')
+    .swap(/((?:\bArt(?:icle)?s?\.?)\s*\d{1,2}[a-z]?)\s*,?\s*(?:ust\.?|Abs\.?|paragraphe|párrafo|apartado|al\.)\s*(\d{1,2})(?:\s*,?\s*(?:lit\.?|Buchst\.?|let(?:tre|ra)?\.?)\s*([a-z])\b)?/gi, m => `${m[1]}(${m[2]})` + (m[3] ? `(${m[3]})` : ''))
+    .swap(/(\bArt(?:icle)?\.?\s*\d{1,2}[a-z]?)\s*,?\s*(?:paragraph|para\.?)\s*(\d{1,2}),?(?=\s+(?:of|under)\s+the\s)/gi, '$1($2)')
+    .swap(new RegExp(`((?:\\bArt(?:icle)?s?\\.?)\\s*(?:\\d[\\d\\s().,§a-z–-]{0,24}?|[A-N](?:\\(\\d\\))?))\\s*,?\\s+(tej|tego|cette|dieser|dicha|dicho|esta|misma?)?\\s*(?:(?:du|de\\s+la|del?|der|des|dem)\\s+|de\\s+l['’])?(?:(tej|tego|cette|dieser|dicha|dicho|esta|misma?)\\s+)?(${TREATIES}|Conven(?:tion|ción|io)|Konwencji|Konvention|Paktu|Pacte|Pacto|Paktes|Karty|Charte|Carta|Charta)(?!\\p{L})`, 'giu'), m => {
+      const g = {conven: 'Convention', konwen: 'Convention', konven: 'Convention', paktu: 'Covenant', pacte: 'Covenant', pacto: 'Covenant', paktes: 'Covenant', karty: 'Charter', charte: 'Charter', carta: 'Charter', charta: 'Charter'}, k = m[4].toLowerCase();
+      const eng = g[k] || (/\s/.test(k) ? '' : g[k.slice(0, 6)]);                                                        // pełna angielska nazwa zostaje cała
+      return /\b(?:of|the)\b|\.\s*\n|\n\s*\n/.test(m[0].slice(0, -m[4].length)) || (!eng || /^convention$/i.test(k)) && !/\b(?:du|de|des|der|del|tej|cette|dieser|dich[ao])\b/.test(m[0]) ? null : `${m[1]} of ${m[2] || m[3] ? 'that' : 'the'} ${eng || m[4]}`;
+    })
+    .swap(/(?<!\p{L})(?:observations?\s+générales?|observaci(?:ón|ones)\s+general(?:es)?|allgemeine[rn]?\s+Bemerkung(?:en)?|Allg\.\s+Bem(?:erkung|\.)|komentarz\p{Ll}*\s+ogóln\p{Ll}+|uwag\p{Ll}+\s+ogóln\p{Ll}+)\s*(?:n[°ºo]\.?|núm\.?|nr\.?|no\.?)?\s*(?=\d)/giu, 'General Comment No. ')
+    .swap(/(?<!\p{L})(?:recommandations?\s+générales?|recomendaci(?:ón|ones)\s+general(?:es)?|allgemeine[rn]?\s+Empfehlung(?:en)?|Allg\.\s+Empf(?:ehlung|\.)|zaleceni\p{Ll}*\s+ogóln\p{Ll}+)\s*(?:n[°ºo]\.?|núm\.?|nr\.?|no\.?)?\s*(?=\d)/giu, 'General Recommendation No. ')
+    .swap(/\b(General\s+(?:Comment|Recommendation)s?\s+(?:No\.?\s*)?)([IVXL]{1,7})\b(?!\/)/gi, m => /^[IVXL]+$/.test(m[2]) ? m[1] + ROMAN(m[2]) : null)
+    .swap(/(?<!\p{L})(?:párrs?\.?|párrafos?|par\.|Rn\.|Erw\.|Rdn\.|Rdnr\.|Randnr\.|Rz\.|Ziff\.|Ziffer|pkt\.?|punktu?|puntos?|points?|consid\.|considérants?|akapi\p{Ll}*|parágrafos?|paragraphes?)\s*(?=\d)/giu, 'para ');
+  return c;
+}
+
+// ------------------------------------------------------------------ cytaty: [{start, end, q}] z tekstu; tytuły i cytaty zostają zasłonięte, żeby nie szukać w nich cytowań
+const wordsOf = s => s.match(/[\p{L}\d]+(?:['’][\p{L}]+)*/gu) || [];
+const QUOTE = new RegExp('“((?:[^“”]|“[^“”]{0,400}”){3,3000}?)”|„([^„”“]{3,3000})[”“]|«\\s?([^«»]{3,3000}?)\\s?»|(?<![\\p{L}\\d"])"(?=[^\\s"])((?:[^"\\n]|(?<=[\\s(])"(?=[^\\s"])[^"\\n]{1,200}(?<=\\S)"(?!\\p{L})|\\n(?!\\s*\\n)){3,3000}?)(?<=\\S)"(?!\\p{L})' +
+  '|(?<![\\p{L}\\d’\'])‘((?:[^‘’]|’(?=\\p{L})|(?<=s)’(?=\\s[^‘’\\n]{1,300}’(?!\\p{L}))|‘[^‘’]{0,200}’){3,3000}?)’(?!\\p{L})|(?<![\\p{L}\\d\'’])\'(?=[^\\s\'])((?:[^\'\\n]|\'(?=\\p{L})|(?<=s)\'(?=\\s[^\'\\n]{1,300}\'(?!\\p{L}))|\\n(?!\\s*\\n)){12,3000}?)(?<=\\S)\'(?!\\p{L})', 'gu');
+function quotations(t) {
+  const out = [];
+  for (const m of t.matchAll(QUOTE)) {
+    const q = m.slice(1).find(x => x !== undefined), start = m.index + m[0].indexOf(q, 1), end = start + q.length, w = wordsOf(q).length, long = wordsOf(q).filter(x => x.length > 3);
+    if (w < 3 || /^\s*(?:General\s+(?:Comment|Recommendation)|Advisory\s+Opinion|Joint\s+general)\b/i.test(q)) continue;
+    const before = t.slice(Math.max(0, start - 60), start - 1), after = t.slice(m.index + m[0].length, m.index + m[0].length + 90);
+    const title = !/\((?:hereinafter|hereafter|the\s+\p{Lu})|\[…\]|…/u.test(q) && (/^\s*Concluding\s+observations\b/i.test(q) || /^,?\s*\((?:\d{1,2}\s+\p{L}+\s+)?(?:19|20)\d\d\)\s+UN\s+Doc/u.test(after) || (/^\p{Lu}/u.test(q) && !/(?:\b(?:paras?|paragraph|arts?|article)\b\.?|§|¶)\s*\d+[\d.()a-z]*\)?\s*[:,]?\s*$/i.test(before) && long.length > 1 && long.filter(x => /^\p{Lu}/u.test(x)).length > long.length * .6) || /^[,.]?\s*[[(](?:19|20)\d\d[\])]\s+(?:\d|\p{Lu})/u.test(after) && !/^[,.]?\s*\(\d{4}\)\s+UN\b/.test(after)
+      || (/^\p{Lu}/u.test(q) && /\p{L}[\p{L}.’'-]*,\s*$/u.test(before) && /^,?\s*(?:\p{Lu}|\d|available\b|in\b|vol\b|\((?:19|20)\d\d\))/u.test(after))                                                   // „Knox, “Tytuł artykułu”, Harvard …”
+      || /^\p{Lu}/u.test(q) && !/[.!?]$/.test(q) && /\p{Lu}[\p{L}'’-]+,?\s+(?:19|20)\d\d[a-z]?,\s*$/u.test(before)                                            // „Clifford & Ausloos, 2018, “Data protection …””
+      || /\b(?:titled|entitled|called|styled|headed|paper|book|article|chapter|essay)\s*[:,]?\s*$/i.test(before) || w < 25 && /^\p{Lu}/u.test(q) && /\((?:19|20)\d\d[a-z]?\)[.,]?\s*$/.test(before) && !/^[.,]?\s*\([^()]*(?:\bparas?\b|§|¶|General)/.test(after)                              // „Smith, J. (2018) ‘Absent states’”
+      || w < 25 && /^\p{Lu}/u.test(q) && !/[.!?]$/.test(q) && new RegExp(`^,?\\s*(?:\\([^()]*\\)\\s*)?(?:UN\\s+Doc\\.?\\s*)?(?:CCPR|CRC|CEDAW|CERD|CAT|A|E)\\/[\\w./]+(?!.{0,40}(?:para|§|¶))`, 'u').test(after));
+    if (w < 6 && !title && rx(`${TREATIES}|${GENERIC}|\\b(?:Court|Commission|Committee|Street|Case)\\b`, 'iu').test(q)) continue;                                                               // („the American Convention”)
+    out.push({start, end, q, w, title});
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ cytowania
+// Słowa, które mogą stać dalej w tym samym cytowaniu, za jego nazwą albo numerem.
+const COURT = `ECtHR|ECHR|EHRR|European\\s+Court\\s+of\\s+Human\\s+Rights|Eur\\.?\\s+Ct\\.?\\s+H\\.?\\s?R|IACtHR|IACHR|I\\/A\\s+Court\\s+H\\.?\\s?R|Inter-American\\s+(?:Court|Commission)(?:\\s+(?:of|on)\\s+Human\\s+Rights)?|AfCHPR|ACtHPR|ACommHPR|ACHPR|African\\s+(?:Court|Commission)\\s+on\\s+Human\\s+and\\s+Peoples['’]\\s+Rights|WGAD|Working\\s+Group\\s+on\\s+Arbitrary\\s+Detention|ECSR|European\\s+Committee\\s+of\\s+Social\\s+Rights`;
+const tailOf = () => new RegExp(`(?:${TITLE}+|\\(\\s*(?:n|nn|fn)\\.?\\s?\\d{1,3}\\s*\\)|\\(?\\bcited\\s+above\\b\\)?|\\(\\s*(?:no\\.?\\s*)?(?:\\d{1,2}|[IVX]{1,4})\\s*\\)|\\((?:${STATE})\\)|[&,]\\s*(?:the\\s+)?(?:${STATE})(?!\\p{L})|[\\s,:)\\[\\]“”"'‘’–-]+|\\(|${DATE}|${MONTH}\\s+\\d{4}|${PIN}|\\b(?:19|20)\\d\\d\\b|\\b\\d{1,3}\\s+E\\.?H\\.?R\\.?R\\.?\\s+\\d+|\\b(?:ECHR|Reports(?:\\s+of\\s+Judgments\\s+and\\s+Decisions)?)\\s+(?:19|20)\\d\\d(?:-[IVX]+)?|\\bAHRLR\\s+\\d+|\\bSeries\\s+[AC],?\\s*(?:no\\.?\\s*)?\\d+(?:-[A-C])?` +
+  `|\\.\\s+(?=(?:Judgment|Merits|Preliminary|Reparations|Interpretation|Monitoring|Order|Provisional|Series|Application|App|Communication|Complaint|Views|Decision|Report|UN\\s+Doc|Nos?\\b|paras?\\b|§))` +
+  `|\\bannex\\s+[IVX]+\\b|\\b(?:${NOL})` +
+  `|\\b(?:GC|Grand\\s+Chamber|Chamber|Ch|Plenary|dec|just\\s+satisfaction|merits|admissibility|preliminary\\s+objections?|reparations|costs|interpretation|monitoring|compliance|provisional|immediate|measures|revision|ruling|orders?|judgment|judgement|decision|views|adopted|decided|dated|considering|recorded\\s+as|of|on|the|with|and(?=\\s+(?:nos?\\b|\\d|paras?\\b|§|just|merits|reparations|costs|admissibility|immediate|provisional))|at|by|no|nos|nr|app|apps|applications?|communications?|comms?|commn|complaints?|opinions?|op|report|UN|U\\.N|Docs?|Document|vol|` +
+  `${COURT}|${COMMITTEES.slice(0, 11).map(c => c[0].replace(/ /g, '\\s+')).join('|')}|HRC|${CODES})\\b(?!\\/)\\.?)`, 'iuy');
+const LOOSE = /(?:[\s,:()\[\]“"'‘–&-]|\uE001|\b(?:of|on|the|and|at|by|with|dated|adopted|decided|no|nos|views|UN|HRC)\b)+$/i;                    // to nie kończy cytowania
+
+const LINK = "(?:and|others|other|of|the|on|behalf|for|against|et|al\\.?|y|e|de|del|della|di|da|do|dos|das|la|las|le|les|van|von|der|den|bin|ibn|ul|und|i|&)";
+const WORD = `(?:${LU}{1,2}\\.?,(?=\\s+${LU}{1,2}\\.?(?:,|\\s))|${LU}[${L}\\d'’-]*(?:\\.${LU}?[${L}'’-]*)*|[“"‘](?:${LU}[${L}'’-]*\\s?){1,4}[”"’]|\\((?![^()]*\\s(?:v|vs|c)\\.?\\s)[^()\\n]{2,110}\\)|${LINK}(?![${L}]))`;
+const caseOf = () => new RegExp(`(?<![${L}\\d.])((?:${WORD}\\s+){1,28}?)(?:v|vs|c)\\.?\\s+(?:the\\s+)?((?:(?:Republic|Kingdom)\\s+of\\s+)?(?:${STATE})(?![${L}])(?:(?:,|\\s+and)\\s+(?:the\\s+)?(?:${STATE})(?![${L}]))*|${LU}[${L}'’-]+(?:\\s+(?:(?:of|and)\\s+)?${LU}[${L}'’-]+){0,3})`, 'gu');
+function setStates(text) {                                                                                                         // wzorzec ze wszystkich 444 nazw przeglądarka budowałaby około dwóch sekund
+  const t = text.replace(/\s+/g, ' ').replace(/’/g, "'");
+  STATE = STATES.filter(w => t.includes(w.replace(/’/g, "'"))).map(esc_).join('|') || '(?!)';
+  [TAIL, CASE] = [tailOf(), caseOf()];
+}
+const OPENERS = /^(?:\([^()]*\)|(?:ECSR|ECtHR|ECHR|IACtHR|IACHR|ACHPR|AfCHPR|European\s+Court\s+of\s+Human\s+Rights|European\s+Committee\s+of\s+Social\s+Rights)\s*\((?:19|20)\d\d[a-z]?\)|(?:communications?|in|see|also|cf|compare|contrast|but|however|and|or|the|of|on|for|against|by|under|since|as|like|unlike|both|after|before|following|matter|case|cases|caso|affaire|sprawa|sprawie|judgment|e\.g|i\.e|eg|ie|from|with|while|when|although|thus|similarly|moreover|therefore|accordingly|court|et|al|i|w|take|recall|consider|read|per|citing|quoting|second|first|third|finally|yet|here|where|references|bibliography|sources|en|dans|dans l['’]affaire)\b)[.,:]?\s+/i;
+
+function detect(text) {
+  const found = [];
+  const add = (kind, start, end, extra = {}) => { if (!found.some(f => start < f.end && end > f.start)) found.push({kind, start, end, ...extra}); };
+  for (const m of text.matchAll(new RegExp(`\\bConclusions\\s+((?:19|20)\\d\\d|[XIVL]+-\\d)(?:\\s*\\(\\d{4}\\))?[\\s,–-]*(?:Vol(?:ume|\\.)?\\s*\\d,?\\s*)?(?:on\\s+)?(${STATE}|${statesIn(text)})[\\s,–-]*Art(?:icle|\\.)?\\s*(\\d{1,2})\\s*(?:(?:[-–§(]|para\\.?|paragraph)\\s*(\\d{1,2})\\)?)?`, 'gu')))
+    add('number', m.index, m.index + m[0].length, {c: `Conclusions ${m[1]} - ${stateNames().get(m[2].replace(/’/g, "'")) || m[2]} - Article ${m[3]}${m[4] ? '-' + m[4] : ''}`});
+  for (const m of text.matchAll(CASE)) {
+    let name = m[1], at = m.index;
+    const cut = [...name.matchAll(new RegExp(`[${L}]{4,}\\.\\s+`, 'gu'))].pop();                                                 // „… the Committee. Toonen v. …”
+    if (cut) { at += cut.index + cut[0].length; name = name.slice(cut.index + cut[0].length); }
+    for (let o; (o = OPENERS.exec(name));) { at += o[0].length; name = name.slice(o[0].length); }
+    if (new RegExp(LU, 'u').test(name)) add('case', at, m.index + m[0].length);
+  }
+  for (const m of text.matchAll(/\b(?:Resol\w+\s+)?CM\/Res[A-Za-z]*\s?\(\d{4}\)\s?\d+/g)) add('number', m.index, m.index + m[0].length, {cm: true});
+  for (const m of text.matchAll(SYMBOL)) {
+    let s = m[0];
+    while (s.endsWith(')') && s.split('(').length < s.split(')').length) s = s.slice(0, -1);
+    if (/\d/.test(s) && s.split('/').length > 2 && !/\/WG\.\d+$/.test(s)) add('symbol', m.index, m.index + s.length);
+  }
+  for (const m of text.matchAll(/\bgen(?:eral|\.)\s+(comment|recommendation|rec\.?)s?\s+(?:nos?\.?\s*)?(\d{1,2}(?:\s*(?:,|and|&)\s*(?:no\.?\s*)?\d{1,2}(?!\d|\s*(?:\(|paras?\b)))*)(?![\d/])|\b(?:GC|GR)\s*(?:no\.?\s*)?(\d{1,2})\b/gi))
+    add('gc', m.index, m.index + m[0].length, {nums: (m[2] || m[3]).match(/\d+/g), word: /rec|GR/i.test(m[0]) ? 'General Recommendation' : 'General Comment'});
+  for (const m of text.matchAll(/\bgeneral\s+(comment|recommendation)s\s+No\.?\s*\d{1,2}(?!\d|\/)/gi)) {                       // „general recommendations No. 26 (2008) on …, No. 35 (2017) and No. 38 (2020) on …”
+    let at = m.index + m[0].length;
+    for (let x; (x = text.slice(at, at + 170).match(/^[^.;\n“”]{0,140}?\b(No\.?\s*(\d{1,2}))(?!\d|\/)/i)); at += x[0].length)
+      add('gc', at + x[0].length - x[1].length, at + x[0].length, {nums: [x[2]], c: `General ${m[1]} No. ${x[2]}`, word: /rec/i.test(m[1]) ? 'General Recommendation' : 'General Comment'});
+  }
+  for (const m of text.matchAll(/(?:\bAfrican\s+Commission[^.;\n]{0,45},\s*)?\bConcluding\s+Observations\b[^.;\n]{5,360}?\((?:19|20)\d\d\)/gi)) if (/African/.test(m[0])) add('number', m.index, m.index + m[0].length);      // uwagi Komisji Afrykańskiej nie mają sygnatur
+  const each = (kind, re) => { for (const m of text.matchAll(re)) add(kind, m.index, m.index + m[0].length); };
+  each('number', /(?:\bAdvisory\s+Opinion\s+(?:no\.?\s*)?)?\bOC[-‑–\s]?\d{1,2}\/\d{2,4}\b/gi);
+  each('number', /\bSeries\s+C,?\s*(?:no\.?\s*)?\d{1,3}\b/gi);
+  each('number', new RegExp(`\\b(?:${ORGAN}\\s+)(?:resolution|res\\.?|decision)\\s*(?:no\\.?\\s*)?(?:S-)?(?:\\d{1,3}|(?:19|20)\\d\\d)\\/\\d{1,3}\\b(?!\\/)|\\bresolution\\s+(?:S-)?\\d{1,3}\\/\\d{1,3}\\s+of\\s+the\\s+${ORGAN}`, 'gi'));
+  for (const m of text.matchAll(/(?<!(?:\p{Lu}[\p{L}.]*|national|ministerial)\s+)\b[Rr]esolution\s+((?:S-)?\d{1,3}\/\d{1,3})\b(?!\/)/gu)) {                     // „resolution 41/23”: organ nazwany gdzie indziej
+    const said = [...text.matchAll(/Human\s+Rights\s+Council|\bA\/HRC\b|General\s+Assembly|\bA\/RES\b|Commission\s+on\s+Human\s+Rights/gi)], o = said.filter(x => x.index < m.index).pop() || said[0];
+    if (o) add('number', m.index, m.index + m[0].length, {c: `${/council|HRC/i.test(o[0]) ? 'Human Rights Council' : /assembly|RES/i.test(o[0]) ? 'General Assembly' : 'Commission on Human Rights'} resolution ${m[1]}`});
+  }
+  for (const m of text.matchAll(/\b(?:(?:IACHR|CIDH|Inter-American\s+Commission(?:\s+on\s+Human\s+Rights)?)\W{1,4})?(?:Reports?|Informe)\s+Nos?\.?\s*(\d{1,3}\/\d{2,4})(?![\d\/])/g)) add('number', m.index, m.index + m[0].length, {c: `IACHR Report No. ${m[1]}`});
+  each('number', new RegExp(`\\b(?:applications?|app|apps|communications?|comms?|complaints?|opinions?|op|petitions?)\\b\\.?\\s*(?:nos?\\b\\.?|numbers?)?\\s*${NOL}|\\bnos?\\.\\s*\\d{1,5}\\/\\d{2}(?!\\d)(?:\\s*(?:,\\s*and|,|and|&)\\s*\\d{1,5}\\/\\d{2}(?!\\d))*`, 'gi'));
+  for (const m of text.matchAll(/\b(?:Request\s+for\s+(?:an\s+)?Advisory\s+Opinion\s+(?:by\s+[^.;\n“”"]{3,90}?,?\s+)?|Advisory\s+Opinion\s+|AO\s+)\(?(?:No\.?\s*)?(0\d\d\/20\d\d)(?!\d)/g)) add('number', m.index, m.index + m[0].length, {c: `African Court, Request for Advisory Opinion No. ${m[1]}`});
+  if (/Working\s+Group\s+on\s+Arbitrary|\bWGAD\b/.test(text)) for (const m of text.matchAll(/\bDecision\s+No\.?\s*\d{1,3}\/199\d(?!\d)(?:\s*\([^()\d]{3,40}\))?/g)) if (!/^[^.;\n]{0,60}\bE\/CN\.4\//.test(text.slice(m.index + m[0].length))) add('number', m.index, m.index + m[0].length, {c: 'WGAD ' + m[0].replace(/\s+/g, ' ')});
+  each('number', /\bDecision\s+No\.?\s*\d{1,3}\/(?:19|20)\d\d(?=[^.;\n]{0,60}\bE\/CN\.4\/)/g);
+  for (const m of text.matchAll(/\b[Oo]pinion\b[^.;()\n]{0,60}\((?:[Nn]o\.?\s*)?(\d{1,3}\/(?:19|20)\d\d)\)/g)) add('number', m.index, m.index + m[0].length, {c: `Opinion No. ${m[1]}`});    // „the Assange opinion … (54/2015)”
+  if (/Social\s+Charter|\bRESC\b/.test(text)) for (const m of text.matchAll(/\bAppendix\b(?:[^.;“”"\n()]{0,70}|[^.;“”"\n]{0,40}?\([^()\n]{2,140}\)[^.;“”"\n()]{0,30}?)??[\s,(]*\b[Aa]rt(?:icle|\.)?\s*(\d{1,2}|[A-N](?!\p{L}))(?:\s*(?:\(|§|,\s*para(?:graph|\.)?)\s*(\d)(?!\d)\)?)?/gu)) add('treaty', m.index, m.index + m[0].length, {arts: [`Appendix, Article ${m[1]}${m[2] ? `(${m[2]})` : ''}`], treaty: 'RESC', of: ''});
+  each('outside', /\b(?:Joined\s+)?Cases?\s+[CT][-‑–]\d+\/\d\d\b/g);
+  treaties(text, add, found);
+  for (const f of found) if (f.kind === 'case' && /^[^.;\n]{0,40}(?:\[(?:19|20)\d\d\]|\b\d+\s+(?:U\.?\s?S\.?|F\.\s?\dd|S\.\s?Ct)(?![\p{L}])|\b(?:UK[HS][LC]|EW[CH][AC]|SCC|ZACC|HCA|INSC|IESC|NZSC)\b)/u.test(text.slice(f.end, f.end + 90))) f.kind = 'home';      // Olmstead v LC, 527 US 581: sąd krajowy
+  const titled = f => f.kind === 'treaty' && found.some(g => g.kind === 'gc' && g.end < f.start && /^\s*(?:\((?:19|20)\d\d\))?,?\s*(?:on|concerning)\s+$/i.test(text.slice(g.end, f.start))) && new RegExp(`^[\\s,(]*(?:${SYMBOL.source})`, SYMBOL.flags.replace('g', '')).test(text.slice(f.end, f.end + 60));
+  found.splice(0, found.length, ...found.filter(f => !titled(f)));                                                                // „General Recommendation XX on article 5 of the Convention, A/51/18”: artykuł jest w tytule
+  found.sort((a, b) => a.start - b.start);
+
+  const refs = [];
+  for (let k = 0; k < found.length; k++) {
+    const f = found[k];
+    let end = f.end, next = k + 1;
+    const inside = j => j < found.length && f.kind === 'number' && (found[j].kind === 'case' && /^\s*[(,]\s*$/.test(text.slice(end, found[j].start))
+        || f.cm && found[j].kind === 'number' && /^\s*[(,]\s*(?:Collective\s+)?$/.test(text.slice(end, found[j].start))
+        || found[j].kind === 'symbol' && /WGAD|E\/CN\.4/.test(text.slice(found[j].start, found[j].end)) && /^[^.;\n]{0,130}$/.test(text.slice(end, found[j].start)) && /^(?:Op|Dec)/i.test(text.slice(f.start, f.end))),   // „No. 1884/2009 (Aouali v. Algeria)”
+      near = j => j < found.length && (f.kind === 'number' ? ['symbol'] : f.kind === 'case' || f.kind === 'gc' ? ['symbol', 'number'] : []).includes(found[j].kind);   // numer i sygnatura należą do nazwy przed nimi
+    const tail = () => {
+      for (let m; ;) {
+        let deep = 0, at = f.start;
+        for (; at < end && deep >= 0; at++) deep += text[at] === '(' ? 1 : text[at] === ')' ? -1 : 0;
+        if (deep < 0) { end = at - 1; break; }                                                                                  // „(Louddi v. Algeria), 2132/2012”: za nawiasem zaczyna się co innego
+        if (inside(next)) { end = found[next++].end; continue; }
+        if (near(next) && found[next].start <= end + 1 && found[next].start >= end - 14 && !/\band\s*$/i.test(text.slice(f.end, found[next].start))) { end = Math.max(end, found[next].end); next++; continue; }
+        if (next < found.length && end >= found[next].start) break;
+        TAIL.lastIndex = end; m = TAIL.exec(text);
+        if (!m || /\n\s*\n/.test(m[0]) || /\n/.test(m[0]) && /\n[ \t]*(?:[•*–-]|\d{1,2}[.)]|\p{Lu}[^\n]{40})/u.test(text.slice(end, end + m[0].length + 60)) && !/[,(]\s*$/.test(text.slice(f.start, end + 1).split('\n').pop())) break;
+        end += m[0].length;
+      }
+    };
+    if (f.kind === 'outside' && next < found.length && found[next].kind === 'case' && found[next].start - end < 4) end = found[next++].end;
+    tail();
+    if (f.kind === 'case' && !new RegExp(NOS).test(text.slice(f.start, end)) && !/Series|\/D\//.test(text.slice(f.start, end))) {                    // „Atala Riffo v. Chile, decided on interpretation in 2013 (Series C No. 254)”, „…: in its compliance order of 8 February 2008”
+      const gap = near(next) && text.slice(end, found[next].start), d = text.slice(end, end + 110).match(new RegExp(`^[^.;()\\n${QUOTED}]{0,50}\\b(?:order|judgment|decision|views|ruling)s?\\s+(?:of|dated|from)\\s+${DATE}`, 'iu'));
+      if (gap && gap.length < 70 && !new RegExp(`[.;\\n${QUOTED}]|\\b(?:and|cit|refer|rel|quot|follow|appl|h[eo]ld|found|said|see|where|which|that|but|while|whereas)`, 'i').test(gap)) { end = found[next++].end; tail(); }
+      else if (d) { end += d[0].length; tail(); }
+    }
+    if (f.kind === 'gc' && !new RegExp(SYMBOL.source).test(text.slice(f.end, end))) {                                           // „…: The Right to the Highest Attainable Standard of Health (2000) UN Doc E/C.12/2000/4, para 43”
+      const stop = next < found.length && !near(next) ? found[next].start : text.length, rest = text.slice(end, Math.min(stop, end + 260));
+      const m = rest.match(new RegExp(`^(?:(?![.!?]\\s+${LU})[^;\\n${QUOTED}])*?(?=${PIN}|\\(\\d{4}\\)|\\(${DATE}\\)|\\b(?:CCPR|E\\/C\\.12|CRC|CEDAW|CERD|CAT|CRPD|CMW|CED|HRI|A)\\/)`, 'u'));
+      if (m && !/[“"]/.test(m[0].replace(/^[\s,:]*[“"][^“”"]*[”"]?/, '')) && /^\W*(?:on|the|article|a|state|right|gender|equality|national|to|of|nature|implementation|continuity|\W)/i.test(text.slice(f.end, f.end + 18))) { end += m[0].length; tail(); }
+    }
+    for (const c of found.slice(next)) if (f.kind !== 'case' && c.kind === 'case' && end > c.start) end = c.start;
+    end = f.end + text.slice(f.end, end).replace(/,?\s+(?:and\s+)?(?:(?:by|of|before)\s+)?the\s+(?:European|Inter-American|African)\s+(?:Court|Commission)[^\d]*$/i, '').replace(LOOSE, '').length;
+    if (text[end] === ')' && /\([^()]*$/.test(text.slice(f.start, end))) end++;
+    let c = f.c || text.slice(f.start, end).replaceAll(TITLE, '').replace(/\s+/g, ' ');
+    if (f.c) { const p = text.slice(f.end, end).match(rx(PIN)); if (p) c += ', ' + p[0].replace(/\s+/g, ' '); }
+    const before = text.slice(Math.max(0, f.start - 90), f.start).match(new RegExp(`(${PIN})\\s+(?:of|in)\\s+(?:the\\s+|its\\s+|their\\s+)?(?:[${L}'’ ]{0,60}\\s)?$`, 'iu'));
+    if (before && !new RegExp(PIN, 'i').test(c)) c += ', ' + before[1].replace(/\s+/g, ' ');
+    const dated = text.slice(Math.max(0, f.start - 60), f.start).match(new RegExp(`\\b(?:judgment|decision|order|views)\\s+of\\s+(${DATE}),\\s*$`, 'i'));                // „Entsch. v. 30. März 2004, Nr. 55762/00”
+    if (dated && f.kind !== 'treaty' && !new RegExp(DATE, 'i').test(c)) c += ', ' + dated[1];
+    const early = before && {also: [f.start - before[0].length, f.start - before[0].length + before[1].length]};
+    if (f.kind === 'gc') {
+      const [who, guess] = committee(text, f.start, end, f.nums[0], f.word);
+      for (const n of f.nums) refs.push({kind: 'gc', start: f.start, end, ...early, who: guess ? who : null, rec: f.word === 'General Recommendation', c: (who ? who + ', ' : '') + (f.nums.length > 1 ? `${f.word} No. ${n}` : c)});
+    } else if (f.kind === 'treaty') for (const a of f.arts) refs.push({kind: 'treaty', start: f.start, end, c: `${/^\d|^[A-N]\b(?!ppendix)/.test(a) ? 'Article ' : ''}${a} ${f.treaty}`, of: f.of, treaty: f.treaty, or: (f.rest || []).slice(0, 3).map(t => `Article ${a} ${t}`)});
+    else refs.push({kind: f.kind, start: f.start, end, ...early, c});
+    k = next - 1;
+  }
+  return refs;
+}
+
+// Przepisy traktatów: „Article 8 ECHR”, „ICCPR, art. 17”, „Article 8 of the Convention”, a potem sam „Article 10” za nazwanym traktatem.
+function treaties(text, add, found) {
+  const SAY = `(?:\\s*\\([^()\\d][^()]{2,60}\\))?(?:[^\\S\\n]*|\\s+(?:of|in|under|to)\\s+)(?:the\\s+)?(?:(?:said|same|that|this|above)\\s+)?(?:UN\\s+|United\\s+Nations\\s+)?`;
+  const NOTE = `(?:\\s*\\([^()]{0,110}\\)|\\s*,?\\s*(?:${DATE}|\\d+\\s+U\\.?N\\.?T\\.?S\\.?(?:\\s+\\d+)?|(?:C\\.?E\\.?T\\.?S|E\\.?T\\.?S|O\\.?A\\.?S\\.?T\\.?S)\\.?\\s+(?:No\\.?\\s*)?\\d+|(?:UNGA|GA)\\s+Res[^,;\\n]{0,30}|UN\\s+Doc[^,;\\n]{0,30}))*`;
+  const each = (re, by) => { for (const m of text.matchAll(rx(re))) by(m); };
+  const last = (m, group) => m.index + m[0].length - (group.length - group.replace(/[\s,–-]+$/, '').length);
+  const direct = m => {
+    if (/\bAppendix\b[^.;()\n]{0,40}$/.test(text.slice(Math.max(0, m.index - 60), m.index))) return;                            // „Appendix, Article 24(1)” Karty to nie Article 24
+    const said = m[2].replace(/\s+/g, ' ');
+    let treaty = treatyOf(said), of = '', rest = [];
+    if (treaty === said && rx(`^${GENERIC}$`, 'i').test(said)) {
+      const kind = /Covenant/i.test(said) ? 'Covenant' : /Charter/i.test(said) ? 'Charter' : /Declaration/i.test(said) ? 'Declaration' : 'Convention', here = /\b(?:said|same|that|this|above)\s+\S+$/i.test(m[0]);
+      treaty = here && [...text.slice(0, m.index).matchAll(rx(`(?<![\\p{L}\\d/])${TREATIES}`))].map(x => treatyOf(x[0].replace(/\s+/g, ' '))).filter(x => (TREATY.find(y => y[0] === x) || [])[1] === kind).pop() || '';
+      if (!treaty) [treaty, ...rest] = context(text, kind, m.index);
+      if (!treaty) return;
+      of = treaty;
+    }
+    add('treaty', m.index, m.index + m[0].length, {arts: provisions(m[1]), treaty, of, rest});
+  };
+  const RESC = '(?:Revised\\s+European\\s+Social\\s+Charter|European\\s+Social\\s+Charter|(?:Revised\\s+)?Charter|RESC|(?:[Rr]evised|[Ee]uropean)\\s+ESC)', C = 'Revised European Social Charter';
+  each(`(?<![\\p{L}\\d])${ARTICLE}\\s+([A-N])\\s*(?:(?:\\(|§)\\s*(\\d)\\)?)?(?:\\s+of)?(?:\\s+the)?\\s+${RESC}(?!\\p{L})|(?<![\\p{L}\\d])${RESC}${NOTE}\\s*,?\\s*${ARTICLE}\\s+([A-N])(?!\\p{L})(?:\\s*(?:\\(|§)\\s*(\\d)\\)?)?`, m => /[A-N]/.test(m[1] || m[3]) && add('treaty', m.index, m.index + m[0].length, {arts: [(m[1] || m[3]) + (m[2] || m[4] ? `(${m[2] || m[4]})` : '')], treaty: C, of: ''}));
+  each(`(?<![\\p{L}\\d])${RESC}[\\s,(]*Part\\s+I\\b[\\s,]*(?:(?:point|paras?|paragraph|no|nr)\\.?)?\\s*\\(?(\\d{1,2})\\)?|\\bPart\\s+I\\b[\\s,]*(?:(?:point|paras?|paragraph|no)\\.?)?\\s*\\(?(\\d{1,2})\\)?\\s+(?:of\\s+the\\s+)?${RESC}`, m => add('treaty', m.index, m.index + m[0].length, {arts: [`Part I(${m[1] || m[2]})`], treaty: C, of: ''}));
+  each(`(?<![\\p{L}\\d])${ARTICLE}\\s*(${ARTS})${SAY}(${TREATIES}|${GENERIC})`, direct);
+  each(`(?<![\\p{L}\\d])(${TREATIES})${NOTE}\\s*[,(:]?\\s*(?:at\\s+)?${ARTICLE}\\s*(${ARTS})`, m => add('treaty', m.index, last(m, m[2]), {arts: provisions(m[2]), treaty: treatyOf(m[1].replace(/\s+/g, ' ')), of: ''}));
+  each(`(?<![\\p{L}\\d])${ARTICLE}\\s*(${ARTS})\\s*,\\s*(?:the\\s+)?(${TREATIES})`, direct);
+  each(`(?<![\\p{L}\\d])[Pp]reambles?\\s+(?:(?:of|to|in)\\s+)?(?:the\\s+)?(${TREATIES})|(?<![\\p{L}\\d])(${TREATIES})(?:['’]s)?${NOTE}[\\s,:(]*[Pp]reamble(?!\\p{L})`, m => add('treaty', m.index, m.index + m[0].length, {arts: ['Preamble'], treaty: treatyOf((m[1] || m[2]).replace(/\s+/g, ' ')), of: ''}));
+  // sam „Article 10” / „art 40(2)”: przepis ostatnio nazwanego traktatu, o ile po drodze nie stoi inna ustawa
+  const OTHER = "(?:Act|Code|Constitution|Law|Regulations?|Directive|GDPR|RGPD|Statute|Rules|TFEU|TEU|AEUV|EUV|VCLT|Vienna\\s+Convention|Istanbul\\s+Convention|Protocol|Loi|Ley|Ustaw\\p{L}+|Kodeks\\p{L}*|Konstytucj\\p{L}+|Gesetz|Constitutional|Treaty)(?!\\p{L})";
+  const known = [...text.matchAll(rx(`(?<![\\p{L}\\d/])(${TREATIES})(?!['’]s\\s+General|,?\\s+(?:Committee|General|GC|GR|Commission)\\b)`))];
+  const said = [...known, ...[...text.matchAll(new RegExp(`(?<!\\p{L})${OTHER}`, 'gu'))].filter(x => !known.some(k => x.index >= k.index && x.index < k.index + k[0].length))].sort((a, b) => a.index - b.index);
+  const JOIN = new RegExp(`^\\s*,?\\s*(?:and|or|&|,|\\/|(?:(?:read|taken)\\s+)?(?:alone\\s+(?:and|or)\\s+|together\\s+|in\\s+(?:conjunction|combination)\\s+)?with)?\\s*(?:with\\s+)?$`, 'i');
+  const foreign = new RegExp(`^\\s*(?:(?:of|in|under)\\s+(?:the\\s+)?(?:(?:[\\p{L}'’]+\\s+){0,5}${OTHER}|${GENERIC})|(?:\\p{Lu}[\\p{L}]*G|BGB|GG|(?:Konstytucj|Kodeks|[Uu]staw|RODO|Traktat)\\p{L}*|k\\.\\s?\\p{Ll}{1,2}\\.|(?:de\\s+la|de\\s+l['’]|del?)\\s*(?:Constitu|Ley|Loi|C[óo]d)\\p{L}*|TFEU|TEU|GDPR|AEUV|EUV)(?!\\p{L}))`, 'u');
+  for (const m of [...text.matchAll(rx(`(?<![\\p{L}\\d])${ARTICLE}\\s*(${ARTS})`))].reverse()) {
+    const over = m.index + m[0].length, pair = found.find(f => f.kind === 'treaty' && f.start >= over && f.start - over < 40 && JOIN.test(text.slice(over, f.start)));
+    if (pair) { add('treaty', m.index, last(m, m[1]), {arts: provisions(m[1]), treaty: pair.treaty, of: pair.of}); continue; }      // „Article 27(3) and Article 28(1) ECHR”
+    if (foreign.test(text.slice(over, over + 90))) continue;
+    const o = said.filter(x => x.index + x[0].length <= m.index).pop();
+    if (/\bAppendix\b[^.;()\n]{0,40}$/.test(text.slice(Math.max(0, m.index - 60), m.index))) continue;
+    if (!o || !o[1] || m.index - o.index > 700 || /\n\s*\n/.test(text.slice(o.index, m.index)) || new RegExp(`${QUOTED}\\s*$`).test(text.slice(m.index - 3, m.index))) continue;
+    const t = treatyOf(o[1].replace(/\s+/g, ' '));
+    add('treaty', m.index, last(m, m[1]), {arts: provisions(m[1]), treaty: t, of: t, rest: context(text, 'Convention', m.index).filter(x => x !== t)});
+  }
+}
+
+// „Article 8 of the Convention”: traktat nazwany skrótem („… (the Convention)”), a bez tego ten, o którym tekst mówi najczęściej.
+const SIGNS = {ECHR: 'ECtHR|European\\s+Court\\s+of\\s+Human\\s+Rights|\\bnos?\\.\\s*\\d{3,5}/\\d\\d(?!\\d)|HUDOC|Strasbourg', ACHR: 'IACtHR|Inter-American\\s+Court|Series\\s+C\\b', CRC: 'Committee\\s+on\\s+the\\s+Rights\\s+of\\s+the\\s+Child|CRC/C/',
+  CEDAW: 'Discrimination\\s+against\\s+Women|CEDAW/C/', CERD: 'Racial\\s+Discrimination|CERD/C/', CAT: 'Committee\\s+against\\s+Torture|CAT/C/', CRPD: 'Persons\\s+with\\s+Disabilities|CRPD/C/', CMW: 'CMW/C/', ICPPED: 'CED/C/',
+  ICCPR: 'Human\\s+Rights\\s+Committee|CCPR/C/', ICESCR: 'CESCR|E/C\\.12/', 'Revised European Social Charter': 'ECSR|European\\s+Committee\\s+of\\s+Social\\s+Rights|Conclusions\\s+(?:19|20)|collective\\s+complaint|Complaint\\s+No', 'African Charter': 'African\\s+(?:Commission|Court)'};
+function context(text, kind, at) {
+  const all_ = [];
+  for (const [key, k, re] of TREATY) if (k === kind) {
+    const all = [...text.matchAll(rx(`(?<![\\p{L}\\d/])(?:${re})(?![\\p{L}\\d])(\\s*(?:\\([^()]{0,40})?\\((?:hereinafter,?\\s*|hereafter,?\\s*)?(?:the\\s+)?[“"‘']?(?:the\\s+)?${kind}[”"’']?\\))?`))];
+    const signs = SIGNS[key] ? [...text.matchAll(rx(SIGNS[key], 'gi'))] : [], here = [...all, ...signs].filter(m => m.index < at && at - m.index < 260).length;
+    const n = (all.some(m => m[1]) ? 1000 : 0) + 2 * all.length + signs.length + 3 * here;
+    if (n) all_.push([n, key]);
+  }
+  return all_.sort((a, b) => b[0] - a[0]).map(x => x[1]);
+}
+
+// Komitet komentarza ogólnego: nazwany do 160 znaków przed nim, w tym samym zdaniu za nim, przy tym samym numerze gdzie indziej albo jedyny w tekście. „General recommendation” wydają tylko CEDAW i CERD.
+function committee(text, start, end, n, word) {                                                                                  // → [nazwa, czy zgadnięta]
+  const own = text.slice(start, end), ok = b => (word === 'General Recommendation') === /Racial|Discrimination against Women/.test(b), report = {18: 2, 38: 3, 40: 0, 44: 4, 41: 6}[(own.match(/\bA\/\d\d\/(\d\d)\b/) || [])[1]] ?? (/\bE\/\d{4}\/22\b/.test(own) ? 1 : undefined);
+  if ([...own.matchAll(COMMITTEE)].length || new RegExp(`\\b(?:${CODES}|E\\/C\\.12)\\/`).test(own)) return ['', false];
+  if (report !== undefined) return [COMMITTEES[report][0], false];
+  const list = (a, b) => [...text.slice(Math.max(0, a), b).matchAll(COMMITTEE)].map(bodyOf), good = l => l.filter(ok);
+  const before = list(start - 160, start), after = list(end, end + 90 - 0).slice(0, 1).filter(() => new RegExp(COMMITTEE.source).test(text.slice(end, end + 90).split(/[.;!?\n](?=\s|$)/)[0]));
+  if (good(before).length) return [good(before).pop(), false];
+  if (good(after).length) return [after[0], false];
+  for (const m of text.matchAll(rx(`(?:general\\s+(?:comment|recommendation)|\\bG[CR])\\s*(?:no\\.?\\s*)?${n}(?!\\d)`, 'gi'))) if (m.index !== start) {      // „CEDAW, General recommendation No. 35 … GR 35, para 2”
+    const l = good([...list(m.index - 60, m.index), ...list(m.index, m.index + 120).slice(0, 1)]), s = text.slice(m.index, m.index + 160).match(/\b(CCPR|CRC|CEDAW|CERD|CAT|CRPD|CMW|CED)\/C\/|\b(E\/C\.12)\//);
+    if (l.length) return [l.pop(), false];
+    if (s) return [s[2] ? COMMITTEES[1][0] : COMMITTEES.find(c => c[1] === s[1])[0], false];
+  }
+  const every = [...new Set(good(list(0, text.length)))], often = b => list(0, text.length).filter(x => x === b).length;
+  if (word === 'General Recommendation' && every.length !== 1) return [every.sort((x, y) => often(y) - often(x))[0] || (/\bI?CERD\b|Racial\s+Discrimination/.test(text) ? COMMITTEES[2][0] : /CEDAW|Discrimination\s+against\s+Women/.test(text) ? COMMITTEES[3][0] : ''), true];
+  return [every.length === 1 ? every[0] : before.length && !every.length ? before.pop() : '', true];
+}
+
+// ------------------------------------------------------------------ krótkie formy: „ibid., § 92”, „Soering, cited above, § 91”, „(n 4) para 12”, „(§ 93)”, „(HRC, 1988, para 5)”
+const COMMON = new Set(('Judge Case Court State Commission Committee People Peoples Children Child Media International Association European African American National Human Rights Party Community Communities ' +
+  'Indigenous Republic Union Centre Center Institute Foundation Others Another Family Group Women Workers Council Federation Girls Street Members Massacre Prison Company Limited Society Church Press News Times ' +
+  'Matter Action Social Economic Forum Free Legal Assistance Development Minority Welfare Defence Lawyers University Bank Santa San Juan Jose José Maria María Republican Europe Africa America Asia Agenda Watch ' +
+  'Brother Schweiz Transport General North South East West Great New World Students Teachers Trade Organisation Organization Rural Urban City Municipality Province Inhabitants Persons Rapporteur').split(' '));
+const PINNED = new RegExp(`[\\s,;(]*(?:\\bat\\s+)?${PIN}\\)?`, 'giu'), HAS_PIN = new RegExp(PIN, 'iu'), HAS_NO = new RegExp(`${NOS}|Series\\s+C|\\/D\\/`, 'i');
+const MID = `(?:[\\s,()\\[\\]]|${DATE}|\\b(?:reparations?|merits|admissibility|just\\s+satisfaction|interpretation|cited|quoted|referred\\s+to|above|supra|note|nn?\\.?\\s?\\d{1,3}|fn\\.?\\s?\\d{1,3}|op\\.?|cit\\.?|GC|at|judgment|case|and\\s+Others|et\\s+al\\.?|v\\.?\\s+(?:the\\s+)?(?:${STATE})|(?:19|20)\\d\\d|\\d{1,3})(?![\\p{L}\\d])\\.?)*?`;
+// „§ 8 AufenthG”, „42 U.S.C. § 1983”, „Article 5 § 4”, „paragraph 2 of Article 6”, „para 12 below”: to nie akapit cytowanego dokumentu
+const NOT_BEFORE = /(?:\b(?:[Aa]rticles?|[Aa]rts?\.?)\s*[\d().a-z]*\s*,?\s*|\b(?:Act|Code|Law|Regulations?|Directive|Constitution|Statute|GDPR|Sections?|sections?|s\.|Sch\.|Schedule|Rule|Principle|Chapter|Part|Ustaw\p{L}+|Kodeks\p{L}*)\b[^.,;:()”"’\n\uE000]{0,25}|\b(?:U\.?S\.?C\.?|C\.?F\.?R\.?)\s*|\b(?:Guidelines?|Principles|Handbook|Commentary|Manual|Guide|Guidance|Draft|Protocol|Recommendations?|Study|Book|Bill|Resolution)\b[^.;:()”"’\n\uE000]{0,12},?\s*|\b(?:my|our|this)\s+)$/u;
+const NOT_AFTER = /^\s*(?:(?:of|in)\s+(?:the\s+)?(?:[Aa]rticles?\b|present\b|this\b|[^.;()\n]{0,40}\b(?:Act|Code|Law|Constitution|Convention|Covenant|Charter|Directive|Regulations?|Statute|GDPR)\b)|(?:above|below|infra)\b|Abs\b|\p{Lu}\p{L}*(?:G|GB|GO|PO)\b)/u;
+
+// Przypisy: „[3] …”, „³ …”, „3. …” z początku wiersza; real = w tekście stoi ich znacznik (bez niego to numer akapitu albo punkt listy).
+function footnotes(text) {
+  const out = [], sup = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  for (const m of text.matchAll(/^[ \t]*(?:\[(\d{1,3})\]|(\d{1,3})[.)]?(?=\s)|([⁰¹²³⁴⁵⁶⁷⁸⁹]{1,3}))\s*(?=\S)/gm)) {
+    const n = m[1] || m[2] || [...m[3]].map(x => sup.indexOf(x)).join(''), head = text.slice(0, m.index);
+    out.push({n, start: m.index, end: text.indexOf('\n', m.index) + 1 || text.length, real: m[1] || m[3] ? true : new RegExp(`(?<=[\\p{L}.,;:”"’)\uE000])${n}(?![\\d/]|[.,)]\\d)`, 'u').test(head) || new RegExp(`(?<!\\d)${[...n].map(d => sup[d]).join('')}(?![${sup}])`).test(head)});
+  }
+  return out;
+}
+
+function names(ref) {                                                                                                           // „Case of Velásquez Rodríguez v. Honduras” → pełna strona, bez „and Others”, skrót w nawiasie, charakterystyczne słowa
+  const left = ref.c.split(/\s(?:v|vs|c)\.?\s/i)[0].replace(/^(?:Case\s+of\s+)?(?:the\s+)?/i, '').trim();
+  const plain = left.replace(/\s*\([^)]*\)/g, '').replace(/,?\s+(?:(?:and|&)\s+(?:Others|Another|Ors?|Anor)|et\s+al\b).*$/i, '');
+  const first = plain.split(/[\s,]+/).filter(w => /^\p{Lu}/u.test(w)).map(w => w[0]).join('');                                      // „MRA v Nigeria” po „Media Rights Agenda v Nigeria”
+  const out = [left, plain, ...(first.length > 2 && plain.split(/\s+/).length > 2 ? [first] : []), ...[...left.matchAll(/\((\p{Lu}[\p{L}]{2,11})\)/gu)].map(m => m[1]), ...plain.split(/[\s,]+/).filter(w => /^\p{Lu}[\p{L}-]{3,}$/u.test(w) && !COMMON.has(w))];
+  return out.filter(w => (w.length > 3 || /^(?:\p{Lu}\.){2,}$|^\p{Lu}{3}$/u.test(w)) && !new RegExp(`^(?:${STATE})$`, 'u').test(w) && !COMMON.has(w));
+}
+
+const system = c => /Inter-American|IACtHR|Series\s+C|OC-\d/.test(c) ? 'ia' : /African|ACHPR|AfCHPR|(?<![\d\/])0\d\d\/\d{4}|Comm\w*\.?\s+(?:Nos?\.?\s*)?\d+\/\d\d(?!\d)/.test(c) ? 'au' : /European\s+Court|ECtHR|(?<![\/\d])\d{3,5}\/\d\d(?![\d\/])|GC\]/.test(c) ? 'echr' : /General\s+(?:Comment|Recomm)|\bG[CR]\s?\d|\/|Committee|Rapporteur|Group/i.test(c) ? 'un' : '';
+const BODY = [['CCPR', /Human\s+Rights\s+Committee|\bCCPR\b/], ['CEDAW', /\bCEDAW\b|Discrimination\s+[Aa]gainst\s+Women/], ['CRC', /\bCRC\b|Rights\s+of\s+the\s+Child/], ['CERD', /\bCERD\b|Racial\s+Discrimination/], ['CAT', /\bCAT\b|[Aa]gainst\s+Torture/], ['CESCR', /\bCESCR\b|E\/C\.12|Economic,\s+Social/], ['CRPD', /\bCRPD\b|Persons\s+with\s+Disabilities/],
+  ['SP', /Special\s+Rapporteur|Working\s+Group|\bWGAD\b|\bA\/(?:HRC\/)?\d+\/\d+/]];
+const other = (a, b) => { const x = system(a), y = system(b), f = z => (BODY.find(k => k[1].test(z)) || [])[0]; return x !== y || x === 'un' && f(a) && f(b) && f(a) !== f(b); };                       // czy to dwa różne organy
+const lastSentence = t => t.replace(/\b(?:paras?|nos?|art|arts|v|vs|cf|e\.g|i\.e|Comm|App|Doc|Res)\./gi, x => x.slice(0, -1) + ' ').split(/[.!?][”"’)\]]*\s+(?=[\p{Lu}(•])/u).pop();
+const NAMED = /(?<!\b(?:by|before|from|to|durch)\s+(?:the\s+|den\s+)?)(?:Inter-American\s+Court|IACtHR|European\s+Court\s+of\s+Human|ECtHR|African\s+(?:Commission|Court)|Human\s+Rights\s+Committee|Committee\s+(?:on|[Aa]gainst)\s+[\p{L}, ]{5,60}|Special\s+Rapporteur|Working\s+Group)/gu;
+const foreignTo = (c, between) => { const said = [...lastSentence(between).matchAll(NAMED)]; return said.length > 0 && said.every(m => other(m[0], c)); };                                    // zdanie mówi już o innym organie niż cytowanie c
+
+function short(text, refs) {
+  const base = r => r.c.replace(PINNED, '').replace(/[\s,;(]+$/, ''), pinned = r => HAS_PIN.test(r.c), notes = footnotes(text), added = [];
+  const free = (a, b) => ![...refs, ...added].some(r => a < r.end && b > r.start || r.also && a < r.also[1] && b > r.also[0]);
+  const put = (start, end, to, pin, loose) => {
+    if (!to || ['outside', 'home'].includes(to.kind) || !free(start, end)) return null;
+    const root = to.root || to, prev = pin && root.kind !== 'treaty' ? refs.filter(x => x.end <= start && x.kind !== 'treaty' && x.kind !== 'outside' && base(x) !== base(root)).slice(-1).map(x => base(x) + ', ' + pin) : [], r = {kind: 'short', prev, start, end, root, s: true, c: root.kind === 'treaty' ? `${pin} ${root.treaty}` : base(root) + (pin ? ', ' + pin : ''), of: text.slice(root.start, root.end).replace(/\s+/g, ' '), loose};
+    added.push(r);
+    return r;
+  };
+  const clean = p => p && p.replace(/\s+/g, ' ').trim(), pinIn = s => clean(s.match(HAS_PIN)[0]), all = () => [...refs, ...added].sort((a, b) => a.start - b.start);
+  const known = new Map();
+  for (const r of refs) if (r.kind === 'case') for (const w of names(r)) known.set(w, [...(known.get(w) || []), r]);
+  // ta sama sprawa jeszcze raz, już bez numeru: numer i data z pełnego cytowania
+  for (const r of refs) if (r.kind === 'case' && !HAS_NO.test(r.c)) {
+    const y = r.c.match(/\b(?:19|20)\d\d\b/g) || [], full = names(r).slice(0, 2).flatMap(w => known.get(w) || []).find(x => x !== r && HAS_NO.test(x.c) && y.every(d => x.c.includes(d) || text.slice(x.start, x.end + 60).includes(d)));
+    if (full) { const p = r.c.match(HAS_PIN); r.c = base(full) + (p ? ', ' + p[0] : ''); r.s = !y.length; }
+  }
+  if (known.size) {
+    const list = [...known.keys()].sort((a, b) => b.length - a.length).map(esc_).join('|');
+    for (const m of text.matchAll(new RegExp(`(?<![\\p{L}\\d.’'/-])(${list})(?![\\p{L}\\d])(?!\\s+(?:v|vs|c)\\.?\\s)(?:${MID}(${PIN}))?`, 'gu'))) {
+      const who = known.get(m[1].replace(/\s+/g, ' ')) || [...known].find(([w]) => new RegExp(`^${esc_(w)}$`, 'u').test(m[1]))?.[1];
+      const next = who && !m[2] && refs.find(r => r.kind === 'number' && r.start >= m.index + m[0].length && /^(?:\s+and\s+Others)?\s*[,(]\s*$/i.test(text.slice(m.index + m[0].length, r.start)));
+      if (next) { next.start = m.index; next.c = who[0].c.match(/^.*?\sv\.\s[^,(\[]*/)?.[0].trim() + ', ' + next.c; continue; }
+      const to = who && (who.filter(r => r.start < m.index).pop() || who[0]), r = who && put(m.index, m.index + m[0].length, to, clean(m[2]), !m[2]), d = r && m[2] && m[0].match(rx(DATE, 'i'));
+      if (r && m[2]) r.prev = [];                                                                                                 // „(Big Brother Watch, § 167)”: nazwa wskazuje dokument
+      if (d && !base(to).includes(d[0])) { const b = base(to); r.c = `${rx(DATE, 'i').test(b) ? b.replace(rx(DATE, 'i'), d[0]) : b + ', ' + d[0]}, ${clean(m[2])}`; r.s = false; }          // „Konaté (reparations, 3 June 2016), § 49”
+    }
+  }
+  // „(HRC, 1988, para 5)”, „Human Rights Committee (1999, para. 15)” → pozycja z bibliografii tego samego autora i roku
+  const WHO = `(?:${COMMITTEE.source.replace('(?!\\/|\\s+(?:art|§))', '')})(?:\\s+Committee)?|\\b(HRC|UNHRC)\\b`, works = [];
+  for (const r of refs) if (r.kind === 'gc' || r.kind === 'symbol') {
+    const line = text.lastIndexOf('\n', r.start) + 1, m = text.slice(line, r.start).match(rx(`^[^\\n]{0,20}?(?:${WHO})[^\\n]{0,30}?\\(((?:19|20)\\d\\d)[a-z]?\\)`, 'iu'));
+    if (m) works.push({who: m[3] ? 'HRC' : bodyOf([0, m[1], m[2] && m[2].toUpperCase()]), year: m[4], r});
+  }
+  // „(Singh, 2016, para. 121)” → „Singh, K. (2016). … (A/HRC/32/37)” w bibliografii
+  const authors = [];
+  for (const r of refs) if (['gc', 'symbol', 'number', 'case'].includes(r.kind)) {
+    const m = text.slice(text.lastIndexOf('\n', r.start) + 1, r.start).match(/^[^\p{L}\n]{0,8}(\p{Lu}[\p{L}'’-]+)(?:,\s+|\s+)\p{Lu}\p{L}{0,14}\.?[^\n]{0,80}?\(?\b((?:19|20)\d\d)[a-z]?\b/u);
+    if (m) authors.push({name: m[1], year: m[2], r});
+  }
+  for (const w of authors) for (const m of text.matchAll(rx(`\\((?:see\\s+)?${esc_(w.name)}(?:\\s+et\\s+al\\.?|\\s+(?:and|&)\\s+\\p{Lu}[\\p{L}-]+)?,?\\s+${w.year}[a-z]?[,:]\\s*(${PIN})\\)|(?<![\\p{L}\\d])${esc_(w.name)}(?:['’]s)?\\s+\\(${w.year}[a-z]?[,:]\\s*(${PIN})\\)`, 'gu')))
+    if (m.index < w.r.start - 200 || m.index > w.r.end) put(m.index, m.index + m[0].length, w.r, clean(m[1] || m[2]));
+  if (works.length) for (const m of text.matchAll(rx(`(?:\\((?:see\\s+)?(?:${WHO})\\s*,?\\s*((?:19|20)\\d\\d)[a-z]?(?:[,:]\\s*(${PIN}))?\\)|(?:${WHO})\\s*\\((?:[A-Z]{2,6},\\s*)?((?:19|20)\\d\\d)[a-z]?(?:[,:]\\s*(${PIN}))?\\))`))) {
+    const one = m[1] || m[6], code = m[2] || m[7], hrc = m[3] || m[8], y = m[4] || m[9], who = hrc ? 'HRC' : bodyOf([0, one, code && code.toUpperCase()]);
+    const w = works.find(x => x.year === y && x.r.start !== m.index && (x.who === who || [x.who, who].includes('HRC') && [x.who, who].includes('Human Rights Committee')) && !(m.index >= x.r.start - 200 && m.index < x.r.end));
+    if (w) put(m.index, m.index + m[0].length, w.r, clean(m[5] || m[10]));
+  }
+  const noteOf = at => notes.findIndex(n => n.real && at >= n.start && at < n.end), inside = (n, list) => n ? list.filter(r => r.start >= n.start && r.end <= n.end) : [];
+  for (const m of text.matchAll(rx(`(?:\\(\\s*(?:n|fn|note)\\.?\\s?(\\d{1,3})\\s*\\)|\\b(?:supra|above),?\\s+(?:note|n\\.?|fn\\.?)\\s*(\\d{1,3})|\\bnote\\s+(\\d{1,3})\\s+above)[\\s,]*(?:at\\s+)?(${PIN})`)))      // „(n 4) para 12”: dokument z przypisu 4
+    put(m.index, m.index + m[0].length, inside(notes.filter(n => n.n === (m[1] || m[2] || m[3])).pop(), all()).filter(r => r.kind !== 'treaty').pop(), clean(m[4]));
+  for (const m of text.matchAll(rx(`(?<![\\p{L}])ibid\\b\\.?(?:[\\s,(]*(?:at\\s+)?(?:(${PIN})|(${ARTICLE}\\s*${ART})))?|(?<![\\p{L}])id\\.(?:[\\s,(]*(?:at\\s+)?(?:(${PIN})|(${ARTICLE}\\s*${ART})))`))) {
+    const at = noteOf(m.index), here = inside(notes[at], all()).filter(r => r.end <= m.index), pin = clean(m[1] || m[3]), art = m[2] || m[4];
+    let to = here.pop();
+    if (!to && at >= 0) to = at ? inside(notes[at - 1], all()).pop() : null;                                                    // pierwszy w przypisie: to, co w poprzednim; książki tam nie rozpoznamy, więc wtedy nic
+    if (at < 0) to = all().filter(r => r.end <= m.index).pop();
+    if (pin && to && (to.root || to).kind === 'treaty') to = (at < 0 ? all().filter(r => r.end <= m.index) : here).filter(r => (r.root || r).kind !== 'treaty').pop();
+    if (to && (to.root || to).kind === 'treaty') { if (art) put(m.index, m.index + m[0].length, to, 'Article ' + provisions(art.replace(/^\D+/, ''))[0]); }
+    else put(m.index, m.index + m[0].length, to, pin, !pin);
+  }
+  // sam akapit: „(§ 93)”, „at para 52”, „(judgment of 30 November 2001, paragraph 24)” → ostatnio cytowany dokument
+  const one = new Set(refs.filter(r => !['treaty', 'outside', 'home'].includes(r.kind)).map(base));
+  for (const m of text.matchAll(rx(`(?:(?:see\\s+(?:also\\s+)?)?(?:at|in)\\s+)?${PIN}`))) {
+    const a = m.index, b = a + m[0].length, open = text.slice(Math.max(0, a - 80), a), left = open.slice(open.lastIndexOf('(') + 1);
+    if (!free(a, b) || NOT_BEFORE.test(open.includes('(') && !left.includes(')') ? left : open) || NOT_AFTER.test(text.slice(b, b + 60))) continue;
+    const at = noteOf(a), before = all().filter(r => r.end <= a && !['treaty', 'outside', 'home'].includes((r.root || r).kind));
+    let near = before.filter(r => noteOf(r.start) === at && a - r.end < 1800).pop();
+    if (!near && at < 0 && one.size === 1 && !/^\s*of\s+the\s+(?:views|judgment|decision)/i.test(text.slice(b, b + 30))) near = refs.find(r => !['treaty', 'outside', 'home'].includes(r.kind) && r.start < a + 600);
+    if (!near || system(near.c) && foreignTo(near.c, text.slice(near.end, a))) continue;                                        // „… Velásquez-Rodríguez, where the Inter-American Court … (§ 100)” po komentarzu CEDAW
+    const work = left.match(/^(?:see\s+)?\p{Lu}[^()]*?\b((?:19|20)\d\d)[a-z]?,\s*$/u), root = near.root || near;
+    if (work && open.includes('(') && !rx(DATE, 'i').test(left) && a - left.length - near.end > 4 && !text.slice(root.start, root.end + 60).includes(work[1])) continue;       // „(ACHPR, 2016, para. 22)” po sprawie z 1996 r.: inny dokument
+    if (a - near.end > 30 && /\bNos?\.?\s*\d[\d\/]*(?:\s*\([^()]*\))?,\s*$/i.test(open)) continue;                              // „…, No. 001/2016 (2017), § 7”: numer dokumentu, którego nie rozpoznaliśmy
+    const pin = pinIn(m[0]), date = left.match(rx(DATE, 'i'));
+    if (near.kind !== 'short' && !pinned(near) && !near.also && !near.s) { near.c += (date && !rx(DATE, 'i').test(near.c) ? ', ' + date[0] : '') + ', ' + pin; near.also = [a, b]; }   // pierwszy akapit dopisuje się do cytowania bez akapitu
+    else put(a, b, near, pin);
+  }
+  return all();
+}
+
+// ------------------------------------------------------------------ cytat → cytowanie, przy którym stoi. Gdy to nie pewne, serwer dostaje też sąsiednie cytowania (alt) i liczy się to, w którym cytat naprawdę jest.
+const SPOKEN = /^[\s,]*(?:(?:Mr|Ms|Mrs|Dr|Prof|Professor)\b\.?\s+\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)?\s+(?:said|says|added|adds|told|explained|continued|argued)|(?:she|he|they)\s+(?:said|says|added|adds|told|explained|continued)|(?:said|says|added|adds|told|explained)\s+(?:(?:Mr|Ms|Mrs|Dr|Prof)\b|(?!Court|Committee|Commission|Judge|Tribunal)\p{Lu}[\p{L}'’-]+\s+\p{Lu}))/u;
+function attach(text, refs, list) {
+  const notes = footnotes(text), sup = '⁰¹²³⁴⁵⁶⁷⁸⁹', spots = refs.flatMap(r => [{a: r.start, b: r.end, r}, ...(r.also ? [{a: r.also[0], b: r.also[1], r}] : [])]).sort((x, y) => x.a - y.a);
+  const letters = g => /[\p{L}\uE000]/u.test(g.replace(/\b(?:see|also|cf|as|in|at|e\.g|per|quoted|cited|citing|stated|and|note|Committee|Court|the|said|that|it|states?|says|adds?|added|observed|held|noted|provides|reads|which)\b/gi, ''));
+  const item = /\n\s*(?:[•*–-]|\d{1,2}[.)]|\[\d|[⁰¹²³⁴⁵⁶⁷⁸⁹]|\n)/, full = g => /[.!?][”"’)\]]*\d{0,2}\s+(?=[\p{Lu}(•])/u.test(g.replace(/\b(?:paras?|nos?|art|arts|v|vs|cf|e\.g|i\.e|Comm|App|Doc|Res)\./gi, ' ')), apart = g => item.test(g) || full(g);      // następny punkt listy albo zdanie
+  let loose = 0;
+  let said = -1;
+  for (const {start, end, q, w, block, title} of list) {
+    if (!block && (SPOKEN.test(text.slice(end + 1, end + 90)) || said >= 0 && start - said < 90 && /^[^.\n]*\.\s*[“"]$/.test(text.slice(said, start)))) { said = end + 1; continue; }        // „“The same applies to us,” Ms Chepkemoi added. “Nobody …””: słowa osoby, nie dokumentu
+    said = -1;
+    const a = end + (block ? 0 : 1), z = start - (block ? 0 : 1);                                                              // granice razem z cudzysłowem
+    const mark = text.slice(a, a + 180).match(/^(?:[.,;:)]* ?|[^.;\n\uE000[]{0,160}?[.,;:)]? ?)(?:\[(\d{1,3})\]|([⁰¹²³⁴⁵⁶⁷⁸⁹]{1,3}))|^[.,;:)]*(\d{1,3})(?=[\s;,.]|$)|^[^.;\n\uE000[]{0,160}?\p{Ll}{3}[.,;](\d{1,3})(?=\s+\p{Lu}|\s*\n|$)/u);                       // znacznik przypisu: “…”[3], “…”³, “…”3, też na końcu zdania
+    const num = mark && (mark[1] || mark[3] || mark[4] || [...mark[2]].map(x => sup.indexOf(x)).join('')), note = num && notes.filter(n => n.n === num && n.start > end).pop();
+    const inNote = note ? refs.filter(r => r.start >= note.start && r.end <= note.end) : [];
+    const after = spots.find(s => s.a >= end), past = spots.filter(s => s.b <= start), before = past[past.length - 1];
+    const gapA = after ? text.slice(a, after.a).replace(/^\s*\n\s*\n\s*(?=\()/, ' ') : '\n\n', gapB = before ? text.slice(before.b, z).replace(/(:|\bthat|\bit)\s*\n\s*\n\s*$/, '$1 ') : '\n\n';
+    const nearA = gapA.length <= 500 && !/\n\s*\n/.test(gapA), nearB = gapB.length <= 500 && !/\n\s*\n/.test(gapB);
+    const inside = /\([^()\n]{0,80}$/.test(gapB) && /^[^()\n]{0,60}\)/.test(text.slice(a, a + 62)) && !(after && after.a < a + text.slice(a, a + 62).indexOf(')'));   // „E/CN.4/2005/21, para. 11 (noting “…”); cf. Article 54”
+    const wrapped = inside || /[(]\s*$/.test(gapB) && /^[.,]?\)/.test(text.slice(a, a + 3));                                               // „Lautsi, § 57 (“…”)”
+    const ends = /[.!?…]\s*$/.test(q) && /^\s+[“"]?\p{Lu}/u.test(text.slice(a, a + 6)) || /^[.!?]\s+(?!\()/.test(text.slice(a, a + 4));                                         // „“… zdania.” In the case of …”: dalej jest już następne zdanie
+    let own = null, sure = false, far = false;
+    if (note && !inNote.length || /^\s*\((?:see\s+)?\p{Lu}[^()§¶]{0,80}\b(?:19|20)\d\d[a-z]?(?:[,:]\s*[^()§¶]{0,20})?\)/u.test(text.slice(a, a + 140)) && !(after && after.a < a + text.slice(a, a + 140).indexOf(')'))) own = null;      // cytat z książki
+    else if (inNote.length) [own, sure] = [inNote[0], inNote.length === 1];
+    else if (wrapped && nearB && !apart(gapB)) [own, sure] = [before.r, !letters(gapB)];
+    else if (nearB && !apart(gapB) && /^[”"]?,?\s+(?:and|while|whereas|but)\s/.test(gapA) && (before.r.kind === after.r.kind || HAS_PIN.test(before.r.c) && after.r.kind !== 'treaty')) own = before.r;   // „Article 11(1) … “…”, and Article 10 requires”
+    else if (nearB && !apart(gapB) && after?.r.kind === 'short' && /^,?\s+and\s+$/.test(gapA)) own = past.map(s => s.r).filter(r => (r.root || r) === after.r.root).pop() || before.r;                  // „at paragraph 6, that … “…”, and at paragraph 7”
+    else if (nearA && !letters(gapA) && !ends && !(/\n/.test(gapA) && nearB && !apart(gapB))) [own, sure] = [after.r, true];     // „“…” (GC 13, para 1)”, „“…”⏎— CRC, GC 13”
+    else if (nearB && nearA && /^\)\s*,?\s*(?:and|or|but|while)\s+$/.test(gapB) && !apart(gapA) && !/\uE000/.test(gapA) && /\([^()]*$/.test(gapA)) own = after.r;   // „“…” (point 1) and “…” on new developments (point 2)”
+    else if (nearB && !letters(gapB) && !item.test(gapB)) [own, sure] = [before.r, HAS_PIN.test(before.r.c) || before.r.kind === 'treaty'];                                                     // „§ 61: “…””
+    else if (nearA && !apart(gapA) && !ends && !/\uE000/.test(gapA) && /\([^()]*$/.test(gapA)) own = after.r;            // „“…” to grow up (§ 170)”
+    else if (nearB && !apart(gapB)) own = before.r;
+    else if (nearA && !apart(gapA) && !ends) { own = after.r; far = /\uE000/.test(gapA); }
+    else if (nearB && gapB.length < 350 && !item.test(gapB) && !(before.r.kind === 'treaty' ? lastSentence(gapB).match(NAMED) : foreignTo(before.r.c, gapB))) own = before.r;
+    else if (nearA && ends && !letters(gapA)) own = after.r;
+    if (own && own.kind === 'treaty' && own.end <= start && past.some(s => s.r.kind !== 'treaty' && HAS_PIN.test(s.r.c) && s.b <= own.start && !apart(text.slice(s.b, own.start)))) sure = false;      // „GR 16, § 3, identifies article 11 as “…””
+    const soft = !!block || title || far || !sure && (w < 6 || own?.kind === 'treaty') || own?.kind === 'treaty' && /^(?:is|are|was|were|must|should|has|have|does|do|cannot|may not be (?:read|interpreted|understood))\s/.test(q);                                                                                    // krótki zwrot bez cytowania tuż obok bywa nazwą albo ironią: mówimy o nim tylko wtedy, gdy stoi w dokumencie
+    if (own && own.kind === 'treaty' && own.end <= start) {                                                                     // „Article 17 provides that nothing in Articles 10, 11 and 14 “…””: podmiotem jest Article 17
+      const subject = past.map(x => x.r).filter(x => x.kind === 'treaty' && x.end <= own.start && !apart(text.slice(x.end, own.start + 1)) && /^[^.;“"]{0,60}\b(?:provides|states|says|stipulates|reads|requires|guarantees|prescribes|declares)\b/.test(text.slice(x.end, own.start)))[0];
+      if (subject) own = subject;
+    }
+    if (!own || ['outside', 'home'].includes(own.kind) || title && (own.t || !HAS_PIN.test(own.c) && own.kind !== 'treaty') || soft && w < 6 && !block && !HAS_PIN.test(own.c) && own.kind !== 'treaty') { loose += w >= 6 && !block && !title; continue; }
+    const back = past.filter(s => z - s.b < 700 && !/\n\s*\n/.test(text.slice(s.b, z))).reverse().map(s => s.r), docs = back.filter(r => (r.root || r).kind !== 'treaty');
+    const alt = sure ? own.prev || [] : [...inNote.slice(1), nearA && !apart(gapA) && after.r, nearB && ends && after && !/\n\s*\n/.test(gapA) && after.r, ...docs.slice(0, 2), back[0], back[1]].filter(r => r && r.c !== own.c).map(r => r.c).concat(own.prev || []);
+    (own.q ||= []).push(q); (own.alt ||= []).push([...new Set(alt)].slice(0, 3)); (own.block ||= []).push(!!soft);
+  }
+  return loose;
+}
+
+// Wszystko naraz; sama nazwa sprawy bez akapitu („in Soering”) liczy się tylko wtedy, gdy stoi przy niej cytat.
+function read(text) {
+  const c = tidyText(new Clean(text)), list = quotations(c.t), hide = [];
+  let at = 0;
+  for (const q of list) { hide.push(c.t.slice(at, q.start), (q.title ? TITLE : QUOTED).repeat(q.end - q.start)); at = q.end; }
+  c.t = hide.join('') + c.t.slice(at);
+  setStates(c.t);
+  english(c);
+  setStates(c.t);
+  const runs = [...c.t.matchAll(new RegExp(`${QUOTED}+|${TITLE}+`, 'g'))];
+  list.forEach((q, i) => { q.start = runs[i].index; q.end = runs[i].index + runs[i][0].length; });
+  const refs = short(c.t, detect(c.t)), quoted = list.filter(q => !q.title || q.w >= 10);                               // długi „tytuł” z nazwami własnymi bywa cytatem: liczy się tylko wtedy, gdy stoi w dokumencie
+  for (const q of list.filter(q => q.title)) {                                                                                  // „‘The right to education’, A/HRC/RES/15/4”: tytuł sprawdza serwer
+    const r = refs.find(r => ['symbol', 'number', 'gc'].includes(r.kind) && (q.start > r.start && q.end <= r.end + 1 || r.start >= q.end && /^[”"’'»]?[\s,(]*(?:(?:\d{1,2}\s+\p{L}+\s+)?(?:19|20)\d\d\)\s*)?(?:UN\s+Doc\.?\s*)?$/u.test(c.t.slice(q.end, r.start))));
+    if (r) r.t = q.q.replace(/\s+/g, ' ').slice(0, 300);
+  }
+  for (const r of refs) if (!r.t && ['gc', 'symbol', 'number'].includes(r.kind)) {
+    const m = r.kind === 'gc' && r.c.match(/\bNo\.?\s*\d{1,2}\s*(?:\((?:19|20)\d\d\))?,?\s*(?:on|concerning|regarding)\s+([^,.;:()“”"\n\uE000\uE001]{4,100})/i) || r.kind === 'gc' && c.t.slice(r.end, r.end + 160).match(/^(?:\s*\((?:19|20)\d\d\))?(?:,?\s*(?:on|concerning|regarding)|:(?=\s+(?:The|Article|Right|Women|Children)\b))\s+([^,.;:()“”"\n\uE000\uE001]{4,100})/)
+      || r.kind !== 'gc' && c.t.slice(Math.max(0, r.start - 130), r.start).match(/\b(?:[Rr]eport|[Rr]esolution|[Ss]tudy)\s+(?:on|concerning)\s+([^,.;:()“”"\n\uE000\uE001]{4,100}),?\s*\(?$/);
+    if (m) r.t = m[1].split(/\s(?=(?:the\s+Committee|which|that|where|when|as|is|was|has|had|states?|stated|says|said|provides|confirms?|confirmed|clarif\w+|emphasi[sz]\w+|makes|adopted|para|in\s+which|and\s+(?:its|the\s+\p{Lu}))\b)/u)[0].trim();
+  }
+  for (const m of [...c.t.matchAll(/:[ \t]*\n\s*(\S[^\n]{60,2500}?)(\s*\([^()\n]*\)[.]?)?[ \t]*(?=\n|$)/g), ...c.t.matchAll(/(?<![:\s][ \t]*)\n[ \t]*\n(?:[ \t]{3,}|\t|> ?)(\S[^\n]{40,2500}?)()[ \t]*(?=\n[ \t>]*\([^()\n]{4,200}\)[.]?[ \t]*(?:\n|$)|\([^()\n]{4,200}\)[.]?[ \t]*(?:\n|$))/g)]) {                                       // cytat blokowy bez cudzysłowu: akapit po dwukropku
+    const start = m.index + m[0].indexOf(m[1]), end = start + m[1].length;
+    if (/^(?:[•*–-]|\d{1,3}[.)\s]|\(\w\))|\uE000/.test(m[1]) || refs.some(r => r.start < end && r.end > start)) continue;
+    quoted.push({start, end, q: m[1], w: wordsOf(m[1]).length, block: true});
+  }
+  for (const r of refs) {                                                                                                         // komitet tylko z domysłu: serwer sprawdza cytat także u pozostałych
+    const g = r.root || r;
+    if (g.who !== undefined && g.who !== null) r.or = COMMITTEES.map(x => x[0]).filter(x => x !== g.who && !/Subcommittee|African|All Migrant/.test(x) && g.rec === /Racial|against Women/.test(x)).map(x => g.who ? r.c.replace(g.who, x) : `${x}, ${r.c}`);
+  }
+  const loose = attach(c.t, refs, quoted), map = s => c.span(s[0], s[1]);
+  for (const r of refs) { [r.start, r.end] = map([r.start, r.end]); if (r.also) r.also = map(r.also); }
+  return {refs: refs.filter(r => r.kind !== 'home' && (!r.loose || r.q)), loose};
+}
+
+// ------------------------------------------------------------------ strona
+// Każdy przycisk w wynikach ma data-stat: statystyki.js zapisuje napis klikniętego przycisku, a tu byłby w nim tekst użytkownika.
+if (typeof document !== 'undefined') {
+  const $ = s => document.querySelector(s), API = document.documentElement.dataset.api || 'api/';
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  const box = $('#ck-text'), out = $('#ck-out'), say = $('#ck-status'), more = $('#ck-more'), run = $('#ck-run'), clear = $('#ck-clear');
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+  const NAMES = {check: 'To check', absent: 'Not in this search', ok: 'Found'};
+  let shown = [], turn = 0;
+
+  const long = t => { const w = t.split(/\s+/); return w.length > 24 ? w.slice(0, 12).join(' ') + ` … (${w.length - 18} words) … ` + w.slice(-6).join(' ') : t; };
+  const diff = ops => ops.map(([o, t]) => o === 'eq' ? esc(t) : o === 'del' ? `<del><span class="vh">only in your text: </span>${esc(t)}</del>` : `<ins><span class="vh">only in the document: </span>${esc(long(t))}</ins>`).join(' ');
+  const links = r => [r.source_url && `<a href="${esc(r.source_url)}" target="_blank" rel="noopener" data-stat="check official text">Official text<span class="vh"> (opens in a new tab)</span></a>`,
+    r.tool_url && `<a href="${esc(r.tool_url)}" target="_blank" rel="noopener" data-stat="check tool">${esc(r.tool_name || 'Open')}<span class="vh"> (opens in a new tab)</span></a>`].filter(Boolean).join('');
+  const label = r => (r.para || 'Passage').replace(/^(?:OP)?(?=\d)/, 'Paragraph ').replace(/^PP/, 'Preambular paragraph ');
+
+  function row(x, i) {
+    const r = x.r, left = r.left ? [`${many(r.left, 'quotation was', 'quotations were')} not compared.`] : [];
+    const notes = [...(r.notes || []), ...(r.quotes || []).map(q => q.ops ? {q} : q.text), ...left];
+    return `<li class="ck">
+      <p class="asin">${esc(x.text).replace(/(§|¶|\bparas?\.?|\bnos?\.?|\bArt(?:icle|\.)) (?=\d)/gi, '$1\u00a0')}${x.n > 1 ? ` <span class="times">${x.n} times</span>` : ''}${x.again ? ` <span class="times">and ${many(x.again, 'short reference')} to it</span>` : ''} <button type="button" class="linkish" data-show="${i}" data-stat="check show in text">Show in text</button></p>
+      ${x.s && !r.cite && x.of ? `<p class="doc">Refers to ${esc(x.of)}</p>` : ''}
+      ${notes.map(n => n.q ? `<p class="note">${esc(n.q.text)}</p><blockquote>${diff(n.q.ops)}</blockquote>` : `<p class="note">${esc(n)}</p>`).join('')}
+      ${r.options ? `<ul class="opts">${r.options.map(o => `<li>${o.cite_html || esc(o.cite)} <span class="links">${links(o)}</span></li>`).join('')}</ul>` : ''}
+      ${r.link ? `<p class="links"><a href="${esc(r.link[0])}" target="_blank" rel="noopener" data-stat="check look up">${esc(r.link[1])}<span class="vh"> (opens in a new tab)</span></a></p>` : ''}
+      ${r.cite ? `<p class="doc">${r.cite_html || esc(r.cite)}</p>
+      <div class="links">${links(r)}<button type="button" class="linkish" data-cite-of="${i}" data-stat="check copy citation">Copy citation</button></div>` : ''}
+      ${r.text ? `<details><summary data-stat="check paragraph">${esc(label(r))}</summary><p>${esc(r.text)}</p></details>` : ''}
+    </li>`;
+  }
+
+  function show(loose, vague) {
+    const by = k => shown.filter(x => x.r.status === k), n = shown.length, bad = by('check').length;
+    const parts = [[by('ok').length, 'found'], [bad, 'to check'], [by('absent').length, 'not in this search']].filter(p => p[0]);
+    const extra = loose ? ` ${cap(many(loose, 'quotation has', 'quotations have'))} no citation next to ${loose > 1 ? 'them' : 'it'} and could not be compared.` : '', unclear = vague.length ? ` ${cap(many(vague.length, 'short reference'))} (${vague.slice(0, 3).map(t => `“${t}”`).join(', ')}${vague.length > 3 ? ', …' : ''}) could not be matched with a full citation.` : '';
+    say.textContent = `${many(n, 'citation')}${n ? ': ' : ''}${parts.map(p => p.join(' ')).join(', ')}.`;
+    more.textContent = (extra + unclear).trim();
+    const intro = {check: '', absent: '<p class="hint">The search does not hold every document, so a citation may be correct and still be missing here. Look for it in the official source.</p>',
+      ok: '<p class="hint">The document and the paragraph exist, and the quotation matches. Whether the passage supports your sentence is for you to judge.</p>'};
+    const key = bad && (by('check').some(x => (x.r.quotes || []).some(q => q.ops))) ? '<p class="hint"><del>Struck through</del> stands only in your text, <ins>underlined</ins> only in the document.</p>' : '';
+    const list = k => `<ul class="cks">${by(k).map(x => row(x, shown.indexOf(x))).join('')}</ul>`;
+    out.innerHTML = ['check', 'absent', 'ok'].filter(k => by(k).length).map(k => k === 'ok' && n > by('ok').length
+      ? `<section class="grp ok"><details class="all"><summary data-stat="check found list"><h2>${NAMES.ok} <span>${by(k).length}</span></h2></summary>${intro.ok}${list(k)}</details></section>`
+      : `<section class="grp ${k}"><h2>${NAMES[k]} <span>${by(k).length}</span></h2>${k === 'check' ? key : intro[k]}${list(k)}</section>`).join('')
+      + '<p class="end"><button type="button" class="btn" id="ck-report" data-stat="check copy report">Copy report</button></p>';
+  }
+
+  async function check() {
+    const text = box.value, me = ++turn;
+    out.innerHTML = more.textContent = '';
+    if (!text.trim()) { say.textContent = 'Paste a text first.'; box.focus(); return; }
+    const {refs, loose} = read(text), same = new Map();
+    for (const r of refs) {                                                                                                       // to samo cytowanie w tekście kilka razy: jeden wiersz
+      const k = r.c.toLowerCase(), had = same.get(k);
+      if (had && (had.q || []).length + (r.q || []).length <= 6) { had.n++; for (const f of ['q', 'alt', 'block', 'or']) had[f] = had[f] && f === 'or' ? had[f] : [...(had[f] || []), ...(r[f] || [])]; had.t ||= r.t; had.s &&= r.s; } else same.set(had ? k + '\n' + r.start : k, {...r, n: 1, text: text.slice(r.start, r.end).replace(/\s+/g, ' ').replace(/(?<=\d),?\s+the\s+(?:CESCR|CEDAW|CERD|CRC|CAT|CRPD|CMW|CED|HRC|(?:\S+\s+)?Committee)$/, '')});
+    }
+    const list = [...same.values()];
+    if (!list.length) { say.textContent = 'No citations were found in this text.'; $('#ck-what').open = true; return; }
+    run.disabled = true;
+    const got = [];
+    try {
+      while (got.length < list.length) {                                                                                          // serwer oddaje tyle, ile zdąży w 5 s
+        const k = got.length;
+        say.textContent = k ? `Checking… ${k} of ${list.length} citations done` : 'Checking…';
+        const res = await fetch(API + 'check', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: AbortSignal.timeout(60000),
+          body: JSON.stringify({items: list.slice(k, k + 40).map(x => ({c: x.c.slice(0, 600), q: (x.q || []).slice(0, 6), alt: (x.alt || []).slice(0, 6), block: (x.block || []).slice(0, 6), s: !!x.s, t: (x.t || '').slice(0, 300), or: (x.or || []).slice(0, 9)}))})});
+        if (!res.ok) throw new Error(res.status);
+        const part = (await res.json()).results;
+        if (me !== turn) return;
+        if (!part.length) throw new Error('empty');
+        got.push(...part);
+      }
+      shown = list.flatMap((x, k) => got[k].map(r => ({...x, r: r.status === 'failed' ? {status: 'check', notes: ['This citation could not be checked because of an error.']} : r})));
+      const vague = shown.filter(x => x.r.status === 'none').map(x => x.text), kept = [];                                           // „Guidelines, § 12”: nie wiadomo, do czego się odnosi
+      for (const x of shown.filter(x => x.r.status !== 'none')) {                                                                  // skróty do dokumentu, którego tu nie ma: jeden wiersz
+        const full = x.s && x.r.status === 'absent' && kept.find(y => y.r.status === 'absent' && (y.s ? y.of : y.text) === x.of);
+        if (full) full.again = (full.again || 0) + 1; else kept.push(x);
+      }
+      shown = kept;
+      show(loose, vague);
+    } catch (e) {
+      if (me === turn) say.textContent = String(e.message) === '429' ? 'Too many requests in a short time. Try again in a minute.' : 'The search could not be reached. Try again in a moment.';
+    } finally { if (me === turn) run.disabled = false; }
+  }
+
+  function report() {
+    const line = x => [`- ${x.text}`, ...(x.r.notes || []), ...(x.r.quotes || []).map(q => q.text), x.r.left ? `${x.r.left} not compared.` : '', x.r.cite || '', x.r.source_url || (x.r.link || [])[0] || ''].filter(Boolean).join('\n  ');
+    return `${say.textContent}${more.textContent ? ' ' + more.textContent : ''}\nHuman Rights Law Search, ${new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}\n` +
+      Object.keys(NAMES).map(k => [k, shown.filter(x => x.r.status === k)]).filter(g => g[1].length).map(([k, g]) => `\n${NAMES[k]}\n${g.map(line).join('\n')}\n`).join('');
+  }
+  async function copy(b, t) {
+    const was = b.textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; $('#live').textContent = 'Copied'; } catch { b.textContent = 'Not copied'; }
+    setTimeout(() => { b.textContent = was; $('#live').textContent = ''; }, 1800);
+  }
+
+  $('#ck-form').addEventListener('submit', e => { e.preventDefault(); check(); });
+  $('#ck-sample').onclick = () => { box.value = SAMPLE; tidy(); check(); };
+  clear.onclick = () => { turn++; box.value = ''; out.innerHTML = more.textContent = say.textContent = ''; run.disabled = false; shown = []; tidy(); box.focus(); };
+  const tidy = () => { clear.hidden = !box.value; };
+  tidy();
+  let pasted = ''; try { pasted = sessionStorage.getItem('check') || ''; sessionStorage.removeItem('check'); } catch { /* bez pamięci karty */ }
+  if (pasted) { box.value = pasted; tidy(); check(); }   // fragment wklejony w wyszukiwarkę na stronie głównej
+  box.addEventListener('input', () => {
+    tidy(); if (shown.length) { say.textContent = 'The text has changed. Check it again to update the results.'; } });
+  out.addEventListener('click', e => {
+    const s = e.target.closest('[data-show]'), c = e.target.closest('[data-cite-of]');
+    if (s) {
+      const x = shown[s.dataset.show], at = box.value.slice(x.start, x.end).replace(/\s+/g, ' ') === x.text ? x.start : box.value.indexOf(x.text);
+      if (at < 0) return;
+      box.focus({preventScroll: true}); box.setSelectionRange(at, at + x.end - x.start);
+      box.scrollTop = box.scrollHeight * at / box.value.length - box.clientHeight / 2;
+      box.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    } else if (c) copy(c, shown[c.dataset.citeOf].r.cite);
+    else if (e.target.id === 'ck-report') copy(e.target, report());
+  });
+}
+if (typeof module !== 'undefined') module.exports = {read};
+
+</script>
+</body>
+</html>
