@@ -7,6 +7,7 @@
 - [Human Rights Law Search](https://lszoszk.github.io/humanrights/): write in plain words, in any language, or put the exact words in quotation marks.
 - Link to a search: https://lszoszk.github.io/humanrights/?q=<terms>, for example https://lszoszk.github.io/humanrights/?q=solitary%20confinement
 - The results are loaded by JavaScript. An AI assistant should use the connector below.
+- [Check citations](https://lszoszk.github.io/humanrights/check.html): paste a text to compare its citations and quotations with the documents of the four systems.
 
 ## Connector for AI assistants (MCP)
 
@@ -25,7 +26,7 @@
 ## Open data (Hugging Face)
 
 - [UN treaty bodies: General Comments](https://huggingface.co/datasets/lszoszk/treaty-bodies-general-comments): 195 documents, 7,876 paragraphs
-- [UN treaty bodies: jurisprudence](https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence): 4,472 decisions, 50,804 citation links
+- [UN treaty bodies: jurisprudence](https://huggingface.co/datasets/lszoszk/treaty-bodies-jurisprudence): 4,468 decisions, 51,929 citation links
 - [UN Special Procedures](https://huggingface.co/datasets/lszoszk/un-special-procedures-reports): 1,631 reports, 166,378 paragraphs
 - [UHRI+](https://huggingface.co/datasets/lszoszk/uhri-recommendations): 321,232 recommendations and observations, incl. 40,743 of the treaty bodies before 2007
 - [HRC Voting](https://huggingface.co/datasets/lszoszk/hrc-voting): 81,240 votes of States since 1947, as well as the General Assembly’s Third Committee
